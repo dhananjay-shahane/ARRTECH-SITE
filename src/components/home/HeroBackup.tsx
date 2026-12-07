@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import Image from 'next/image';
 import { ArrowRight, Play, ChevronsDown } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
@@ -20,10 +21,13 @@ export const HeroBackup = () => {
     <div ref={heroRef} className="relative min-h-[100vh] flex items-center justify-center overflow-hidden pt-20">
       {/* Background Image/Video with Parallax */}
       <motion.div style={{ y: backgroundY }} className="absolute inset-0 z-0">
-        <img 
-          src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2940&auto=format&fit=crop" 
-          alt="Hero Background" 
-          className="w-full h-full object-cover opacity-80"
+        <Image
+          src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2940&auto=format&fit=crop"
+          alt="Hero Background"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-80"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-[#0f172a] z-10"></div>
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] z-10"></div>

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { Hero } from '@/components/home/Hero';
 import { AboutSection } from '@/components/home/AboutSection';
 import { PartnersSection } from '@/components/home/PartnersSection';
@@ -8,6 +9,14 @@ import { TestimonialsSection } from '@/components/home/TestimonialsSection';
 import { OurApproachSection } from '@/components/home/OurApproachSection';
 import { BlogSection } from '@/components/home/BlogSection';
 import { BeamSection } from '@/components/home/BeamSection';
+import { createPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = createPageMetadata({
+  title: 'Custom Enterprise Software, AI & Cloud Platforms',
+  description:
+    'ARRTECH APPS AND DATA SOLUTIONS builds scalable enterprise web and mobile applications, AI/LLM workflows, cloud infrastructure, and e-governance platforms across India.',
+  path: '/',
+});
 
 export default function HomePage() {
   return (
@@ -41,7 +50,7 @@ export default function HomePage() {
         <ProjectsShowcaseSection />
         <TestimonialsSection />
         <BlogSection />
-              </div>
+      </div>
     </div>
   );
 }

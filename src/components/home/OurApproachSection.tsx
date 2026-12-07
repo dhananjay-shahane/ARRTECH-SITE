@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { 
   Shield, 
@@ -40,7 +42,7 @@ const categoryContent: Record<string, {
       { title: 'SEO, Analytics & Optimization', description: 'Advanced search indexing, Google Core Web Vitals optimizations, and page tracking.' },
     ],
     image: 'https://images.unsplash.com/photo-1547082299-de196ea013d6?q=80&w=800&auto=format&fit=crop',
-    path: '/software-platforms',
+    path: '/software/web-mobile-app-dev-flutter-react',
   },
   'ai-llm': {
     heading: 'Enterprise AI Engineering,',
@@ -53,7 +55,7 @@ const categoryContent: Record<string, {
       { title: 'Predictive ML & Decision Dashboards', description: 'Machine learning classifiers and regressors for precise forecasting.' },
     ],
     image: 'https://images.unsplash.com/photo-1677442136019-21780efad99a?q=80&w=800&auto=format&fit=crop',
-    path: '/software-platforms',
+    path: '/software/ai-ml-llm-solutions',
   },
   'software-apps': {
     heading: 'Custom Desktop & Mobile Apps',
@@ -66,7 +68,7 @@ const categoryContent: Record<string, {
       { title: 'AMC & System Maintenance Services', description: 'Continuous support, telemetry reporting, and proactive hotfixes.' },
     ],
     image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=800&auto=format&fit=crop',
-    path: '/software-platforms',
+    path: '/software/software-saas-development',
   },
   'cloud-enterprise': {
     heading: 'Cloud Services Infrastructure',
@@ -79,7 +81,7 @@ const categoryContent: Record<string, {
       { title: 'Fintech & Healthcare IT Integration', description: 'HIPAA-compliant records, secure transaction logs, and ledger audits.' },
     ],
     image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop',
-    path: '/software-platforms',
+    path: '/software/cloud-systems-infrastructure',
   },
   'govt-support': {
     heading: 'Government E-Governance,',
@@ -92,7 +94,7 @@ const categoryContent: Record<string, {
       { title: 'System Auditing & Support contracts', description: 'Full system health metrics, physical setups, and technical consulting.' },
     ],
     image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800&auto=format&fit=crop',
-    path: '/software-platforms',
+    path: '/software/government-e-governance',
   },
 };
 
@@ -185,11 +187,16 @@ export const OurApproachSection = () => {
                   borderWidth={2}
                   duration={10}
                 />
-                <img
-                  src={content.image}
-                  alt={content.heading}
-                  className="w-full h-[300px] md:h-[400px] lg:h-[500px] object-cover rounded-2xl md:rounded-3xl"
-                />
+                <div className="relative w-full h-[300px] md:h-[400px] lg:h-[500px]">
+                  <Image
+                    src={content.image}
+                    alt={content.heading}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 1024px) 100vw, 45vw"
+                    className="object-cover rounded-2xl md:rounded-3xl"
+                  />
+                </div>
                 {/* Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent rounded-2xl md:rounded-3xl" />
                 
@@ -252,7 +259,7 @@ export const OurApproachSection = () => {
 
               {/* CTA Button */}
               <div className="mt-8">
-                <a
+                <Link
                   href={content.path}
                   className="group relative inline-flex items-center gap-2 px-6 py-3 font-semibold rounded-full transition-all duration-500 overflow-hidden border-2 border-foreground hover:border-transparent hover:shadow-lg hover:shadow-primary/25 hover:scale-105"
                 >
@@ -267,7 +274,7 @@ export const OurApproachSection = () => {
                   <svg className="relative z-10 w-4 h-4 text-background group-hover:text-white transition-colors duration-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
-                </a>
+                </Link>
               </div>
             </div>
           </motion.div>

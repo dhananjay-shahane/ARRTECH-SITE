@@ -49,7 +49,7 @@ export default function AadhaarKycPage() {
 
   return (
     <div className="pt-24 min-h-screen bg-[#0f172a] text-white">
-      <Breadcrumb pageTitle="Aadhaar eKYC Solutions" parentService="Identity & Access" parentPath="/identity-access" />
+      <Breadcrumb pageTitle="Aadhaar eKYC Solutions" parentService="Identity & Access" parentPath="/software/government-e-governance" />
 
       <div className="container mx-auto px-4 py-12">
         <div className="flex flex-col lg:flex-row gap-12">
@@ -60,7 +60,7 @@ export default function AadhaarKycPage() {
             <motion.div ref={heroRef} className="relative h-[60vh] min-h-[400px] rounded-3xl overflow-hidden mb-16" style={{ y: heroY }}>
               <motion.div className="absolute inset-0" style={{ opacity: heroOpacity }}>
                 <div className="absolute inset-0 bg-gradient-to-br from-orange-600/30 via-amber-600/20 to-transparent z-10" />
-                <Image src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=2070&auto=format&fit=crop" alt="Aadhaar eKYC" fill className="object-cover" />
+                <Image src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=2070&auto=format&fit=crop" alt="Aadhaar eKYC" fill priority sizes="(max-width: 1024px) 100vw, 75vw" className="object-cover" />
               </motion.div>
               <div className="absolute inset-0 z-20 flex items-end p-8 md:p-12">
                 <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>

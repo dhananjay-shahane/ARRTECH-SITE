@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion, Variants } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -132,10 +133,14 @@ export const AnimatedMarqueeHero: React.FC<AnimatedMarqueeHeroProps> = ({
               style={{
                 rotate: `${(index % 2 === 0 ? -3 : 4)}deg`,
               }}
-            >              <img
+            >
+              <Image
                 src={src}
                 alt={`Showcase image ${index + 1}`}
-                className="w-full h-full object-cover rounded-3xl shadow-xl border border-border/50"
+                fill
+                loading="lazy"
+                sizes="(max-width: 768px) 180px, 240px"
+                className="object-cover rounded-3xl shadow-xl border border-border/50"
               />
               <div className="absolute inset-0 rounded-3xl bg-black/10 pointer-events-none" />
             </div>

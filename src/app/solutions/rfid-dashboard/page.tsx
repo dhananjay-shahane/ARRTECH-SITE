@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { BOOKING_URL } from '@/constants';
 import { Breadcrumb, SolutionSidebar, softwarePlatformsMenu } from '@/components/solutions';
@@ -49,7 +50,7 @@ export default function RFIDDashboardPage() {
 
   return (
     <div className="pt-24 min-h-screen bg-[#0f172a] text-white">
-      <Breadcrumb pageTitle="RFID Card Management Dashboard" parentService="Software & Platforms" parentPath="/software-platforms" />
+      <Breadcrumb pageTitle="RFID Card Management Dashboard" parentService="Software & Platforms" parentPath="/software/software-saas-development" />
 
       <div className="container mx-auto px-4 py-12">
         <div className="flex flex-col lg:flex-row gap-12">
@@ -60,7 +61,7 @@ export default function RFIDDashboardPage() {
             <motion.div ref={heroRef} className="relative h-[60vh] min-h-[400px] rounded-3xl overflow-hidden mb-16" style={{ y: heroY }}>
               <motion.div className="absolute inset-0" style={{ opacity: heroOpacity }}>
                 <div className="absolute inset-0 bg-gradient-to-br from-cyan-600/30 via-blue-600/20 to-transparent z-10" />
-                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" alt="RFID Dashboard" className="w-full h-full object-cover" />
+                <Image src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" alt="RFID Dashboard" fill priority sizes="(max-width: 1024px) 100vw, 75vw" className="object-cover" />
               </motion.div>
               <div className="absolute inset-0 z-20 flex items-end p-8 md:p-12">
                 <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>

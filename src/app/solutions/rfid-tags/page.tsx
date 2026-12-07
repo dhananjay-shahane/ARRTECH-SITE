@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Breadcrumb, SolutionSidebar, identityAccessMenu } from '@/components/solutions';
 import { ArrowRight, Tag, CreditCard, Watch, Key, Shirt, Car, Bone, CircleDot, Radio, Cpu, Layers, Shield, Factory, Truck, ShoppingCart, Book, Utensils, Wrench, Building2, Sparkles, CheckCircle2, Award, Users, Clock, Globe } from 'lucide-react';
@@ -108,7 +109,7 @@ export default function RfidTagsPage() {
 
   return (
     <div className="pt-24 min-h-screen bg-[#0f172a] text-white overflow-hidden">
-      <Breadcrumb pageTitle={pageTitle} parentService={parentService} parentPath="/identity-access" />
+      <Breadcrumb pageTitle={pageTitle} parentService={parentService} parentPath="/software/government-e-governance" />
 
       <div className="container mx-auto px-4 py-12">
         <div className="flex flex-col lg:flex-row gap-12">
@@ -124,10 +125,13 @@ export default function RfidTagsPage() {
               className="relative rounded-3xl overflow-hidden mb-16"
             >
               <motion.div style={{ y: heroY }} className="absolute inset-0">
-                <img 
+                <Image 
                   src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=2070&auto=format&fit=crop" 
                   alt="RFID Tag Solutions"
-                  className="w-full h-[450px] md:h-[500px] object-cover scale-110"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 75vw"
+                  className="object-cover scale-110"
                 />
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/70 to-transparent"></div>
@@ -227,10 +231,14 @@ export default function RfidTagsPage() {
                   className="relative"
                 >
                   <div className="absolute -inset-4 bg-gradient-to-r from-ids-blue/30 to-ids-orange/30 rounded-3xl blur-2xl"></div>
-                  <img 
+                  <Image 
                     src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800&auto=format&fit=crop" 
                     alt="RFID Tag Components"
-                    className="relative rounded-2xl w-full border border-white/10"
+                    width={800}
+                    height={533}
+                    loading="lazy"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="relative rounded-2xl w-full h-auto border border-white/10"
                   />
                 </motion.div>
               </div>
@@ -261,7 +269,7 @@ export default function RfidTagsPage() {
                     className="group relative rounded-2xl overflow-hidden cursor-pointer"
                   >
                     <div className="absolute inset-0">
-                      <img src={product.image} alt={product.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                      <Image src={product.image} alt={product.name} fill loading="lazy" sizes="(max-width: 768px) 50vw, 25vw" className="object-cover group-hover:scale-110 transition-transform duration-500" />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/70 to-transparent"></div>
                     </div>
                     <div className="relative p-5 h-48 flex flex-col justify-end">
@@ -340,10 +348,13 @@ export default function RfidTagsPage() {
                     whileHover={{ scale: 1.03 }}
                     className="group relative h-52 rounded-2xl overflow-hidden cursor-pointer"
                   >
-                    <img 
+                    <Image 
                       src={app.image} 
                       alt={app.title}
-                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, 25vw"
+                      className="object-cover group-hover:scale-110 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/60 to-transparent"></div>
                     <div className="absolute bottom-0 left-0 right-0 p-4">
@@ -446,10 +457,13 @@ export default function RfidTagsPage() {
               className="relative rounded-3xl overflow-hidden"
             >
               <div className="absolute inset-0">
-                <img 
+                <Image 
                   src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop" 
                   alt="RFID Technology CTA"
-                  className="w-full h-full object-cover opacity-30"
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 75vw"
+                  className="object-cover opacity-30"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/90 to-[#0f172a]/70"></div>
               </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { SECTION_HEADING_STYLES } from '@/constants/theme';
 import { motion } from 'framer-motion';
 
@@ -27,10 +28,13 @@ export const AboutSection = () => {
             {/* Image Container */}
             <div className="relative z-10 w-full max-w-[480px] aspect-[4/5] rounded-[2rem] p-2 border-2 border-[#F97316] bg-white shadow-2xl">
               <div className="w-full h-full rounded-[1.5rem] overflow-hidden relative">
-                <img
+                <Image
                   src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop"
-                  alt="Arrtech Team"
-                  className="w-full h-full object-cover"
+                  alt="ARRTECH Engineering Team"
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 768px) 100vw, 480px"
+                  className="object-cover"
                 />
               </div>
             </div>

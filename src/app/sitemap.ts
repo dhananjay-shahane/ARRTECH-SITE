@@ -1,14 +1,18 @@
 import { MetadataRoute } from 'next';
 import fs from 'fs';
 import path from 'path';
+import { SITE_URL } from '@/lib/site-config';
+import { BLOG_POSTS } from '@/constants/blog';
+import { PROJECTS } from '@/constants/projects';
+import { SERVICES } from '@/constants/services';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://arrtech.com';
+  const baseUrl = SITE_URL;
   const appDirectory = path.join(process.cwd(), 'src/app');
   const currentDate = new Date().toISOString();
-  
+
   const routesSet = new Set<string>();
-  
+
   // 1. Recursive scanner for static routes (folders with page.tsx)
   function scanDirectory(dir: string) {
     if (!fs.existsSync(dir)) return;
@@ -16,119 +20,118 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const file of files) {
       const fullPath = path.join(dir, file);
       const stat = fs.statSync(fullPath);
-      
+
       if (stat.isDirectory()) {
-        // Skip dynamic route folders, route group folders, assets, and hidden folders
-        if (file.startsWith('[') || file === 'assets' || file.startsWith('.') || file === 'node_modules') {
+        // Skip dynamic segments, internal/private routes, assets, and hidden folders
+        if (
+          file.startsWith('[') ||
+          file === 'assets' ||
+          file === 'api' ||
+          file === 'otp' ||
+          file === 'admin' ||
+          file.startsWith('.') ||
+          file === 'node_modules'
+        ) {
           continue;
         }
         scanDirectory(fullPath);
       } else if (file === 'page.tsx') {
-        // Resolve route path relative to src/app
         let route = path.relative(appDirectory, dir).replace(/\\/g, '/');
-        
-        // Remove Next.js route groups like (company) or (services)
         route = route.replace(/\([^)]+\)\/?/g, '');
-        
-        // Normalize leading and trailing slashes
         route = route.trim();
         if (route && !route.startsWith('/')) {
           route = '/' + route;
         } else if (!route) {
           route = '/';
         }
-        
+
         routesSet.add(route);
       }
     }
   }
 
-  // Scan src/app to populate static routes
   scanDirectory(appDirectory);
 
-  // 2. Add dynamic blog slugs
-  const blogSlugs = [
-    'the-future-of-ai-in-enterprise-software',
-    'why-nextjs-is-our-go-to-framework-in-2026',
-    'scaling-cloud-infrastructure-for-high-traffic',
-    'mastering-ui-ux-design-for-saas-platforms',
-    'building-secure-fintech-applications',
-    'the-rise-of-cross-platform-mobile-apps'
-  ];
-  for (const slug of blogSlugs) {
-    routesSet.add(`/blog/${slug}`);
+  // 2. Add dynamic blog post routes from central constant
+  for (const post of BLOG_POSTS) {
+    routesSet.add(`/blog/${post.slug}`);
   }
 
-  // 3. Add dynamic solutions slugs from solutionsData keys
+  // 3. Add dynamic solution routes handled by solutions/[slug]
   const solutionSlugs = [
-    'citizen-identity', 'border-control', 'biometric-systems', 'mobile-id', 'enterprise-access', 'payment-systems',
-    'physical-access', 'logical-access', 'visitor-management', 'time-attendance', 'fleet-management', 'asset-tracking',
-    'rfid-solutions', 'ble-beacons', 'amr-systems', 'warehouse-automation', 'predictive-maintenance', 'industrial-iot',
-    'security-labels', 'brand-protection', 'document-security', 'tax-stamps', 'custom-holograms', 'track-trace'
+    'citizen-identity',
+    'border-control',
+    'biometric-systems',
+    'mobile-id',
+    'enterprise-access',
+    'payment-systems',
+    'physical-access',
+    'logical-access',
+    'visitor-management',
+    'time-attendance',
+    'fleet-management',
+    'asset-tracking',
+    'rfid-solutions',
+    'ble-beacons',
+    'amr-systems',
+    'warehouse-automation',
+    'predictive-maintenance',
+    'industrial-iot',
+    'security-labels',
+    'brand-protection',
+    'document-security',
+    'tax-stamps',
+    'custom-holograms',
+    'track-trace',
   ];
   for (const slug of solutionSlugs) {
     routesSet.add(`/solutions/${slug}`);
   }
 
-  // 4. Add dynamic software service slugs from menu
-  const softwareSlugs = [
-    'poskdhara-e-commerce-webapp',
-    'ontime-trading-app',
-    'yarn-knots-e-commerce-website',
-    'ev-charging-station-app',
-    'kirana-store-app',
-    'software-saas-development',
-    'web-mobile-app-dev-flutter-react',
-    'e-commerce-platforms',
-    'ui-ux-design-branding',
-    'devops-ci-cd-automation',
-    'erp-crm-solutions',
-    'startup-product-scaling',
-    'amc-24-7-technical-support',
-    'ai-ml-llm-solutions',
-    'it-consulting-advisory',
-    'cloud-systems-infrastructure',
-    'fintech-healthcare-it',
-    'government-e-governance',
-    'smart-city-it-infrastructure',
-    'gem-portal-bidding-tenders',
-    'software-licensing-services'
-  ];
+  // 4. Add dynamic software product and service routes from constants
+  const softwareSlugs = new Set<string>([
+    ...PROJECTS.map((project) => project.slug),
+    ...SERVICES.map((service) => service.slug),
+  ]);
   for (const slug of softwareSlugs) {
     routesSet.add(`/software/${slug}`);
   }
 
-  // Convert routes set to MetadataRoute.Sitemap format
-  const sitemapItems = Array.from(routesSet).map((route) => {
-    // Determine priority and change frequency based on the route
-    let priority = 0.5;
-    let changeFrequency: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never' = 'monthly';
+  return Array.from(routesSet)
+    .sort()
+    .map((route) => {
+      let priority = 0.6;
+      let changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] = 'monthly';
 
-    if (route === '/' || route === '') {
-      priority = 1.0;
-      changeFrequency = 'daily';
-    } else if (route === '/company' || route === '/team' || route === '/contact') {
-      priority = 0.8;
-      changeFrequency = 'weekly';
-    } else if (route.startsWith('/solutions') || route.startsWith('/software')) {
-      priority = 0.7;
-      changeFrequency = 'weekly';
-    } else if (route.startsWith('/blog')) {
-      priority = 0.6;
-      changeFrequency = 'weekly';
-    }
+      if (route === '/') {
+        priority = 1.0;
+        changeFrequency = 'daily';
+      } else if (
+        route === '/company' ||
+        route === '/team' ||
+        route === '/contact' ||
+        route === '/projects' ||
+        route === '/governance'
+      ) {
+        priority = 0.8;
+        changeFrequency = 'weekly';
+      } else if (route.startsWith('/software/') || route.startsWith('/solutions/')) {
+        priority = 0.7;
+        changeFrequency = 'weekly';
+      } else if (route === '/blog' || route.startsWith('/blog/')) {
+        priority = 0.65;
+        changeFrequency = 'weekly';
+      } else if (route === '/cookie-policy' || route === '/privacy-policy') {
+        priority = 0.3;
+        changeFrequency = 'yearly';
+      }
 
-    // Normalize URL
-    const cleanRoute = route === '/' ? '' : route;
-    const url = `${baseUrl}${cleanRoute}`;
-
-    return {
-      url,
-      lastModified: currentDate,
-      changeFrequency,
-      priority,
-    };
-  });
-
-  return sitemapItems;
+      const cleanRoute = route === '/' ? '' : route;
+      return {
+        url: `${baseUrl}${cleanRoute}`,
+        lastModified: currentDate,
+        changeFrequency,
+        priority,
+      };
+    });
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import Image from 'next/image';
 import { FadeIn } from '@/components/ui';
 import { Mail, Phone, Send, ChevronDown, MessageCircle, MapPin, Clock, Star, Navigation } from 'lucide-react';
 
@@ -85,10 +86,13 @@ export default function ContactPage() {
       {/* 1. Sleek Hero Header */}
       <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop" 
-            alt="Company Background" 
-            className="w-full h-full object-cover"
+          <Image
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop"
+            alt="Contact ARRTECH Background"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-black/70"></div>
         </div>
@@ -222,13 +226,13 @@ export default function ContactPage() {
                   <Mail className="text-ids-orange mb-4" size={24} />
                   <h3 className="font-bold text-lg mb-1 text-slate-800">Sales Inquiry</h3>
                   <p className="text-sm text-slate-500 mb-2">For custom platforms & quotes</p>
-                  <a href="mailto:sales@arrtech.com" className="text-ids-orange text-sm font-bold hover:underline">sales@arrtech.com</a>
+                  <a href="mailto:info@arrtech.in" className="text-ids-orange text-sm font-bold hover:underline">info@arrtech.in</a>
                 </div>
                 <div className="bg-white border border-slate-200/80 p-6 rounded-2xl hover:border-ids-orange/50 transition-colors group shadow-sm">
                   <MessageCircle className="text-ids-orange mb-4" size={24} />
                   <h3 className="font-bold text-lg mb-1 text-slate-800">Technical Support</h3>
                   <p className="text-sm text-slate-500 mb-2">For client platforms & SLAs</p>
-                  <a href="mailto:support@arrtech.com" className="text-ids-orange text-sm font-bold hover:underline">support@arrtech.com</a>
+                  <a href="mailto:info@arrtech.in" className="text-ids-orange text-sm font-bold hover:underline">info@arrtech.in</a>
                 </div>
               </div>
             </FadeIn>

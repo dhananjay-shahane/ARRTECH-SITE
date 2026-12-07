@@ -2,6 +2,7 @@
 
 import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { AnimatedBeam } from '@/components/ui/animated-beam';
 import { SECTION_HEADING_STYLES } from '@/constants/theme';
 
@@ -165,11 +166,15 @@ export const BeamSection: React.FC = () => {
                 </div>
 
                 {/* GIF Container */}
-                <div className="flex-1 w-full rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
-                  <img
+                <div className="flex-1 w-full min-h-[120px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
+                  <Image
                     src="/gif/real_website_ui_animation.gif"
                     alt="Web Development Demonstration"
-                    className="w-full h-full object-cover rounded-lg"
+                    fill
+                    unoptimized
+                    loading="lazy"
+                    sizes="290px"
+                    className="object-cover rounded-lg"
                   />
                 </div>
               </div>
@@ -189,11 +194,15 @@ export const BeamSection: React.FC = () => {
                 </div>
 
                 {/* GIF Container - Styled like a premium phone screen with white background to match card */}
-                <div className="flex-1 w-full rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
-                  <img
+                <div className="flex-1 w-full min-h-[120px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
+                  <Image
                     src="/gif/shopping_app_mobile_only.gif"
                     alt="Mobile App Development Demonstration"
-                    className="w-full h-full object-cover rounded-lg"
+                    fill
+                    unoptimized
+                    loading="lazy"
+                    sizes="290px"
+                    className="object-cover rounded-lg"
                   />
                 </div>
               </div>
@@ -237,7 +246,7 @@ export const BeamSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Center Logo Node (Removed dots, added square pulses) */}
+              {/* Center Logo Node */}
               <div
                 ref={centerRef}
                 className="w-24 h-24 rounded-3xl bg-[#0f172a] border-2 border-slate-800 shadow-2xl flex items-center justify-center hover:scale-105 transition-transform duration-300 relative z-20 pointer-events-auto"
@@ -246,11 +255,15 @@ export const BeamSection: React.FC = () => {
                 <div className="absolute inset-[-14px] bg-[#0f172a]/10 rounded-[32px] animate-[pulse_2s_ease-in-out_infinite] pointer-events-none" />
                 <div className="absolute inset-[-28px] bg-[#0f172a]/5 rounded-[40px] animate-[pulse_2.5s_ease-in-out_infinite_0.5s] pointer-events-none" />
 
-                <div className="flex flex-col items-center justify-center select-none z-10">
-                  <img
-                    src="/img/thunder.png"
+                <div className="w-[74px] h-[74px] rounded-2xl bg-white flex items-center justify-center select-none z-10 shadow-inner p-1.5">
+                  <Image
+                    src="/arrtech-emblem.png"
                     alt="ARRTECH Logo"
-                    className="w-20 h-20 object-contain drop-shadow-[0_12px_28px_rgba(255,255,255,0.3)] animate-pulse"
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    sizes="64px"
+                    className="w-full h-full object-contain"
                   />
                 </div>
               </div>
@@ -270,11 +283,15 @@ export const BeamSection: React.FC = () => {
                 </div>
 
                 {/* GIF Container */}
-                <div className="flex-1 w-full rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
-                  <img
+                <div className="flex-1 w-full min-h-[130px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
+                  <Image
                     src="/gif/ai_llm_animation_very_slow.gif"
                     alt="AI and LLM Models Demonstration"
-                    className="w-full h-full object-cover rounded-lg"
+                    fill
+                    unoptimized
+                    loading="lazy"
+                    sizes="290px"
+                    className="object-cover rounded-lg"
                   />
                 </div>
               </div>
@@ -299,11 +316,15 @@ export const BeamSection: React.FC = () => {
                 </div>
 
                 {/* GIF Container */}
-                <div className="flex-1 w-full rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
-                  <img
+                <div className="flex-1 w-full min-h-[120px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
+                  <Image
                     src="/gif/desktop_application_animation.gif"
                     alt="Desktop Platforms Demonstration"
-                    className="w-full h-full object-cover rounded-lg"
+                    fill
+                    unoptimized
+                    loading="lazy"
+                    sizes="290px"
+                    className="object-cover rounded-lg"
                   />
                 </div>
               </div>
@@ -323,11 +344,15 @@ export const BeamSection: React.FC = () => {
                 </div>
 
                 {/* GIF Container */}
-                <div className="flex-1 w-full rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
-                  <img
+                <div className="flex-1 w-full min-h-[120px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
+                  <Image
                     src="/gif/cloud_cyber_systems_slow.gif"
                     alt="Cloud and Cyber Systems Demonstration"
-                    className="w-full h-full object-cover rounded-lg"
+                    fill
+                    unoptimized
+                    loading="lazy"
+                    sizes="290px"
+                    className="object-cover rounded-lg"
                   />
                 </div>
               </div>

@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Breadcrumb, SolutionSidebar, identityAccessMenu } from '@/components/solutions';
 import { 
@@ -77,7 +78,7 @@ export default function LibraryAccessPage() {
 
   return (
     <div className="pt-24 min-h-screen bg-[#0f172a] text-white overflow-hidden">
-      <Breadcrumb pageTitle={pageTitle} parentService={parentService} parentPath="/identity-access" />
+      <Breadcrumb pageTitle={pageTitle} parentService={parentService} parentPath="/software/government-e-governance" />
 
       <div className="container mx-auto px-4 py-12">
         <div className="flex flex-col lg:flex-row gap-12">
@@ -93,10 +94,13 @@ export default function LibraryAccessPage() {
               className="relative rounded-3xl overflow-hidden mb-16"
             >
               <motion.div style={{ y: heroY }} className="absolute inset-0">
-                <img 
+                <Image 
                   src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=2070&auto=format&fit=crop" 
                   alt="Library Access Management"
-                  className="w-full h-[420px] md:h-[480px] object-cover scale-110"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 75vw"
+                  className="object-cover scale-110"
                 />
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/80 to-transparent"></div>

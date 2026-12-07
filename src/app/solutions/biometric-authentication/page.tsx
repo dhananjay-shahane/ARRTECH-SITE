@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Breadcrumb, SolutionSidebar, identityAccessMenu } from '@/components/solutions';
 import { ArrowRight, Fingerprint, Eye, Scan, UserCheck, Shield, Zap, Clock, Building2, Lock, Smartphone, Server, CheckCircle2, Sparkles, BadgeCheck, ShieldCheck, Users, Landmark, Factory, Hospital, GraduationCap, Plane } from 'lucide-react';
@@ -108,7 +109,7 @@ export default function BiometricAuthenticationPage() {
 
   return (
     <div className="pt-24 min-h-screen bg-[#0f172a] text-white overflow-hidden">
-      <Breadcrumb pageTitle={pageTitle} parentService={parentService} parentPath="/identity-access" />
+      <Breadcrumb pageTitle={pageTitle} parentService={parentService} parentPath="/software/government-e-governance" />
 
       <div className="container mx-auto px-4 py-12">
         <div className="flex flex-col lg:flex-row gap-12">
@@ -124,10 +125,13 @@ export default function BiometricAuthenticationPage() {
               className="relative rounded-3xl overflow-hidden mb-16"
             >
               <motion.div style={{ y: heroY }} className="absolute inset-0">
-                <img 
+                <Image 
                   src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&w=2070&auto=format&fit=crop" 
                   alt="Biometric Authentication"
-                  className="w-full h-[450px] md:h-[500px] object-cover scale-110"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 75vw"
+                  className="object-cover scale-110"
                 />
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/70 to-transparent"></div>
@@ -233,7 +237,7 @@ export default function BiometricAuthenticationPage() {
                     className="group relative rounded-2xl overflow-hidden"
                   >
                     <div className="absolute inset-0">
-                      <img src={bio.image} alt={bio.name} className="w-full h-full object-cover opacity-30 group-hover:opacity-40 group-hover:scale-105 transition-all duration-500" />
+                      <Image src={bio.image} alt={bio.name} fill loading="lazy" sizes="(max-width: 768px) 100vw, 40vw" className="object-cover opacity-30 group-hover:opacity-40 group-hover:scale-105 transition-all duration-500" />
                       <div className="absolute inset-0 bg-gradient-to-br from-[#0f172a] via-[#0f172a]/90 to-[#0f172a]/70"></div>
                     </div>
                     <div className="relative p-8">
@@ -380,10 +384,13 @@ export default function BiometricAuthenticationPage() {
                     whileHover={{ scale: 1.03 }}
                     className="group relative h-52 rounded-2xl overflow-hidden cursor-pointer"
                   >
-                    <img 
+                    <Image 
                       src={industry.image} 
                       alt={industry.name}
-                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover group-hover:scale-110 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/60 to-transparent"></div>
                     <div className="absolute bottom-0 left-0 right-0 p-5">
@@ -408,10 +415,13 @@ export default function BiometricAuthenticationPage() {
               className="relative rounded-3xl overflow-hidden"
             >
               <div className="absolute inset-0">
-                <img 
+                <Image 
                   src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=2070&auto=format&fit=crop" 
                   alt="Biometric CTA"
-                  className="w-full h-full object-cover opacity-30"
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 75vw"
+                  className="object-cover opacity-30"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/90 to-[#0f172a]/70"></div>
               </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useScroll, useTransform, useInView, MotionValue } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
@@ -94,10 +95,13 @@ const CaseStudyCard = ({
 
             {/* Right Image Column for Card 1 / Left Image Column for Card 2 */}
             <div className={`flex-1 relative min-h-[200px] lg:min-h-full overflow-hidden ${isLeftContent ? 'order-2' : 'order-1'}`}>
-              <img
+              <Image
                 src={study.image}
                 alt={study.title}
-                className="w-full h-full object-contain bg-slate-50/50 transition-transform duration-700 group-hover:scale-105"
+                fill
+                loading="lazy"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-contain bg-slate-50/50 transition-transform duration-700 group-hover:scale-105"
               />
               {/* Subtle overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />

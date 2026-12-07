@@ -1,34 +1,28 @@
 'use client';
 
 import { use } from 'react';
-import { FadeIn } from '@/components/ui';
-import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import { FadeIn } from '@/components/ui';
+import { BLOG_POSTS } from '@/constants/blog';
 
 export default function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
   const router = useRouter();
-  // Mock data for the blog post
-  // In a real application, you would fetch this based on the params.slug
-  const post = {
-    title: 'The Future of AI in Enterprise Software',
-    category: 'Artificial Intelligence',
-    date: 'May 15, 2026',
-    readTime: '8 min read',
-    author: 'ARRTECH Editorial Team',
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2940&auto=format&fit=crop'
-  };
+  const post = BLOG_POSTS.find((item) => item.slug === slug) || BLOG_POSTS[0];
 
   return (
     <div className="min-h-screen bg-slate-50 text-foreground">
-      
       {/* Hero Section */}
       <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2940&auto=format&fit=crop" 
-            alt="Blog Background" 
-            className="w-full h-full object-cover"
+          <Image
+            src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2940&auto=format&fit=crop"
+            alt="ARRTECH Editorial Background"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-black/70"></div>
         </div>
@@ -48,27 +42,37 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
       <div className="container mx-auto px-4 max-w-7xl py-20 md:py-24">
         <FadeIn>
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
-            
             {/* Left Side: Cover Image (Sticky) */}
             <div className="w-full lg:w-5/12 order-1 lg:order-1 relative h-full">
               <div className="sticky top-32">
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
-                  <img 
-                    src={post.image} 
-                    alt="Article Cover" 
-                    className="w-full h-[350px] lg:h-[500px] object-cover"
+                <div className="relative h-[350px] lg:h-[500px] w-full rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
                   />
-                  <div className="absolute top-4 left-4">
+                  <div className="absolute top-4 left-4 z-10">
                     <span className="bg-ids-orange text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-md">
                       {post.category}
                     </span>
                   </div>
                 </div>
-                
+
                 {/* Author Info Card below image */}
                 <div className="mt-8 bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center text-ids-orange font-bold text-xl">
-                    A
+                  <div className="w-12 h-12 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
+                    <Image
+                      src="/arrtech-emblem.png"
+                      alt="ARRTECH Editorial Team"
+                      width={40}
+                      height={40}
+                      loading="lazy"
+                      sizes="40px"
+                      className="w-full h-full object-contain"
+                    />
                   </div>
                   <div>
                     <p className="text-sm text-slate-500 font-medium">Written by</p>
@@ -80,13 +84,12 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
 
             {/* Right Side: Article Content */}
             <div className="w-full lg:w-7/12 order-2 lg:order-2">
-              
               {/* Header Info */}
               <div className="mb-10">
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight mb-8 tracking-tight">
-                  The Future of AI in Enterprise <span className="text-ids-orange">Software</span>
-                </h1>
-                
+                <h2 className="text-3xl md:text-5xl font-bold text-slate-900 leading-tight mb-8 tracking-tight">
+                  {post.title}
+                </h2>
+
                 <div className="flex flex-wrap items-center gap-6 text-slate-500 text-sm md:text-base font-medium border-b border-slate-200 pb-8">
                   <div className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-ids-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
@@ -102,72 +105,63 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
 
               {/* Prose Content */}
               <article className="prose prose-lg prose-slate prose-headings:text-slate-900 prose-a:text-ids-orange hover:prose-a:text-ids-orange/80 prose-img:rounded-xl max-w-none">
-                
                 <p className="text-xl md:text-2xl text-slate-600 leading-relaxed font-light mb-10">
-                  Artificial Intelligence is no longer just a buzzword; it is a fundamental shift in how enterprises operate. From automating routine tasks to generating complex business insights, AI is reshaping the corporate landscape at an unprecedented pace.
+                  {post.intro}
                 </p>
 
-                <h2>The Shift from Reactive to Predictive</h2>
-                <p>
-                  Historically, enterprise software has been reactive. You input data, you generate a report, and you analyze what happened last month. Today, integrated machine learning models flip that paradigm entirely. Instead of asking what happened, modern ERP and CRM systems tell you <strong>what will happen</strong>.
-                </p>
-                
-                {/* Inline Content Banner Image */}
-                <div className="my-12">
-                  <img 
-                    src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" 
-                    alt="AI Dashboard Visualization"
-                    className="w-full h-auto rounded-2xl shadow-lg border border-slate-100"
-                  />
-                  <p className="text-sm text-center text-slate-400 mt-3 font-medium">Predictive dashboards modeling real-time analytics.</p>
-                </div>
-
-                <p>
-                  By analyzing vast amounts of historical data, predictive algorithms can forecast inventory shortages before they occur, predict customer churn before the client even considers leaving, and dynamically adjust pricing models based on real-time market fluctuations.
-                </p>
+                {post.sections.map((section, idx) => (
+                  <div key={section.heading}>
+                    <h3>{section.heading}</h3>
+                    {section.paragraphs.map((paragraph, pIdx) => (
+                      <p key={pIdx}>{paragraph}</p>
+                    ))}
+                    {section.bullets && (
+                      <ul>
+                        {section.bullets.map((bullet) => (
+                          <li key={bullet.label}>
+                            <strong>{bullet.label}:</strong> {bullet.text}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {idx === 0 && (
+                      <div className="my-12">
+                        <div className="relative w-full h-64 sm:h-80 rounded-2xl overflow-hidden shadow-lg border border-slate-100">
+                          <Image
+                            src={post.secondaryImage}
+                            alt={`${post.title} Architecture Visualization`}
+                            fill
+                            loading="lazy"
+                            sizes="(max-width: 1024px) 100vw, 55vw"
+                            className="object-cover"
+                          />
+                        </div>
+                        <p className="text-sm text-center text-slate-400 mt-3 font-medium">
+                          Real-world engineering telemetry and architecture implementation.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                ))}
 
                 <blockquote className="border-l-4 border-ids-orange bg-white shadow-sm p-6 italic text-slate-700 my-10 rounded-r-lg">
-                  "The enterprises that fail to adopt AI-driven architectures over the next five years will find themselves competing against machines that never sleep, never stop learning, and never miss a data point."
+                  &ldquo;{post.quote}&rdquo;
                 </blockquote>
-
-                <h2>Core Areas of Impact</h2>
-                <ul>
-                  <li><strong>Customer Support Automation:</strong> LLM-powered chatbots that resolve 80% of Tier 1 support tickets instantly.</li>
-                  <li><strong>Hyper-Personalization:</strong> Dynamic UIs that adapt to individual user workflows based on their historical behavior.</li>
-                  <li><strong>Cybersecurity:</strong> AI systems that detect anomalous network behavior in milliseconds, preventing breaches before data is compromised.</li>
-                </ul>
-
-                <h2>Preparing Your Infrastructure</h2>
-                <p>
-                  Implementing AI isn't just about buying a new software license. It requires a robust, scalable cloud infrastructure. Data pipelines must be pristine, as machine learning models are only as good as the data they are trained on. Transitioning to scalable microservices and adopting rigorous DevOps practices are critical first steps.
-                </p>
-
               </article>
 
-              {/* Footer / Share Actions */}
-              <div className="mt-16 pt-8 border-t border-slate-200">
-                <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
-                  <div className="flex items-center gap-4">
-                    <span className="font-bold text-slate-900">Share:</span>
-                    <button className="w-10 h-10 rounded-full bg-white shadow-sm border border-slate-200 flex items-center justify-center text-slate-600 hover:border-ids-orange hover:text-ids-orange transition-all">
-                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
-                    </button>
-                    <button className="w-10 h-10 rounded-full bg-white shadow-sm border border-slate-200 flex items-center justify-center text-slate-600 hover:border-ids-orange hover:text-ids-orange transition-all">
-                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                    </button>
-                  </div>
-                  
-                  <button onClick={() => router.push('/blog')} className="inline-flex items-center justify-center px-6 py-3 bg-white shadow-sm border border-slate-200 rounded-full font-bold text-slate-600 hover:border-ids-orange hover:text-ids-orange transition-all cursor-pointer z-10 relative">
-                    ← Back to Blog
-                  </button>
-                </div>
+              {/* Footer / Navigation */}
+              <div className="mt-16 pt-8 border-t border-slate-200 flex justify-end">
+                <button
+                  onClick={() => router.push('/blog')}
+                  className="inline-flex items-center justify-center px-6 py-3 bg-white shadow-sm border border-slate-200 rounded-full font-bold text-slate-600 hover:border-ids-orange hover:text-ids-orange transition-all cursor-pointer z-10 relative"
+                >
+                  ← Back to Blog
+                </button>
               </div>
-
             </div>
           </div>
         </FadeIn>
       </div>
-
-          </div>
+    </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { FadeIn } from '@/components/ui';
 import { SolutionSidebar } from '@/components/solutions';
 import { 
@@ -335,7 +336,7 @@ export default function SolutionDetailPage() {
       {/* Hero */}
       <section className="relative py-24 overflow-hidden">
         <div className="absolute inset-0">
-          <img src={solution.image} alt={solution.title} className="w-full h-full object-cover opacity-20" />
+          <Image src={solution.image} alt={solution.title} fill priority sizes="100vw" className="object-cover opacity-20" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0f172a] via-[#0f172a]/90 to-[#0f172a]"></div>
         </div>
         

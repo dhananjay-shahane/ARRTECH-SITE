@@ -20,7 +20,7 @@ export default function VehicleAccessANPRPage() {
 
   return (
     <div className="pt-24 min-h-screen bg-[#0f172a] text-white">
-      <Breadcrumb pageTitle={pageTitle} parentService={parentService} parentPath="/iot-robotics" />
+      <Breadcrumb pageTitle={pageTitle} parentService={parentService} parentPath="/software/smart-city-it-infrastructure" />
 
       <div className="container mx-auto px-4 py-12">
         <div className="flex flex-col lg:flex-row gap-12">

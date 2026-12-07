@@ -69,23 +69,26 @@ export const Navbar = () => {
           className="h-full bg-[#F97316] flex items-center gap-2 sm:gap-8 pl-4 pr-6 sm:px-8 text-white text-[10px] sm:text-sm font-medium whitespace-nowrap shrink-0"
           style={{ clipPath: 'polygon(0 0, 100% 0, calc(100% - 15px) 100%, 0% 100%)' }}
         >
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <a
+            href="mailto:info@arrtech.in"
+            className="flex items-center gap-1.5 sm:gap-2 hover:underline"
+          >
             <Mail size={12} className="sm:w-[14px] sm:h-[14px]" />
-            <span className="inline">sales@arrtech.com</span>
-          </div>
-          <div className="hidden md:flex items-center gap-2">
+            <span className="inline">info@arrtech.in</span>
+          </a>
+          <Link href="/contact" className="hidden md:flex items-center gap-2 hover:underline">
             <FileText size={14} />
             <span>Contact Us</span>
-          </div>
+          </Link>
         </div>
 
         {/* Right Info Block */}
         <div className="flex items-center justify-end px-3 sm:px-8 text-white/80 text-[10px] sm:text-xs md:text-sm whitespace-nowrap shrink overflow-hidden">
-          <div className="flex items-center gap-1 sm:gap-2">
+          <a href="tel:+919372209322" className="flex items-center gap-1 sm:gap-2 hover:text-white transition-colors">
             <span className="text-sm sm:text-lg leading-none">🇮🇳</span>
-            <span className="hidden lg:inline text-white/60">India</span> 
+            <span className="hidden lg:inline text-white/60">India</span>
             <span>+91 9372209322</span>
-          </div>
+          </a>
         </div>
       </div>
 
@@ -145,6 +148,7 @@ export const Navbar = () => {
           {/* Mobile Toggle */}
           <button
             className="md:hidden text-slate-800 z-50"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}

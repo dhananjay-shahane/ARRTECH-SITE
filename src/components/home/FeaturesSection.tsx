@@ -42,7 +42,7 @@ export const FeaturesSection = () => {
               <p className="text-gray-400 text-lg mb-6 leading-relaxed">
                 Leverage our cutting-edge IoT and Identity solutions to transform your physical infrastructure into a smart, data-driven digital ecosystem.
               </p>
-              <Link href="/products" className="inline-flex items-center text-white font-bold border-b border-white pb-1 hover:text-indigo-400 hover:border-indigo-400 transition-colors">
+              <Link href="/projects" className="inline-flex items-center text-white font-bold border-b border-white pb-1 hover:text-indigo-400 hover:border-indigo-400 transition-colors">
                 Discover More <ArrowUpRight size={18} className="ml-1" />
               </Link>
             </div>

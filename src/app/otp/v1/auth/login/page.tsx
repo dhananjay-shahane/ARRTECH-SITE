@@ -4,6 +4,10 @@ import AuthForm from '@/components/ontime-publisher/AuthForm'
 export const metadata = {
   title: 'Ontime Publisher - Login',
   description: 'Login to Ontime Publisher App',
+  robots: {
+    index: false,
+    follow: false,
+  },
 }
 
 export default function OtpLoginPage() {

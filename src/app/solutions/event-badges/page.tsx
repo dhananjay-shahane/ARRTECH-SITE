@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import { Breadcrumb, SolutionSidebar, identityAccessMenu } from '@/components/solutions';
 import { CircleCheck, ArrowRight, Scan, Shield, Zap, Users, Ticket, Radio, CheckCircle2, Building2, Music, Trophy, GraduationCap, Sparkles, Clock, CreditCard, BarChart3, Layers, Settings, Play, ChevronRight } from 'lucide-react';
@@ -49,7 +50,7 @@ const chipTypes = [
 
 const applications = [
   { icon: Music, title: 'Concerts & Festivals', desc: 'Seamless crowd management for music events and large-scale festivals', image: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=600&auto=format&fit=crop' },
-  { icon: Trophy, title: 'Sports Events', desc: 'Stadium access control with VIP zone management and fan engagement', image: 'https://images.unsplash.com/photo-1461896836934- voices08cbc8?q=80&w=600&auto=format&fit=crop' },
+  { icon: Trophy, title: 'Sports Events', desc: 'Stadium access control with VIP zone management and fan engagement', image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=600&auto=format&fit=crop' },
   { icon: Building2, title: 'Conferences & Expos', desc: 'Professional networking events with session tracking and lead capture', image: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=600&auto=format&fit=crop' },
   { icon: GraduationCap, title: 'Educational Events', desc: 'Seminars, workshops, and graduation ceremonies with attendance tracking', image: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=600&auto=format&fit=crop' },
 ];
@@ -105,7 +106,7 @@ export default function EventBadgesPage() {
 
   return (
     <div className="pt-24 min-h-screen bg-[#0f172a] text-white overflow-hidden">
-      <Breadcrumb pageTitle={pageTitle} parentService={parentService} parentPath="/identity-access" />
+      <Breadcrumb pageTitle={pageTitle} parentService={parentService} parentPath="/software/government-e-governance" />
 
       <div className="container mx-auto px-4 py-12">
         <div className="flex flex-col lg:flex-row gap-12">
@@ -121,10 +122,13 @@ export default function EventBadgesPage() {
               className="relative rounded-3xl overflow-hidden mb-16"
             >
               <motion.div style={{ y: heroY }} className="absolute inset-0">
-                <img 
+                <Image 
                   src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop" 
                   alt="Event Badge Solutions"
-                  className="w-full h-[450px] md:h-[500px] object-cover scale-110"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 75vw"
+                  className="object-cover scale-110"
                 />
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/70 to-transparent"></div>
@@ -257,9 +261,13 @@ export default function EventBadgesPage() {
                 >
                   <div className="absolute -inset-4 bg-gradient-to-r from-ids-blue/30 to-ids-orange/30 rounded-3xl blur-2xl"></div>
                   <div className="relative rounded-3xl overflow-hidden border border-white/10">
-                    <img 
+                    <Image 
                       src="https://images.unsplash.com/photo-1576153192396-180ecef2a715?q=80&w=800&auto=format&fit=crop" 
                       alt="RFID Badge Structure"
+                      width={800}
+                      height={600}
+                      loading="lazy"
+                      sizes="(max-width: 1024px) 100vw, 40vw"
                       className="w-full aspect-[4/3] object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-transparent"></div>
@@ -301,7 +309,7 @@ export default function EventBadgesPage() {
                     className="group relative rounded-2xl overflow-hidden"
                   >
                     <div className="absolute inset-0">
-                      <img src={benefit.image} alt={benefit.title} className="w-full h-full object-cover opacity-30 group-hover:opacity-40 group-hover:scale-105 transition-all duration-500" />
+                      <Image src={benefit.image} alt={benefit.title} fill loading="lazy" sizes="(max-width: 768px) 100vw, 40vw" className="object-cover opacity-30 group-hover:opacity-40 group-hover:scale-105 transition-all duration-500" />
                       <div className="absolute inset-0 bg-gradient-to-br from-[#0f172a] via-[#0f172a]/90 to-[#0f172a]/70"></div>
                     </div>
                     <div className="relative p-8">
@@ -499,10 +507,13 @@ export default function EventBadgesPage() {
                     whileHover={{ scale: 1.02 }}
                     className="group relative h-64 rounded-2xl overflow-hidden"
                   >
-                    <img 
+                    <Image 
                       src={app.image} 
                       alt={app.title}
-                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, 40vw"
+                      className="object-cover group-hover:scale-110 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/60 to-transparent"></div>
                     <div className="absolute bottom-0 left-0 right-0 p-6">
@@ -594,10 +605,13 @@ export default function EventBadgesPage() {
               className="relative rounded-3xl overflow-hidden"
             >
               <div className="absolute inset-0">
-                <img 
+                <Image 
                   src="https://images.unsplash.com/photo-1531058020387-3be344556be6?q=80&w=2070&auto=format&fit=crop" 
                   alt="Event CTA"
-                  className="w-full h-full object-cover opacity-30"
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 75vw"
+                  className="object-cover opacity-30"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/90 to-[#0f172a]/70"></div>
               </div>

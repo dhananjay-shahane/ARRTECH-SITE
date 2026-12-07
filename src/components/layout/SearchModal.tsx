@@ -40,10 +40,12 @@ export const SearchModal = ({ isOpen, onClose }: SearchModalProps) => {
   if (!mounted || !isOpen) return null;
 
   const quickLinks = [
-    { name: 'Software Platforms', path: '/software-platforms' },
+    { name: 'Software & SaaS Development', path: '/software/software-saas-development' },
+    { name: 'AI/ML & LLM Solutions', path: '/software/ai-ml-llm-solutions' },
+    { name: 'Projects & Case Studies', path: '/projects' },
     { name: 'E-Governance', path: '/governance' },
-    { name: 'Careers', path: '/company' },
-    { name: 'Contact Support', path: '/contact' },
+    { name: 'About ARRTECH', path: '/company' },
+    { name: 'Contact Support (info@arrtech.in)', path: '/contact' },
   ];
 
   return createPortal(

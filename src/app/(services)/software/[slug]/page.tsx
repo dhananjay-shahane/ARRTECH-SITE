@@ -1,8 +1,9 @@
 'use client';
 
-import { FadeIn } from '@/components/ui';
-import { useParams } from 'next/navigation';
 import { useState } from 'react';
+import Image from 'next/image';
+import { useParams } from 'next/navigation';
+import { FadeIn } from '@/components/ui';
 import { PROJECTS } from '@/constants/projects';
 import { SERVICES } from '@/constants/services';
 
@@ -30,10 +31,13 @@ export default function SoftwareServicePage() {
         {/* Service Hero Section */}
         <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 overflow-hidden">
           <div className="absolute inset-0 z-0">
-            <img 
-              src={serviceData.heroImage} 
-              alt={serviceData.title} 
-              className="w-full h-full object-cover"
+            <Image
+              src={serviceData.heroImage}
+              alt={serviceData.title}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
             />
             <div className="absolute inset-0 bg-black/80"></div>
           </div>
@@ -131,10 +135,13 @@ export default function SoftwareServicePage() {
       {/* Hero Section */}
       <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop" 
-            alt="Company Background" 
-            className="w-full h-full object-cover"
+          <Image
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop"
+            alt={`${title} Hero Background`}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-black/70"></div>
         </div>
@@ -176,9 +183,13 @@ export default function SoftwareServicePage() {
                   {caseStudy?.images && caseStudy.images.length > 0 ? (
                     caseStudy.images.map((img, idx) => (
                       <div key={idx} className={`rounded-3xl overflow-hidden shadow-2xl border border-slate-100 group relative cursor-pointer ${idx > 0 ? 'hidden md:block shadow-xl' : ''}`} onClick={() => setLightboxImg(img)}>
-                        <img 
-                          src={img} 
-                          alt={`${title} Showcase ${idx + 1}`} 
+                        <Image
+                          src={img}
+                          alt={`${title} Showcase ${idx + 1}`}
+                          width={1200}
+                          height={800}
+                          loading="lazy"
+                          sizes="(max-width: 1024px) 100vw, 42vw"
                           className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center w-full h-full">
@@ -287,17 +298,25 @@ export default function SoftwareServicePage() {
       {lightboxImg && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 sm:p-8 backdrop-blur-md transition-all duration-300" onClick={() => setLightboxImg(null)}>
           <button 
+            aria-label="Close image preview"
             className="absolute top-6 right-6 p-2 text-white/70 hover:text-ids-orange transition-colors rounded-full hover:bg-white/10"
             onClick={() => setLightboxImg(null)}
           >
             <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
-          <img 
-            src={lightboxImg} 
-            alt="Full size project showcase" 
-            className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl animate-in zoom-in duration-300"
-            onClick={(e) => e.stopPropagation()} // Prevent clicking the image from closing the modal
-          />
+          <div
+            className="relative w-full max-w-5xl h-[85vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Image
+              src={lightboxImg}
+              alt="Full size project showcase"
+              fill
+              priority
+              sizes="90vw"
+              className="object-contain rounded-lg shadow-2xl animate-in zoom-in duration-300"
+            />
+          </div>
         </div>
       )}
     </div>

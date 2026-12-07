@@ -1,8 +1,13 @@
 
-export const metadata = {
-  title: 'Cookie Policy | ARRTECH',
-  description: 'Our Cookie Policy explains how we use cookies and similar technologies.',
-};
+import type { Metadata } from 'next';
+import { createPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = createPageMetadata({
+  title: 'Cookie Policy',
+  description:
+    'Learn how ARRTECH APPS AND DATA SOLUTIONS uses cookies and similar technologies across our website.',
+  path: '/cookie-policy',
+});
 
 export default function CookiePolicyPage() {
   return (

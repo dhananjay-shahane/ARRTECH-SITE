@@ -2,6 +2,7 @@
 
 import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { AnimatedBeam } from '@/components/ui/animated-beam';
 
 export const HeroCopy: React.FC = () => {
@@ -146,10 +147,15 @@ export const HeroCopy: React.FC = () => {
                 </div>
                 
                 {/* GIF Container */}
-                <div className="flex-1 w-full rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">                  <img 
-                    src="/gif/real_website_ui_animation.gif" 
-                    alt="Web Development Demonstration" 
-                    className="w-full h-full object-cover rounded-lg"
+                <div className="flex-1 w-full min-h-[140px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
+                  <Image
+                    src="/gif/real_website_ui_animation.gif"
+                    alt="Web Development Demonstration"
+                    fill
+                    unoptimized
+                    loading="lazy"
+                    sizes="340px"
+                    className="object-cover rounded-lg"
                   />
                 </div>
               </div>
@@ -169,10 +175,15 @@ export const HeroCopy: React.FC = () => {
                 </div>
 
                 {/* GIF Container - Styled like a premium phone screen with white background to match card */}
-                <div className="flex-1 w-full rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">                  <img 
-                    src="/gif/shopping_app_mobile_only.gif" 
-                    alt="Mobile App Development Demonstration" 
-                    className="w-full h-full object-cover rounded-lg"
+                <div className="flex-1 w-full min-h-[140px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
+                  <Image
+                    src="/gif/shopping_app_mobile_only.gif"
+                    alt="Mobile App Development Demonstration"
+                    fill
+                    unoptimized
+                    loading="lazy"
+                    sizes="340px"
+                    className="object-cover rounded-lg"
                   />
                 </div>
               </div>
@@ -225,10 +236,15 @@ export const HeroCopy: React.FC = () => {
                 <div className="absolute inset-[-14px] bg-[#0f172a]/10 rounded-[32px] animate-[pulse_2s_ease-in-out_infinite] pointer-events-none" />
                 <div className="absolute inset-[-28px] bg-[#0f172a]/5 rounded-[40px] animate-[pulse_2.5s_ease-in-out_infinite_0.5s] pointer-events-none" />
                 
-                <div className="flex flex-col items-center justify-center select-none z-10">                  <img 
-                    src="/img/thunder.png" 
-                    alt="ARRTECH Logo" 
-                    className="w-20 h-20 object-contain drop-shadow-[0_12px_28px_rgba(255,255,255,0.3)] animate-pulse"
+                <div className="w-[74px] h-[74px] rounded-2xl bg-white flex items-center justify-center select-none z-10 shadow-inner p-1.5">
+                  <Image
+                    src="/arrtech-emblem.png"
+                    alt="ARRTECH Logo"
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    sizes="64px"
+                    className="w-full h-full object-contain"
                   />
                 </div>
               </div>
@@ -248,10 +264,15 @@ export const HeroCopy: React.FC = () => {
                 </div>
                 
                 {/* GIF Container */}
-                <div className="flex-1 w-full rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">                  <img 
-                    src="/gif/ai_llm_animation_very_slow.gif" 
-                    alt="AI and LLM Models Demonstration" 
-                    className="w-full h-full object-cover rounded-lg"
+                <div className="flex-1 w-full min-h-[150px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
+                  <Image
+                    src="/gif/ai_llm_animation_very_slow.gif"
+                    alt="AI and LLM Models Demonstration"
+                    fill
+                    unoptimized
+                    loading="lazy"
+                    sizes="340px"
+                    className="object-cover rounded-lg"
                   />
                 </div>
               </div>
@@ -276,10 +297,15 @@ export const HeroCopy: React.FC = () => {
                 </div>
                 
                 {/* GIF Container */}
-                <div className="flex-1 w-full rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">                  <img 
-                    src="/gif/desktop_application_animation.gif" 
-                    alt="Desktop Platforms Demonstration" 
-                    className="w-full h-full object-cover rounded-lg"
+                <div className="flex-1 w-full min-h-[140px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
+                  <Image
+                    src="/gif/desktop_application_animation.gif"
+                    alt="Desktop Platforms Demonstration"
+                    fill
+                    unoptimized
+                    loading="lazy"
+                    sizes="340px"
+                    className="object-cover rounded-lg"
                   />
                 </div>
               </div>
@@ -299,10 +325,15 @@ export const HeroCopy: React.FC = () => {
                 </div>
 
                 {/* GIF Container */}
-                <div className="flex-1 w-full rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">                  <img 
-                    src="/gif/cloud_cyber_systems_slow.gif" 
-                    alt="Cloud and Cyber Systems Demonstration" 
-                    className="w-full h-full object-cover rounded-lg"
+                <div className="flex-1 w-full min-h-[140px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
+                  <Image
+                    src="/gif/cloud_cyber_systems_slow.gif"
+                    alt="Cloud and Cyber Systems Demonstration"
+                    fill
+                    unoptimized
+                    loading="lazy"
+                    sizes="340px"
+                    className="object-cover rounded-lg"
                   />
                 </div>
               </div>

@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { FadeIn } from '@/components/ui';
+import Image from 'next/image';
 import Link from 'next/link';
+import { FadeIn } from '@/components/ui';
 import { PROJECTS, CATEGORIES } from '@/constants/projects';
 
 export default function ProjectsPage() {
@@ -19,10 +20,13 @@ export default function ProjectsPage() {
       {/* Hero Section */}
       <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop" 
-            alt="Company Background" 
-            className="w-full h-full object-cover"
+          <Image
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop"
+            alt="ARRTECH Projects Portfolio"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-black/70"></div>
         </div>
@@ -87,11 +91,14 @@ export default function ProjectsPage() {
                   
                   {/* Project Image */}
                   <div className="relative h-56 w-full overflow-hidden bg-slate-100">
-                    <Link href={`/software/${project.slug}`}>
-                      <img 
-                        src={project.image} 
-                        alt={project.title} 
-                        className="w-full h-full object-contain bg-slate-50/50 transition-transform duration-500 group-hover:scale-105"
+                    <Link href={`/software/${project.slug}`} className="block relative w-full h-full">
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="object-contain bg-slate-50/50 transition-transform duration-500 group-hover:scale-105"
                       />
                     </Link>
                     {/* View Project Icon Overlay (Always visible) */}

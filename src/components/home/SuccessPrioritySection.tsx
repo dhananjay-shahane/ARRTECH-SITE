@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { Check, Gift, Hourglass } from 'lucide-react';
 import { FadeIn } from '@/components/ui';
 import type { PriorityListItemProps } from '@/types';
@@ -30,9 +31,14 @@ export const SuccessPrioritySection = () => {
             <div className="relative h-[600px] w-full flex items-center justify-center">
               <div className="absolute inset-0 bg-gradient-to-tr from-ids-blue/20 to-purple-500/20 rounded-full blur-[100px] opacity-60 animate-pulse-slow"></div>
               
-              <div className="relative z-10 w-full h-full flex items-center justify-center">                <img 
-                  src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1000&auto=format&fit=crop" 
-                  alt="VR Analytics" 
+              <div className="relative z-10 w-full h-full flex items-center justify-center">
+                <Image
+                  src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1000&auto=format&fit=crop"
+                  alt="VR Analytics"
+                  width={800}
+                  height={1000}
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 500px"
                   className="relative z-10 w-auto h-[500px] object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500 rounded-3xl"
                 />
                 

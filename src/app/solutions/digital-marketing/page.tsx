@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { BOOKING_URL } from '@/constants';
@@ -87,7 +88,7 @@ export default function DigitalMarketingPage() {
 
   return (
     <div className="pt-24 min-h-screen bg-[#0f172a] text-white">
-      <Breadcrumb pageTitle={pageTitle} parentService={parentService} parentPath="/software-platforms" />
+      <Breadcrumb pageTitle={pageTitle} parentService={parentService} parentPath="/software/software-saas-development" />
 
       <div className="container mx-auto px-4 py-12">
         <div className="flex flex-col lg:flex-row gap-12">
@@ -98,7 +99,14 @@ export default function DigitalMarketingPage() {
             <motion.div ref={heroRef} style={{ opacity: heroOpacity, scale: heroScale }} className="relative rounded-3xl overflow-hidden mb-16">
               <div className="absolute inset-0">
                 <div className="absolute inset-0 bg-gradient-to-br from-orange-600/30 via-pink-600/20 to-purple-600/30"></div>
-                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop')] bg-cover bg-center opacity-30 mix-blend-overlay"></div>
+                <Image
+                  src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop"
+                  alt="Digital Marketing and Analytics"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 75vw"
+                  className="object-cover opacity-30 mix-blend-overlay"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/60 to-transparent"></div>
               </div>
               <div className="relative z-10 px-8 py-20 md:py-32">

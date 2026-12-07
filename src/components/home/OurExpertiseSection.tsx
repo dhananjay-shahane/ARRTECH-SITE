@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Shield, 
@@ -152,10 +153,14 @@ export const OurExpertiseSection: React.FC = () => {
                 transition={{ type: 'spring', stiffness: 300, damping: 25 }}
               >
                 {/* Background Image Showcase */}
-                <div className="absolute inset-0 z-0 select-none pointer-events-none">                  <img
+                <div className="absolute inset-0 z-0 select-none pointer-events-none">
+                  <Image
                     src={industry.image}
                     alt={industry.label}
-                    className={`w-full h-full object-cover transition-all duration-700 hover:scale-105 ${isActive ? 'brightness-[0.85]' : 'brightness-[1.25]'}`}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, 40vw"
+                    className={`object-cover transition-all duration-700 hover:scale-105 ${isActive ? 'brightness-[0.85]' : 'brightness-[1.25]'}`}
                   />
                   {isActive && (
                     <div className="absolute inset-0 bg-black/75 transition-opacity duration-500" />

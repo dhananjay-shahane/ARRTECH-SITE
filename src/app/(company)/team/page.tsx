@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { FadeIn } from '@/components/ui';
 
 export default function TeamPage() {
@@ -9,10 +10,13 @@ export default function TeamPage() {
       {/* Hero Section */}
       <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop" 
-            alt="Company Background" 
-            className="w-full h-full object-cover"
+          <Image
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop"
+            alt="ARRTECH Team Background"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-black/70"></div>
         </div>
@@ -76,9 +80,13 @@ export default function TeamPage() {
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] md:w-[400px] md:h-[400px] bg-[#ff5536] rounded-full z-0 shadow-lg"></div>
                 
                 {/* Portrait Image inside a Pill shape */}
-                <img 
-                  src="/img/team-page-model.png" 
-                  alt="Join ARRTECH Team" 
+                <Image
+                  src="/img/team-page-model.png"
+                  alt="Join ARRTECH Team"
+                  width={1024}
+                  height={1536}
+                  loading="lazy"
+                  sizes="(max-width: 768px) 260px, 320px"
                   className="relative z-10 w-[260px] md:w-[320px] h-[380px] md:h-[480px] object-cover object-top rounded-t-full rounded-b-full shadow-2xl border-4 border-white"
                 />
               </FadeIn>

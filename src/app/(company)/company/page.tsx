@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { FadeIn } from '@/components/ui';
 import { CheckCircle2, Heart, Zap, Target, BarChart2, Repeat, Cpu, Shield, Server, Wifi, Lightbulb, ShieldCheck, ArrowRight, Code2, Briefcase, ShoppingCart, Laptop, Users, Smartphone, TrendingUp, MonitorSmartphone, Award, BookOpen, Settings, Trophy, Star } from 'lucide-react';
 
@@ -11,10 +12,13 @@ export default function CompanyPage() {
       {/* Hero Section */}
       <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop" 
-            alt="Company Background" 
-            className="w-full h-full object-cover"
+          <Image
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop"
+            alt="About ARRTECH Background"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-black/70"></div>
         </div>
@@ -67,9 +71,13 @@ export default function CompanyPage() {
             {/* Right Image */}
             <FadeIn direction="left" className="flex-[1.1] w-full relative">
               <div className="relative z-10 w-full max-w-[650px] mx-auto lg:ml-auto">
-                <img 
-                  src="https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=1200&auto=format&fit=crop" 
-                  alt="Professional at laptop" 
+                <Image
+                  src="https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=1200&auto=format&fit=crop"
+                  alt="ARRTECH Engineering Leadership"
+                  width={1200}
+                  height={800}
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 650px"
                   className="w-full h-auto object-cover border-[10px] border-white shadow-sm"
                 />
                 
@@ -172,9 +180,13 @@ export default function CompanyPage() {
         {/* Hand Image (Positioned absolutely on the left edge of the full section) */}
         <div className="absolute left-0 bottom-0 z-10 w-[240px] md:w-[350px] lg:w-[450px]">
           <FadeIn>
-            <img 
-              src="/img/hand-png.png" 
-              alt="Hand holding medals" 
+            <Image
+              src="/img/hand-png.png"
+              alt="Hand holding medals"
+              width={379}
+              height={658}
+              loading="lazy"
+              sizes="(max-width: 768px) 240px, (max-width: 1024px) 350px, 450px"
               className="w-full h-auto object-contain drop-shadow-[0_20px_20px_rgba(0,0,0,0.15)] origin-bottom-left"
             />
           </FadeIn>

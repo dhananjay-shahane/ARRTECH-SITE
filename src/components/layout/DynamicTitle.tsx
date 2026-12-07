@@ -1,47 +1,25 @@
-"use client";
+'use client';
 
-import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
-
-// Helper to prettify the route for the title
-function getPageTitle(pathname: string): string {
-  if (pathname === "/") return "Home";
-  // Remove leading/trailing slashes, split, capitalize
-  const parts = pathname.replace(/^\/+|\/+$/g, "").split("/");
-  if (parts.length === 0) return "Page";
-  // For dynamic routes like [slug], show 'Details' or the param
-  return parts
-    .map((part) =>
-      part.startsWith("[") && part.endsWith("]")
-        ? "Details"
-        : part
-            .replace(/-/g, " ")
-            .replace(/\b\w/g, (c) => c.toUpperCase())
-    )
-    .join(" - ");
-}
+import { useEffect, useRef } from 'react';
 
 export function DynamicTitle() {
-  const pathname = usePathname();
-  const defaultTitle = `${getPageTitle(pathname)} | ARRTECH APPS AND DATA SOLUTIONS`;
-  const lastTitle = useRef<string>(defaultTitle);
-
-  useEffect(() => {
-    document.title = defaultTitle;
-    lastTitle.current = defaultTitle;
-  }, [defaultTitle]);
+  const savedTitle = useRef<string>('');
 
   useEffect(() => {
     const handleVisibility = () => {
       if (document.hidden) {
-        document.title = `Come Back | ARRTECH APPS AND DATA SOLUTIONS`;
-      } else {
-        document.title = lastTitle.current;
+        if (!document.title.startsWith('Come Back |')) {
+          savedTitle.current = document.title;
+        }
+        document.title = 'Come Back | ARRTECH APPS AND DATA SOLUTIONS';
+      } else if (savedTitle.current) {
+        document.title = savedTitle.current;
       }
     };
-    document.addEventListener("visibilitychange", handleVisibility);
+
+    document.addEventListener('visibilitychange', handleVisibility);
     return () => {
-      document.removeEventListener("visibilitychange", handleVisibility);
+      document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, []);
 

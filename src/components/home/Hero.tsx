@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
 import Link from 'next/link';
 import { CheckCircle2, ArrowUpRight, Globe, Smartphone, Users, ShoppingCart, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -95,34 +96,6 @@ export const Hero: React.FC = () => {
                 ))}
               </div>
 
-              {/* Review Badges */}
-              <div className="mt-8 md:mt-10 inline-flex flex-row items-center gap-4 sm:gap-6 bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-4 md:p-6 backdrop-blur-sm w-full sm:w-auto">
-                {/* Clutch */}
-                <div className="flex items-center justify-center sm:justify-start gap-2 sm:gap-4 border-r border-white/10 pr-4 sm:pr-6 w-1/2 sm:w-auto">
-                  <span className="text-xl sm:text-3xl font-black text-white tracking-tighter">Clutch</span>
-                  <div className="flex flex-col">
-                    <div className="flex items-center gap-0.5 sm:gap-1 text-[#F97316]">
-                      {'★★★★★'.split('').map((star, i) => <span key={i} className="text-[10px] sm:text-sm">{star}</span>)}
-                    </div>
-                    <span className="text-white/60 text-[9px] sm:text-xs mt-0.5 whitespace-nowrap">5.0 (15 Reviews)</span>
-                  </div>
-                </div>
-
-                {/* Upwork */}
-                <div className="flex items-center justify-center sm:justify-start gap-1.5 sm:gap-3 w-1/2 sm:w-auto pl-2 sm:pl-0">
-                  <span className="text-xl sm:text-3xl font-bold text-[#14a800] tracking-tight">upwork</span>
-                  <div className="flex flex-col">
-                    <span className="text-white text-[10px] sm:text-sm font-semibold whitespace-nowrap">98% Job Success</span>
-                    <span className="text-[#F97316] text-[8px] sm:text-xs flex items-center gap-1 whitespace-nowrap mt-0.5">
-                      <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor" className="sm:w-[10px] sm:h-[10px]">
-                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
-                      </svg>
-                      Top Rated Plus
-                    </span>
-                  </div>
-                </div>
-              </div>
-
               {/* CTA Buttons */}
               <div className="mt-8 md:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <Link 
@@ -133,7 +106,7 @@ export const Hero: React.FC = () => {
                   <ArrowUpRight size={18} />
                 </Link>
                 <Link 
-                  href="/portfolio" 
+                  href="/projects" 
                   className="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-white/5 border border-white/20 text-white px-8 py-4 rounded-full font-bold text-sm md:text-base transition-all hover:-translate-y-1 text-center"
                 >
                   See use cases
@@ -156,10 +129,14 @@ export const Hero: React.FC = () => {
               </div>
 
               <div className="relative w-full max-w-[320px] md:max-w-[400px] aspect-[3/4] z-10 mx-auto">
-                <img 
-                  src={slide.image} 
-                  alt={slide.highlight} 
-                  className="w-full h-full object-cover rounded-[30px] shadow-2xl"
+                <Image
+                  src={slide.image}
+                  alt={`ARRTECH - ${slide.highlight}`}
+                  fill
+                  priority={currentSlide === 0}
+                  loading={currentSlide === 0 ? undefined : 'lazy'}
+                  sizes="(max-width: 768px) 320px, 400px"
+                  className="object-cover rounded-[30px] shadow-2xl"
                 />
               </div>
             </div>
@@ -171,6 +148,7 @@ export const Hero: React.FC = () => {
       {/* Slider Controls */}
       <button 
         onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)}
+        aria-label="Previous slide"
         className="absolute left-4 md:left-12 top-1/2 -translate-y-1/2 z-40 text-white/50 hover:text-white transition-colors hidden md:block hover:scale-110 transform"
       >
         <ChevronLeft size={56} strokeWidth={1} />
@@ -178,6 +156,7 @@ export const Hero: React.FC = () => {
 
       <button 
         onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
+        aria-label="Next slide"
         className="absolute right-4 md:right-12 top-1/2 -translate-y-1/2 z-40 text-white/50 hover:text-white transition-colors hidden md:block hover:scale-110 transform"
       >
         <ChevronRight size={56} strokeWidth={1} />

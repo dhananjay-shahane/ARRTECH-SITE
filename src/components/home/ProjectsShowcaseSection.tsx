@@ -34,7 +34,7 @@ export const ProjectsShowcaseSection = () => {
               </p>
             </div>
             <Link 
-              href="#" 
+              href="/projects" 
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-white text-white hover:bg-white hover:text-[#f77f00] transition-colors text-sm font-medium whitespace-nowrap"
             >
               view all our projects <ArrowRight size={16} />
@@ -75,7 +75,7 @@ export const ProjectsShowcaseSection = () => {
             </div>
             <div className="relative z-10 mt-auto">
               <Link 
-                href="#"
+                href="/projects"
                 className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#ea680e] text-white px-5 py-2.5 rounded-full text-sm font-bold transition-colors shadow-lg"
               >
                 view all our projects <ArrowUpRight size={16} />
@@ -95,6 +95,8 @@ export const ProjectsShowcaseSection = () => {
               src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600"
               alt="Dashboard Project"
               fill
+              loading="lazy"
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
               className="object-cover transition-transform duration-700 group-hover:scale-110"
             />
             {/* Subtle Overlay on Hover */}
@@ -115,6 +117,8 @@ export const ProjectsShowcaseSection = () => {
               src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=600"
               alt="Mobile App Project"
               fill
+              loading="lazy"
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
               className="object-cover transition-transform duration-700 group-hover:scale-110"
             />
             <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -134,6 +138,8 @@ export const ProjectsShowcaseSection = () => {
               src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600"
               alt="Finance App Project"
               fill
+              loading="lazy"
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
               className="object-cover transition-transform duration-700 group-hover:scale-110"
             />
             <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
