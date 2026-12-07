@@ -1,7 +1,11 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, Nunito_Sans } from 'next/font/google';
 import '@/styles/globals.css';
-import { ConditionalNavbar, ConditionalFooter } from '@/components/layout/ConditionalLayoutElements';
+import {
+  ConditionalNavbar,
+  ConditionalFooter,
+  ConditionalWhatsApp,
+} from '@/components/layout/ConditionalLayoutElements';
 import { ElevenLabsWidget } from '@/components/layout/ElevenLabsWidget';
 import { DynamicTitle } from '@/components/layout/DynamicTitle';
 import {
@@ -10,47 +14,52 @@ import {
   LOGO_PATH,
   OG_IMAGE_PATH,
   SITE_NAME,
+  SITE_SHORT_NAME,
   SITE_URL,
 } from '@/lib/site-config';
 
 const inter = Inter({
   subsets: ['latin'],
+  display: 'swap',
   variable: '--font-inter',
 });
 
 const nunitoSans = Nunito_Sans({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
+  display: 'swap',
   variable: '--font-nunito-sans',
 });
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#0f172a',
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} - Custom Enterprise Software & Cloud Platforms`,
-    template: `%s | ${SITE_NAME}`,
+    default: `${SITE_SHORT_NAME} | Custom Enterprise Software, AI & Cloud India`,
+    template: `%s | ${SITE_SHORT_NAME}`,
   },
   description:
-    'ARRTECH APPS AND DATA SOLUTIONS delivers custom enterprise software, AI/LLM platforms, cloud systems, e-governance solutions, and digital design services across India.',
+    'ARRTECH delivers custom enterprise software, AI/LLM platforms, web and mobile apps, cloud infrastructure, and e-governance solutions from Navi Mumbai, India.',
   keywords: [
-    'enterprise software',
-    'custom IT services',
-    'cloud platforms',
-    'AI and LLM solutions',
-    'web development',
-    'mobile app development',
-    'e-commerce development',
-    'UI/UX design',
-    'SEO services',
-    'e-governance solutions',
-    'driving test tracks',
-    'township management system',
-    'visitor management system',
+    'ARRTECH',
     'ARRTECH APPS AND DATA SOLUTIONS',
-    'Navi Mumbai software company',
-    'India',
+    'enterprise software development India',
+    'custom software company Navi Mumbai',
+    'AI and LLM solutions India',
+    'Next.js web development',
+    'Flutter mobile app development',
+    'cloud infrastructure DevOps',
+    'e-governance solutions India',
+    'SaaS platform development',
+    'RFID and biometric solutions',
+    'ERP CRM development India',
   ],
   authors: [
     { name: 'Rajesh Kumar' },
@@ -81,14 +90,14 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: 'ARRTECH',
+    title: SITE_SHORT_NAME,
     statusBarStyle: 'default',
   },
   manifest: '/manifest.json',
   openGraph: {
-    title: `${SITE_NAME} - Custom Enterprise Software & Cloud Platforms`,
+    title: `${SITE_SHORT_NAME} | Custom Enterprise Software, AI & Cloud India`,
     description:
-      'Architecting custom software, AI/LLM platforms, and scalable cloud solutions for forward-thinking enterprises across India.',
+      'Custom enterprise software, AI/LLM platforms, web & mobile apps, and scalable cloud solutions built in India.',
     type: 'website',
     locale: 'en_IN',
     url: SITE_URL,
@@ -98,15 +107,15 @@ export const metadata: Metadata = {
         url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} - Custom Enterprise Software`,
+        alt: `${SITE_NAME} - Custom Enterprise Software & Cloud Platforms`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${SITE_NAME} - Custom Enterprise Software & Cloud Platforms`,
+    title: `${SITE_SHORT_NAME} | Custom Enterprise Software, AI & Cloud India`,
     description:
-      'Architecting custom software, AI/LLM systems, and scalable digital platforms for enterprises across India.',
+      'Custom enterprise software, AI/LLM workflows, web & mobile apps, and cloud solutions in India.',
     images: [OG_IMAGE_PATH],
   },
   ...(googleVerification
@@ -121,13 +130,19 @@ export const metadata: Metadata = {
 
 const organizationSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': ['Organization', 'ProfessionalService'],
+  '@id': `${SITE_URL}/#organization`,
   name: SITE_NAME,
-  alternateName: 'ARRTECH',
+  alternateName: SITE_SHORT_NAME,
   url: SITE_URL,
-  logo: `${SITE_URL}${LOGO_PATH}`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}${LOGO_PATH}`,
+  },
+  image: `${SITE_URL}${OG_IMAGE_PATH}`,
   email: CONTACT_EMAIL,
   telephone: CONTACT_PHONE,
+  priceRange: '₹₹',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '412, Kamdhenu Commerz, Sector 13, Kharghar',
@@ -136,6 +151,28 @@ const organizationSchema = {
     postalCode: '410210',
     addressCountry: 'IN',
   },
+  areaServed: [
+    { '@type': 'City', name: 'Navi Mumbai' },
+    { '@type': 'City', name: 'Mumbai' },
+    { '@type': 'State', name: 'Maharashtra' },
+    { '@type': 'Country', name: 'India' },
+  ],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '09:30',
+      closes: '19:00',
+    },
+  ],
+  knowsAbout: [
+    'Custom Enterprise Software Development',
+    'AI & LLM Engineering',
+    'Cloud Infrastructure & DevOps',
+    'Web & Mobile App Development (Next.js, React, Flutter)',
+    'E-Governance Software & Digital Identity Systems',
+    'SaaS Architecture & ERP/CRM Platforms',
+  ],
   contactPoint: [
     {
       '@type': 'ContactPoint',
@@ -151,9 +188,21 @@ const organizationSchema = {
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
   name: SITE_NAME,
-  alternateName: 'ARRTECH',
+  alternateName: SITE_SHORT_NAME,
   url: SITE_URL,
+  publisher: {
+    '@id': `${SITE_URL}/#organization`,
+  },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${SITE_URL}/blog?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
 };
 
 export default function RootLayout({
@@ -164,7 +213,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${nunitoSans.variable}`} suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#0f172a" />
         <meta name="msapplication-TileColor" content="#0f172a" />
         <script
           type="application/ld+json"
@@ -182,6 +230,7 @@ export default function RootLayout({
           {children}
         </main>
         <ConditionalFooter />
+        <ConditionalWhatsApp />
         <ElevenLabsWidget />
       </body>
     </html>

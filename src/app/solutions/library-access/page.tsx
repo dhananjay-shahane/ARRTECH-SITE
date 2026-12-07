@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Breadcrumb, SolutionSidebar, identityAccessMenu } from '@/components/solutions';
-import { 
+import {
   ArrowRight, BookOpen, CreditCard, Scan, Users,
   Clock, AlertTriangle, BarChart3, Radio, BookCheck
 } from 'lucide-react';
@@ -67,7 +67,7 @@ const staggerContainer = {
 export default function LibraryAccessPage() {
   const pageTitle = 'Library Access Management System';
   const parentService = 'Identity & Access';
-  
+
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -85,17 +85,17 @@ export default function LibraryAccessPage() {
           <SolutionSidebar menuTitle={parentService} sections={identityAccessMenu} />
 
           <main className="w-full lg:w-3/4 order-1 lg:order-2">
-            
+
             {/* Hero Section */}
-            <motion.div 
+            <motion.div
               ref={heroRef}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="relative rounded-3xl overflow-hidden mb-16"
             >
               <motion.div style={{ y: heroY }} className="absolute inset-0">
-                <Image 
-                  src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=2070&auto=format&fit=crop" 
+                <Image
+                  src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=2070&auto=format&fit=crop"
                   alt="Library Access Management"
                   fill
                   priority
@@ -105,8 +105,8 @@ export default function LibraryAccessPage() {
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/80 to-transparent"></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-[#0f172a]/20"></div>
-              
-              <motion.div 
+
+              <motion.div
                 style={{ opacity: heroOpacity }}
                 className="relative z-10 p-8 md:p-12 h-[420px] md:h-[480px] flex flex-col justify-end"
               >
@@ -115,20 +115,20 @@ export default function LibraryAccessPage() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.2, duration: 0.6 }}
                 >
-                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ids-blue/20 backdrop-blur-sm rounded-full text-ids-blue text-sm font-medium mb-4">
+                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ARRTECH-blue/20 backdrop-blur-sm rounded-full text-ARRTECH-blue text-sm font-medium mb-4">
                     <BookOpen size={16} /> RFID-Enabled Libraries
                   </span>
                 </motion.div>
-                <motion.h1 
+                <motion.h1
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.6 }}
                   className="text-4xl md:text-5xl font-bold mb-4 leading-tight"
                 >
                   Library Access<br />
-                  <span className="text-ids-blue">Management</span>
+                  <span className="text-ARRTECH-blue">Management</span>
                 </motion.h1>
-                <motion.p 
+                <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.6 }}
@@ -142,9 +142,9 @@ export default function LibraryAccessPage() {
                   transition={{ delay: 0.5, duration: 0.6 }}
                   className="flex flex-wrap gap-4"
                 >
-                  <Link 
+                  <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ids-blue hover:text-white transition-all group"
+                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ARRTECH-blue hover:text-white transition-all group"
                   >
                     Request Consultation <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </Link>
@@ -156,7 +156,7 @@ export default function LibraryAccessPage() {
             </motion.div>
 
             {/* Section 1: Impact Stats */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
@@ -164,13 +164,13 @@ export default function LibraryAccessPage() {
             >
               <motion.div variants={staggerContainer} className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {patronFeatures.map((item, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -4 }}
-                    className="p-6 rounded-2xl bg-gradient-to-br from-ids-blue/10 to-transparent border border-ids-blue/20 text-center"
+                    className="p-6 rounded-2xl bg-gradient-to-br from-ARRTECH-blue/10 to-transparent border border-ARRTECH-blue/20 text-center"
                   >
-                    <item.icon className="mx-auto text-ids-blue mb-3" size={28} />
+                    <item.icon className="mx-auto text-ARRTECH-blue mb-3" size={28} />
                     <div className="text-3xl font-bold text-white mb-1">{item.stat}</div>
                     <div className="text-sm text-gray-400">{item.label}</div>
                   </motion.div>
@@ -179,15 +179,15 @@ export default function LibraryAccessPage() {
             </motion.section>
 
             {/* Section 2: RFID Library Solutions */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-blue to-ids-yellow rounded-full"></div>
-                <span className="text-ids-blue font-medium">RFID Infrastructure</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-blue to-ARRTECH-yellow rounded-full"></div>
+                <span className="text-ARRTECH-blue font-medium">RFID Infrastructure</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">
                 Complete Library Automation
@@ -195,22 +195,22 @@ export default function LibraryAccessPage() {
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 From book tagging to security gates, our end-to-end RFID solution transforms library operations.
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 gap-6">
                 {librarySolutions.map((solution, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -4 }}
-                    className="flex gap-5 p-6 rounded-2xl bg-white/5 border border-white/5 hover:border-ids-blue/30 transition-all group"
+                    className="flex gap-5 p-6 rounded-2xl bg-white/5 border border-white/5 hover:border-ARRTECH-blue/30 transition-all group"
                   >
-                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-ids-blue/20 to-ids-yellow/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                      <solution.icon className="text-ids-blue" size={26} />
+                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-ARRTECH-blue/20 to-ARRTECH-yellow/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                      <solution.icon className="text-ARRTECH-blue" size={26} />
                     </div>
                     <div>
                       <h3 className="font-bold text-lg mb-2">{solution.title}</h3>
                       <p className="text-gray-400 text-sm mb-3">{solution.description}</p>
-                      <span className="inline-flex items-center gap-1 text-xs text-ids-yellow font-medium">
+                      <span className="inline-flex items-center gap-1 text-xs text-ARRTECH-yellow font-medium">
                         <BarChart3 size={12} /> {solution.benefit}
                       </span>
                     </div>
@@ -220,34 +220,34 @@ export default function LibraryAccessPage() {
             </motion.section>
 
             {/* Section 3: Library Types */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-orange to-ids-blue rounded-full"></div>
-                <span className="text-ids-orange font-medium">Deployments</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-orange to-ARRTECH-blue rounded-full"></div>
+                <span className="text-ARRTECH-orange font-medium">Deployments</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 Solutions for Every Library
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-3 gap-6">
                 {libraryTypes.map((type, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -6 }}
-                    className="p-6 rounded-2xl bg-gradient-to-b from-white/5 to-transparent border border-white/10 hover:border-ids-orange/40 transition-all"
+                    className="p-6 rounded-2xl bg-gradient-to-b from-white/5 to-transparent border border-white/10 hover:border-ARRTECH-orange/40 transition-all"
                   >
                     <h3 className="font-bold text-lg mb-2">{type.name}</h3>
                     <p className="text-gray-400 text-sm mb-4">{type.desc}</p>
                     <ul className="space-y-2">
                       {type.features.map((feature, j) => (
                         <li key={j} className="flex items-center gap-2 text-sm text-gray-300">
-                          <div className="w-1.5 h-1.5 rounded-full bg-ids-orange"></div>
+                          <div className="w-1.5 h-1.5 rounded-full bg-ARRTECH-orange"></div>
                           {feature}
                         </li>
                       ))}
@@ -258,13 +258,13 @@ export default function LibraryAccessPage() {
             </motion.section>
 
             {/* CTA Section */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-gradient-to-r from-ids-blue/10 via-ids-yellow/5 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
+              className="bg-gradient-to-r from-ARRTECH-blue/10 via-ARRTECH-yellow/5 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
             >
-              <div className="absolute top-0 right-0 w-72 h-72 bg-ids-blue/10 rounded-full blur-[100px]"></div>
+              <div className="absolute top-0 right-0 w-72 h-72 bg-ARRTECH-blue/10 rounded-full blur-[100px]"></div>
               <div className="relative z-10">
                 <h3 className="text-2xl md:text-3xl font-bold mb-4">Modernize Your Library</h3>
                 <p className="text-gray-300 mb-8 max-w-2xl">
@@ -273,7 +273,7 @@ export default function LibraryAccessPage() {
                 <div className="flex flex-wrap gap-4">
                   <Link
                     href="/contact"
-                    className="bg-white text-black font-bold px-8 py-3 rounded-full hover:bg-ids-blue hover:text-white transition-colors flex items-center gap-2 group"
+                    className="bg-white text-black font-bold px-8 py-3 rounded-full hover:bg-ARRTECH-blue hover:text-white transition-colors flex items-center gap-2 group"
                   >
                     Get Started <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </Link>

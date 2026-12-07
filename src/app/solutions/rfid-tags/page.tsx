@@ -21,29 +21,29 @@ const hotProducts = [
 
 // RFID Tags by Frequency
 const frequencyTags = [
-  { 
-    name: '125KHz LF Tags', 
-    frequency: '125 KHz', 
+  {
+    name: '125KHz LF Tags',
+    frequency: '125 KHz',
     range: 'Up to 10cm',
     desc: 'Least interfered by water and metal. Ideal for rough industrial work, metal mounting, high temperature applications.',
     features: ['Metal-resistant', 'Water-resistant', 'Industrial grade'],
-    color: 'ids-blue'
+    color: 'ARRTECH-blue'
   },
-  { 
-    name: '13.56MHz HF Tags', 
-    frequency: '13.56 MHz', 
+  {
+    name: '13.56MHz HF Tags',
+    frequency: '13.56 MHz',
     range: 'Up to 1m',
     desc: 'Born to lower RFID tag rates and address high-volume applications. Cost-effective for mass deployment.',
     features: ['High volume', 'Cost-effective', 'NFC compatible'],
-    color: 'ids-orange'
+    color: 'ARRTECH-orange'
   },
-  { 
-    name: 'UHF 915MHz Tags', 
-    frequency: '860-960 MHz', 
+  {
+    name: 'UHF 915MHz Tags',
+    frequency: '860-960 MHz',
     range: 'Up to 12m',
     desc: 'FCC Standard frequency for long-range reading. Tags can be read quickly at 5+ meters distance.',
     features: ['Long range', 'Fast reading', 'Supply chain'],
-    color: 'ids-yellow'
+    color: 'ARRTECH-yellow'
   },
 ];
 
@@ -98,7 +98,7 @@ const scaleIn = {
 export default function RfidTagsPage() {
   const pageTitle = 'RFID Tag Solutions';
   const parentService = 'Identity & Access';
-  
+
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -116,17 +116,17 @@ export default function RfidTagsPage() {
           <SolutionSidebar menuTitle={parentService} sections={identityAccessMenu} />
 
           <main className="w-full lg:w-3/4 order-1 lg:order-2">
-            
+
             {/* Hero Section */}
-            <motion.div 
+            <motion.div
               ref={heroRef}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="relative rounded-3xl overflow-hidden mb-16"
             >
               <motion.div style={{ y: heroY }} className="absolute inset-0">
-                <Image 
-                  src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=2070&auto=format&fit=crop" 
+                <Image
+                  src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=2070&auto=format&fit=crop"
                   alt="RFID Tag Solutions"
                   fill
                   priority
@@ -136,8 +136,8 @@ export default function RfidTagsPage() {
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/70 to-transparent"></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-[#0f172a]/30"></div>
-              
-              <motion.div 
+
+              <motion.div
                 style={{ opacity: heroOpacity }}
                 className="relative z-10 p-8 md:p-12 h-[450px] md:h-[500px] flex flex-col justify-end"
               >
@@ -146,20 +146,20 @@ export default function RfidTagsPage() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.2, duration: 0.6 }}
                 >
-                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ids-blue/20 backdrop-blur-sm rounded-full text-ids-blue text-sm font-medium mb-4">
+                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ARRTECH-blue/20 backdrop-blur-sm rounded-full text-ARRTECH-blue text-sm font-medium mb-4">
                     <Tag size={16} /> Your Trusted RFID Tags Manufacturer
                   </span>
                 </motion.div>
-                <motion.h1 
+                <motion.h1
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.6 }}
                   className="text-4xl md:text-6xl font-bold mb-4 leading-tight"
                 >
                   Premium Quality<br />
-                  <span className="text-ids-blue">RFID Tags</span>
+                  <span className="text-ARRTECH-blue">RFID Tags</span>
                 </motion.h1>
-                <motion.p 
+                <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.6 }}
@@ -173,11 +173,11 @@ export default function RfidTagsPage() {
                   transition={{ delay: 0.5, duration: 0.6 }}
                   className="flex flex-wrap gap-4"
                 >
-                  <a 
-                    href="https://go.keka.com/attendance-management-software-india"
+                  <a
+                    href="/contact"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ids-blue hover:text-white transition-all group"
+                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ARRTECH-blue hover:text-white transition-all group"
                   >
                     Get Free Quote <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </a>
@@ -189,7 +189,7 @@ export default function RfidTagsPage() {
             </motion.div>
 
             {/* What is RFID Tags Section */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
@@ -197,8 +197,8 @@ export default function RfidTagsPage() {
               className="mb-16"
             >
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-blue to-ids-orange rounded-full"></div>
-                <span className="text-ids-blue font-medium">Understanding RFID</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-blue to-ARRTECH-orange rounded-full"></div>
+                <span className="text-ARRTECH-blue font-medium">Understanding RFID</span>
               </div>
               <div className="grid md:grid-cols-2 gap-10 items-center">
                 <div>
@@ -211,28 +211,28 @@ export default function RfidTagsPage() {
                   </p>
                   <div className="grid grid-cols-3 gap-4">
                     <div className="text-center p-4 rounded-xl bg-white/5 border border-white/10">
-                      <Cpu className="mx-auto text-ids-blue mb-2" size={24} />
+                      <Cpu className="mx-auto text-ARRTECH-blue mb-2" size={24} />
                       <p className="text-sm font-medium">RFID Chip</p>
                     </div>
                     <div className="text-center p-4 rounded-xl bg-white/5 border border-white/10">
-                      <Radio className="mx-auto text-ids-orange mb-2" size={24} />
+                      <Radio className="mx-auto text-ARRTECH-orange mb-2" size={24} />
                       <p className="text-sm font-medium">Antenna</p>
                     </div>
                     <div className="text-center p-4 rounded-xl bg-white/5 border border-white/10">
-                      <Layers className="mx-auto text-ids-yellow mb-2" size={24} />
+                      <Layers className="mx-auto text-ARRTECH-yellow mb-2" size={24} />
                       <p className="text-sm font-medium">Substrate</p>
                     </div>
                   </div>
                 </div>
-                <motion.div 
+                <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   className="relative"
                 >
-                  <div className="absolute -inset-4 bg-gradient-to-r from-ids-blue/30 to-ids-orange/30 rounded-3xl blur-2xl"></div>
-                  <Image 
-                    src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800&auto=format&fit=crop" 
+                  <div className="absolute -inset-4 bg-gradient-to-r from-ARRTECH-blue/30 to-ARRTECH-orange/30 rounded-3xl blur-2xl"></div>
+                  <Image
+                    src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800&auto=format&fit=crop"
                     alt="RFID Tag Components"
                     width={800}
                     height={533}
@@ -245,24 +245,24 @@ export default function RfidTagsPage() {
             </motion.div>
 
             {/* Hot Selling Products Section */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-16"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-orange to-ids-yellow rounded-full"></div>
-                <span className="text-ids-orange font-medium">Product Range</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-orange to-ARRTECH-yellow rounded-full"></div>
+                <span className="text-ARRTECH-orange font-medium">Product Range</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">Hot Selling Products</motion.h2>
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 Explore our comprehensive range of RFID tags for every application
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {hotProducts.map((product, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={scaleIn}
                     whileHover={{ y: -8, scale: 1.02 }}
@@ -273,8 +273,8 @@ export default function RfidTagsPage() {
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/70 to-transparent"></div>
                     </div>
                     <div className="relative p-5 h-48 flex flex-col justify-end">
-                      <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:bg-ids-blue/30 transition-colors">
-                        <product.icon className="text-ids-blue" size={20} />
+                      <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center mb-3 group-hover:bg-ARRTECH-blue/30 transition-colors">
+                        <product.icon className="text-ARRTECH-blue" size={20} />
                       </div>
                       <h4 className="font-bold text-sm md:text-base mb-1">{product.name}</h4>
                       <p className="text-gray-400 text-xs hidden md:block">{product.desc}</p>
@@ -285,24 +285,24 @@ export default function RfidTagsPage() {
             </motion.div>
 
             {/* RFID Tags by Frequency Section */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-16"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-blue to-green-500 rounded-full"></div>
-                <span className="text-ids-blue font-medium">By Frequency</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-blue to-green-500 rounded-full"></div>
+                <span className="text-ARRTECH-blue font-medium">By Frequency</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">RFID Tags By Frequency</motion.h2>
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 Choose the right frequency band for your specific requirements
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-3 gap-6">
                 {frequencyTags.map((freq, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -5 }}
@@ -325,31 +325,31 @@ export default function RfidTagsPage() {
             </motion.div>
 
             {/* Applications Section */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-16"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-orange to-ids-blue rounded-full"></div>
-                <span className="text-ids-orange font-medium">Use Cases</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-orange to-ARRTECH-blue rounded-full"></div>
+                <span className="text-ARRTECH-orange font-medium">Use Cases</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">Application Of RFID Tags</motion.h2>
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 Discover how RFID technology transforms industries worldwide
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
                 {applications.map((app, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={scaleIn}
                     whileHover={{ scale: 1.03 }}
                     className="group relative h-52 rounded-2xl overflow-hidden cursor-pointer"
                   >
-                    <Image 
-                      src={app.image} 
+                    <Image
+                      src={app.image}
                       alt={app.title}
                       fill
                       loading="lazy"
@@ -359,8 +359,8 @@ export default function RfidTagsPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/60 to-transparent"></div>
                     <div className="absolute bottom-0 left-0 right-0 p-4">
                       <div className="flex items-center gap-2 mb-2">
-                        <div className="w-8 h-8 rounded-lg bg-ids-orange/20 backdrop-blur-sm flex items-center justify-center">
-                          <app.icon className="text-ids-orange" size={16} />
+                        <div className="w-8 h-8 rounded-lg bg-ARRTECH-orange/20 backdrop-blur-sm flex items-center justify-center">
+                          <app.icon className="text-ARRTECH-orange" size={16} />
                         </div>
                         <h4 className="font-bold text-sm">{app.title}</h4>
                       </div>
@@ -372,21 +372,21 @@ export default function RfidTagsPage() {
             </motion.div>
 
             {/* Why Choose Us Section */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-16"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-ids-blue rounded-full"></div>
+                <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-ARRTECH-blue rounded-full"></div>
                 <span className="text-green-500 font-medium">Why Us</span>
               </motion.div>
-              <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">Why Choose IDS SmartTech</motion.h2>
-              
+              <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">Why Choose ARRTECH</motion.h2>
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {whyChooseUs.map((item, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={scaleIn}
                     whileHover={{ y: -5 }}
@@ -403,32 +403,32 @@ export default function RfidTagsPage() {
             </motion.div>
 
             {/* Common RFID Chips Section */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-16"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-yellow to-ids-orange rounded-full"></div>
-                <span className="text-ids-yellow font-medium">Chip Options</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-yellow to-ARRTECH-orange rounded-full"></div>
+                <span className="text-ARRTECH-yellow font-medium">Chip Options</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">Common RFID Chips</motion.h2>
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 We support all major RFID chip manufacturers and protocols
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 gap-4">
                 {rfidChips.map((chip, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ scale: 1.02, backgroundColor: 'rgba(254, 211, 86, 0.05)' }}
-                    className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10 hover:border-ids-yellow/50 transition-all"
+                    className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10 hover:border-ARRTECH-yellow/50 transition-all"
                   >
                     <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-lg bg-ids-yellow/20 flex items-center justify-center">
-                        <Cpu className="text-ids-yellow" size={18} />
+                      <div className="w-10 h-10 rounded-lg bg-ARRTECH-yellow/20 flex items-center justify-center">
+                        <Cpu className="text-ARRTECH-yellow" size={18} />
                       </div>
                       <div>
                         <h4 className="font-bold text-sm">{chip.name}</h4>
@@ -436,12 +436,11 @@ export default function RfidTagsPage() {
                       </div>
                     </div>
                     <div className="text-right">
-                      <span className={`inline-block px-2 py-1 rounded text-xs font-medium ${
-                        chip.frequency === 'UHF' ? 'bg-ids-blue/20 text-ids-blue' :
-                        chip.frequency === 'HF' ? 'bg-ids-orange/20 text-ids-orange' :
-                        chip.frequency === 'NFC' ? 'bg-green-500/20 text-green-500' :
-                        'bg-ids-yellow/20 text-ids-yellow'
-                      }`}>{chip.frequency}</span>
+                      <span className={`inline-block px-2 py-1 rounded text-xs font-medium ${chip.frequency === 'UHF' ? 'bg-ARRTECH-blue/20 text-ARRTECH-blue' :
+                          chip.frequency === 'HF' ? 'bg-ARRTECH-orange/20 text-ARRTECH-orange' :
+                            chip.frequency === 'NFC' ? 'bg-green-500/20 text-green-500' :
+                              'bg-ARRTECH-yellow/20 text-ARRTECH-yellow'
+                        }`}>{chip.frequency}</span>
                       <p className="text-gray-400 text-xs mt-1">{chip.memory}</p>
                     </div>
                   </motion.div>
@@ -450,15 +449,15 @@ export default function RfidTagsPage() {
             </motion.div>
 
             {/* CTA Section */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="relative rounded-3xl overflow-hidden"
             >
               <div className="absolute inset-0">
-                <Image 
-                  src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop" 
+                <Image
+                  src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop"
                   alt="RFID Technology CTA"
                   fill
                   loading="lazy"
@@ -467,9 +466,9 @@ export default function RfidTagsPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/90 to-[#0f172a]/70"></div>
               </div>
-              <div className="absolute top-0 right-0 w-96 h-96 bg-ids-blue/20 rounded-full blur-[100px]"></div>
-              <div className="absolute bottom-0 left-0 w-96 h-96 bg-ids-orange/20 rounded-full blur-[100px]"></div>
-              
+              <div className="absolute top-0 right-0 w-96 h-96 bg-ARRTECH-blue/20 rounded-full blur-[100px]"></div>
+              <div className="absolute bottom-0 left-0 w-96 h-96 bg-ARRTECH-orange/20 rounded-full blur-[100px]"></div>
+
               <div className="relative z-10 p-8 md:p-16 text-center">
                 <motion.div
                   initial={{ scale: 0.8, opacity: 0 }}
@@ -477,20 +476,20 @@ export default function RfidTagsPage() {
                   viewport={{ once: true }}
                   className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white text-sm font-medium mb-6"
                 >
-                  <Sparkles size={16} className="text-ids-yellow" /> Become Our Partner
+                  <Sparkles size={16} className="text-ARRTECH-yellow" /> Become Our Partner
                 </motion.div>
                 <h3 className="text-3xl md:text-5xl font-bold mb-6">Start Your RFID Journey Today</h3>
                 <p className="text-gray-300 text-lg mb-10 max-w-2xl mx-auto">
                   Get free samples and competitive pricing. Our team is ready to help you find the perfect RFID solution for your business.
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
-                  <motion.a 
+                  <motion.a
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    href="https://go.keka.com/attendance-management-software-india"
+                    href="/contact"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-8 py-4 rounded-full hover:bg-ids-blue hover:text-white transition-all"
+                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-8 py-4 rounded-full hover:bg-ARRTECH-blue hover:text-white transition-all"
                   >
                     Get Free Quote <ArrowRight size={18} />
                   </motion.a>

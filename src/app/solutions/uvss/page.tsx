@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Breadcrumb, SolutionSidebar, iotRoboticsMenu } from '@/components/solutions';
-import { 
+import {
   ArrowRight, Camera, ScanLine, AlertTriangle, Shield,
   Building2, Landmark, Plane, Factory
 } from 'lucide-react';
@@ -22,13 +22,13 @@ const systemComponents = [
     name: 'ANPR Integration',
     specs: ['Plate capture', 'Database link', 'Auto-matching'],
     output: 'Vehicle identification',
-    color: 'bg-ids-orange'
+    color: 'bg-ARRTECH-orange'
   },
   {
     name: 'Analysis Software',
     specs: ['AI detection', 'Comparison mode', 'Alert system'],
     output: 'Threat identification',
-    color: 'bg-ids-blue'
+    color: 'bg-ARRTECH-blue'
   }
 ];
 
@@ -62,7 +62,7 @@ const staggerContainer = {
 export default function UVSSPage() {
   const pageTitle = 'Under Vehicle Surveillance (UVSS)';
   const parentService = 'IoT & Robotics';
-  
+
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -80,17 +80,17 @@ export default function UVSSPage() {
           <SolutionSidebar menuTitle={parentService} sections={iotRoboticsMenu} />
 
           <main className="w-full lg:w-3/4 order-1 lg:order-2">
-            
+
             {/* Hero Section */}
-            <motion.div 
+            <motion.div
               ref={heroRef}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="relative rounded-3xl overflow-hidden mb-16"
             >
               <motion.div style={{ y: heroY }} className="absolute inset-0">
-                <Image 
-                  src="https://images.unsplash.com/photo-1590504805596-27483de7e39e?q=80&w=2070&auto=format&fit=crop" 
+                <Image
+                  src="https://images.unsplash.com/photo-1590504805596-27483de7e39e?q=80&w=2070&auto=format&fit=crop"
                   alt="UVSS System"
                   fill
                   priority
@@ -100,8 +100,8 @@ export default function UVSSPage() {
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/80 to-transparent"></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-[#0f172a]/20"></div>
-              
-              <motion.div 
+
+              <motion.div
                 style={{ opacity: heroOpacity }}
                 className="relative z-10 p-8 md:p-12 h-[420px] md:h-[480px] flex flex-col justify-end"
               >
@@ -114,7 +114,7 @@ export default function UVSSPage() {
                     <ScanLine size={16} /> High-Security Scanning
                   </span>
                 </motion.div>
-                <motion.h1 
+                <motion.h1
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.6 }}
@@ -123,7 +123,7 @@ export default function UVSSPage() {
                   Under Vehicle<br />
                   <span className="text-red-400">Surveillance Systems</span>
                 </motion.h1>
-                <motion.p 
+                <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.6 }}
@@ -137,7 +137,7 @@ export default function UVSSPage() {
                   transition={{ delay: 0.5, duration: 0.6 }}
                   className="flex flex-wrap gap-4"
                 >
-                  <Link 
+                  <Link
                     href="/contact"
                     className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-red-400 hover:text-black transition-all group"
                   >
@@ -148,23 +148,23 @@ export default function UVSSPage() {
             </motion.div>
 
             {/* Section 1: System Components */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-red-500 to-ids-orange rounded-full"></div>
+                <div className="w-12 h-1 bg-gradient-to-r from-red-500 to-ARRTECH-orange rounded-full"></div>
                 <span className="text-red-400 font-medium">System</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 System Components
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-3 gap-6">
                 {systemComponents.map((comp, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -6 }}
@@ -186,30 +186,30 @@ export default function UVSSPage() {
             </motion.section>
 
             {/* Section 2: Features */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-orange to-ids-blue rounded-full"></div>
-                <span className="text-ids-orange font-medium">Capabilities</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-orange to-ARRTECH-blue rounded-full"></div>
+                <span className="text-ARRTECH-orange font-medium">Capabilities</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 Key Features
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 gap-5">
                 {features.map((feat, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ x: 4 }}
-                    className="flex items-center gap-4 p-5 rounded-xl bg-white/5 border border-white/5 hover:border-ids-orange/40 transition-all"
+                    className="flex items-center gap-4 p-5 rounded-xl bg-white/5 border border-white/5 hover:border-ARRTECH-orange/40 transition-all"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-ids-orange/20 to-ids-blue/10 flex items-center justify-center shrink-0">
-                      <feat.icon className="text-ids-orange" size={22} />
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-ARRTECH-orange/20 to-ARRTECH-blue/10 flex items-center justify-center shrink-0">
+                      <feat.icon className="text-ARRTECH-orange" size={22} />
                     </div>
                     <div>
                       <h3 className="font-bold mb-0.5">{feat.name}</h3>
@@ -221,30 +221,30 @@ export default function UVSSPage() {
             </motion.section>
 
             {/* Section 3: Deployment Sites */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-blue to-green-500 rounded-full"></div>
-                <span className="text-ids-blue font-medium">Applications</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-blue to-green-500 rounded-full"></div>
+                <span className="text-ARRTECH-blue font-medium">Applications</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 High-Security Sites
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 gap-5">
                 {deploymentSites.map((site, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -4 }}
-                    className="flex items-center gap-4 p-5 rounded-xl bg-gradient-to-b from-white/5 to-transparent border border-white/10 hover:border-ids-blue/40 transition-all"
+                    className="flex items-center gap-4 p-5 rounded-xl bg-gradient-to-b from-white/5 to-transparent border border-white/10 hover:border-ARRTECH-blue/40 transition-all"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-ids-blue/20 to-green-500/10 flex items-center justify-center shrink-0">
-                      <site.icon className="text-ids-blue" size={22} />
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-ARRTECH-blue/20 to-green-500/10 flex items-center justify-center shrink-0">
+                      <site.icon className="text-ARRTECH-blue" size={22} />
                     </div>
                     <div>
                       <h3 className="font-bold mb-0.5">{site.name}</h3>
@@ -256,11 +256,11 @@ export default function UVSSPage() {
             </motion.section>
 
             {/* CTA Section */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-gradient-to-r from-red-500/10 via-ids-orange/5 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
+              className="bg-gradient-to-r from-red-500/10 via-ARRTECH-orange/5 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
             >
               <div className="absolute top-0 right-0 w-72 h-72 bg-red-500/10 rounded-full blur-[100px]"></div>
               <div className="relative z-10">

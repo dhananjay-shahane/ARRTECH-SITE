@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Breadcrumb, SolutionSidebar, identityAccessMenu } from '@/components/solutions';
-import { 
+import {
   ArrowRight, AlertTriangle, Radio, Eye, Bell,
   Shield, Lock, Smartphone, Clock, Zap, MonitorCheck
 } from 'lucide-react';
@@ -67,7 +67,7 @@ const staggerContainer = {
 export default function IntrusionMonitoringPage() {
   const pageTitle = 'Intrusion Detection & Monitoring';
   const parentService = 'Identity & Access';
-  
+
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -85,17 +85,17 @@ export default function IntrusionMonitoringPage() {
           <SolutionSidebar menuTitle={parentService} sections={identityAccessMenu} />
 
           <main className="w-full lg:w-3/4 order-1 lg:order-2">
-            
+
             {/* Hero Section */}
-            <motion.div 
+            <motion.div
               ref={heroRef}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="relative rounded-3xl overflow-hidden mb-16"
             >
               <motion.div style={{ y: heroY }} className="absolute inset-0">
-                <Image 
-                  src="https://images.unsplash.com/photo-1558002038-1055907df827?q=80&w=2070&auto=format&fit=crop" 
+                <Image
+                  src="https://images.unsplash.com/photo-1558002038-1055907df827?q=80&w=2070&auto=format&fit=crop"
                   alt="Intrusion Detection"
                   fill
                   priority
@@ -105,8 +105,8 @@ export default function IntrusionMonitoringPage() {
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/80 to-transparent"></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-[#0f172a]/20"></div>
-              
-              <motion.div 
+
+              <motion.div
                 style={{ opacity: heroOpacity }}
                 className="relative z-10 p-8 md:p-12 h-[420px] md:h-[480px] flex flex-col justify-end"
               >
@@ -119,7 +119,7 @@ export default function IntrusionMonitoringPage() {
                     <AlertTriangle size={16} /> 24/7 Monitoring
                   </span>
                 </motion.div>
-                <motion.h1 
+                <motion.h1
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.6 }}
@@ -128,7 +128,7 @@ export default function IntrusionMonitoringPage() {
                   Intrusion Detection<br />
                   <span className="text-red-400">& Monitoring</span>
                 </motion.h1>
-                <motion.p 
+                <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.6 }}
@@ -142,7 +142,7 @@ export default function IntrusionMonitoringPage() {
                   transition={{ delay: 0.5, duration: 0.6 }}
                   className="flex flex-wrap gap-4"
                 >
-                  <Link 
+                  <Link
                     href="/contact"
                     className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-red-500 hover:text-white transition-all group"
                   >
@@ -156,14 +156,14 @@ export default function IntrusionMonitoringPage() {
             </motion.div>
 
             {/* Section 1: Detection Technologies */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-red-500 to-ids-orange rounded-full"></div>
+                <div className="w-12 h-1 bg-gradient-to-r from-red-500 to-ARRTECH-orange rounded-full"></div>
                 <span className="text-red-400 font-medium">Sensors</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">
@@ -172,16 +172,16 @@ export default function IntrusionMonitoringPage() {
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 Multiple sensor types for comprehensive perimeter and interior protection.
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 gap-6">
                 {detectionTech.map((tech, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -4 }}
                     className="flex items-start gap-4 p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-red-500/30 transition-all group"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500/20 to-ids-orange/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500/20 to-ARRTECH-orange/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                       <tech.icon className="text-red-400" size={24} />
                     </div>
                     <div>
@@ -197,32 +197,32 @@ export default function IntrusionMonitoringPage() {
             </motion.section>
 
             {/* Section 2: Alert Response Flow */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-orange to-ids-yellow rounded-full"></div>
-                <span className="text-ids-orange font-medium">Response</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-orange to-ARRTECH-yellow rounded-full"></div>
+                <span className="text-ARRTECH-orange font-medium">Response</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 From Detection to Response
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-4 gap-6">
                 {alertActions.map((action, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     className="relative p-5 rounded-2xl bg-gradient-to-b from-white/5 to-transparent border border-white/5 text-center"
                   >
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-ids-orange text-black flex items-center justify-center font-bold text-sm">
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-ARRTECH-orange text-black flex items-center justify-center font-bold text-sm">
                       {action.step}
                     </div>
-                    <div className="w-12 h-12 mx-auto rounded-xl bg-gradient-to-br from-ids-orange/20 to-ids-yellow/10 flex items-center justify-center mt-4 mb-3">
-                      <action.icon className="text-ids-orange" size={22} />
+                    <div className="w-12 h-12 mx-auto rounded-xl bg-gradient-to-br from-ARRTECH-orange/20 to-ARRTECH-yellow/10 flex items-center justify-center mt-4 mb-3">
+                      <action.icon className="text-ARRTECH-orange" size={22} />
                     </div>
                     <h3 className="font-bold mb-1">{action.title}</h3>
                     <p className="text-gray-400 text-xs">{action.desc}</p>
@@ -232,30 +232,30 @@ export default function IntrusionMonitoringPage() {
             </motion.section>
 
             {/* Section 3: System Features */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-blue to-green-500 rounded-full"></div>
-                <span className="text-ids-blue font-medium">Features</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-blue to-green-500 rounded-full"></div>
+                <span className="text-ARRTECH-blue font-medium">Features</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 Smart System Capabilities
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-3 gap-6">
                 {features.map((feature, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -6 }}
-                    className="p-6 rounded-2xl bg-white/5 border border-white/5 hover:border-ids-blue/40 transition-all group text-center"
+                    className="p-6 rounded-2xl bg-white/5 border border-white/5 hover:border-ARRTECH-blue/40 transition-all group text-center"
                   >
-                    <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-ids-blue/20 to-green-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                      <feature.icon className="text-ids-blue" size={26} />
+                    <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-ARRTECH-blue/20 to-green-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                      <feature.icon className="text-ARRTECH-blue" size={26} />
                     </div>
                     <h3 className="font-bold text-lg mb-2">{feature.title}</h3>
                     <p className="text-gray-400 text-sm">{feature.desc}</p>
@@ -265,11 +265,11 @@ export default function IntrusionMonitoringPage() {
             </motion.section>
 
             {/* CTA Section */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-gradient-to-r from-red-500/10 via-ids-orange/5 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
+              className="bg-gradient-to-r from-red-500/10 via-ARRTECH-orange/5 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
             >
               <div className="absolute top-0 right-0 w-72 h-72 bg-red-500/10 rounded-full blur-[100px]"></div>
               <div className="relative z-10">

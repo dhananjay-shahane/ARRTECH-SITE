@@ -25,7 +25,7 @@ export const Logo: React.FC<LogoProps> = ({
           }`}
         >
           <Image
-            src="/arrtech-emblem.png"
+            src="/arrtech-emblem.webp"
             alt="ARRTECH Logo"
             width={40}
             height={40}

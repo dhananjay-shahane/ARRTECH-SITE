@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CheckCircle2, ArrowUpRight, Globe, Smartphone, Users, ShoppingCart, ChevronLeft, ChevronRight } from 'lucide-react';
+import { DARK_BLUR_DATA_URL } from '@/lib/image-utils';
 
 const slides = [
   {
@@ -66,7 +67,7 @@ export const Hero: React.FC = () => {
       </div>
 
       <div className="container mx-auto px-6 relative z-10 pb-12 md:pb-10">
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="wait">
           <motion.div 
             key={currentSlide}
             initial={{ opacity: 0, y: 20 }}
@@ -135,6 +136,9 @@ export const Hero: React.FC = () => {
                   fill
                   priority={currentSlide === 0}
                   loading={currentSlide === 0 ? undefined : 'lazy'}
+                  quality={75}
+                  placeholder="blur"
+                  blurDataURL={DARK_BLUR_DATA_URL}
                   sizes="(max-width: 768px) 320px, 400px"
                   className="object-cover rounded-[30px] shadow-2xl"
                 />
@@ -167,25 +171,26 @@ export const Hero: React.FC = () => {
         <div className="container mx-auto">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
             {[
-              { title: 'Website Development', icon: Globe },
-              { title: 'Mobile App Development', icon: Smartphone },
-              { title: 'Hire Dedicated Resources', icon: Users },
-              { title: 'Open Source & Ecommerce', icon: ShoppingCart },
+              { title: 'Website Development', icon: Globe, href: '/solutions/web-development' },
+              { title: 'Mobile App Development', icon: Smartphone, href: '/software/web-mobile-app-dev-flutter-react' },
+              { title: 'Hire Dedicated Resources', icon: Users, href: '/contact' },
+              { title: 'Open Source & Ecommerce', icon: ShoppingCart, href: '/software/e-commerce-platforms' },
             ].map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.6 + (index * 0.1) }}
-                className="bg-white rounded-2xl md:rounded-full p-3 md:p-2 md:pr-6 flex flex-col md:flex-row items-center gap-2 md:gap-3 shadow-xl hover:-translate-y-1 hover:shadow-2xl transition-all cursor-pointer border border-slate-100 text-center md:text-left"
-              >
-                <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#F97316] flex items-center justify-center shrink-0 mb-1 md:mb-0">
-                  <item.icon size={20} className="text-white" />
-                </div>
-                <span className="text-slate-800 font-bold text-[11px] md:text-sm leading-tight">
-                  {item.title}
-                </span>
-              </motion.div>
+              <Link key={item.title} href={item.href} className="block">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 + index * 0.08 }}
+                  className="bg-white rounded-2xl md:rounded-full p-3 md:p-2 md:pr-6 flex flex-col md:flex-row items-center gap-2 md:gap-3 shadow-xl hover:-translate-y-1 hover:shadow-2xl transition-all cursor-pointer border border-slate-100 text-center md:text-left h-full"
+                >
+                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#F97316] flex items-center justify-center shrink-0 mb-1 md:mb-0">
+                    <item.icon size={20} className="text-white" />
+                  </div>
+                  <span className="text-slate-800 font-bold text-[11px] md:text-sm leading-tight">
+                    {item.title}
+                  </span>
+                </motion.div>
+              </Link>
             ))}
           </div>
         </div>

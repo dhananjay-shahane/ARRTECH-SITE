@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
+import { LIGHT_BLUR_DATA_URL } from '@/lib/image-utils';
 
 const footerSections = [
   {
@@ -88,11 +89,13 @@ export const Footer = () => {
               aria-label="ARRTECH Home"
             >
               <Image
-                src="/arrtech_logo.png"
+                src="/arrtech_logo.webp"
                 alt="ARRTECH APPS AND DATA SOLUTIONS Logo"
                 width={96}
                 height={96}
                 loading="lazy"
+                placeholder="blur"
+                blurDataURL={LIGHT_BLUR_DATA_URL}
                 sizes="96px"
                 className="w-20 h-20 object-contain"
               />

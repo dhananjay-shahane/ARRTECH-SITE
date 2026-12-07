@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Breadcrumb, SolutionSidebar, identityAccessMenu } from '@/components/solutions';
-import { 
+import {
   ArrowRight, Radio, Wifi, Usb, Monitor,
   Building, Factory, ShoppingCart, Truck, CheckCircle2
 } from 'lucide-react';
@@ -18,7 +18,7 @@ const readerTypes = [
     range: '5-15 cm',
     use: 'Card enrollment, desktop applications',
     icon: Monitor,
-    color: 'bg-ids-blue'
+    color: 'bg-ARRTECH-blue'
   },
   {
     name: 'Wall Readers',
@@ -26,7 +26,7 @@ const readerTypes = [
     range: '5-15 cm',
     use: 'Door access control, time attendance',
     icon: Building,
-    color: 'bg-ids-orange'
+    color: 'bg-ARRTECH-orange'
   },
   {
     name: 'Fixed UHF Readers',
@@ -42,7 +42,7 @@ const readerTypes = [
     range: '1-8 meters',
     use: 'Inventory, asset tracking',
     icon: Wifi,
-    color: 'bg-ids-yellow'
+    color: 'bg-ARRTECH-yellow'
   }
 ];
 
@@ -75,7 +75,7 @@ const staggerContainer = {
 export default function RfidReadersPage() {
   const pageTitle = 'RFID Reader Systems';
   const parentService = 'Identity & Access';
-  
+
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -93,17 +93,17 @@ export default function RfidReadersPage() {
           <SolutionSidebar menuTitle={parentService} sections={identityAccessMenu} />
 
           <main className="w-full lg:w-3/4 order-1 lg:order-2">
-            
+
             {/* Hero Section */}
-            <motion.div 
+            <motion.div
               ref={heroRef}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="relative rounded-3xl overflow-hidden mb-16"
             >
               <motion.div style={{ y: heroY }} className="absolute inset-0">
-                <Image 
-                  src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2070&auto=format&fit=crop" 
+                <Image
+                  src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2070&auto=format&fit=crop"
                   alt="RFID Reader Systems"
                   fill
                   priority
@@ -113,8 +113,8 @@ export default function RfidReadersPage() {
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/80 to-transparent"></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-[#0f172a]/20"></div>
-              
-              <motion.div 
+
+              <motion.div
                 style={{ opacity: heroOpacity }}
                 className="relative z-10 p-8 md:p-12 h-[420px] md:h-[480px] flex flex-col justify-end"
               >
@@ -123,20 +123,20 @@ export default function RfidReadersPage() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.2, duration: 0.6 }}
                 >
-                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ids-orange/20 backdrop-blur-sm rounded-full text-ids-orange text-sm font-medium mb-4">
+                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ARRTECH-orange/20 backdrop-blur-sm rounded-full text-ARRTECH-orange text-sm font-medium mb-4">
                     <Radio size={16} /> RFID Hardware
                   </span>
                 </motion.div>
-                <motion.h1 
+                <motion.h1
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.6 }}
                   className="text-4xl md:text-5xl font-bold mb-4 leading-tight"
                 >
                   RFID Reader<br />
-                  <span className="text-ids-orange">Systems</span>
+                  <span className="text-ARRTECH-orange">Systems</span>
                 </motion.h1>
-                <motion.p 
+                <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.6 }}
@@ -150,9 +150,9 @@ export default function RfidReadersPage() {
                   transition={{ delay: 0.5, duration: 0.6 }}
                   className="flex flex-wrap gap-4"
                 >
-                  <Link 
+                  <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ids-orange hover:text-black transition-all group"
+                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ARRTECH-orange hover:text-black transition-all group"
                   >
                     Get Reader Quote <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </Link>
@@ -161,23 +161,23 @@ export default function RfidReadersPage() {
             </motion.div>
 
             {/* Section 1: Reader Types */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-orange to-ids-blue rounded-full"></div>
-                <span className="text-ids-orange font-medium">Hardware</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-orange to-ARRTECH-blue rounded-full"></div>
+                <span className="text-ARRTECH-orange font-medium">Hardware</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 Reader Categories
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 gap-6">
                 {readerTypes.map((reader, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -4 }}
@@ -185,7 +185,7 @@ export default function RfidReadersPage() {
                   >
                     <div className="flex items-start gap-4">
                       <div className={`w-12 h-12 rounded-xl ${reader.color}/20 flex items-center justify-center shrink-0`}>
-                        <reader.icon className={`${reader.color === 'bg-ids-blue' ? 'text-ids-blue' : reader.color === 'bg-ids-orange' ? 'text-ids-orange' : reader.color === 'bg-green-500' ? 'text-green-400' : 'text-ids-yellow'}`} size={22} />
+                        <reader.icon className={`${reader.color === 'bg-ARRTECH-blue' ? 'text-ARRTECH-blue' : reader.color === 'bg-ARRTECH-orange' ? 'text-ARRTECH-orange' : reader.color === 'bg-green-500' ? 'text-green-400' : 'text-ARRTECH-yellow'}`} size={22} />
                       </div>
                       <div className="flex-1">
                         <h3 className="font-bold text-lg mb-2">{reader.name}</h3>
@@ -196,7 +196,7 @@ export default function RfidReadersPage() {
                           </div>
                           <div className="flex justify-between text-gray-400">
                             <span>Range</span>
-                            <span className="text-ids-orange">{reader.range}</span>
+                            <span className="text-ARRTECH-orange">{reader.range}</span>
                           </div>
                         </div>
                         <p className="text-xs text-gray-400">{reader.use}</p>
@@ -208,20 +208,20 @@ export default function RfidReadersPage() {
             </motion.section>
 
             {/* Section 2: Frequencies */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-blue to-green-500 rounded-full"></div>
-                <span className="text-ids-blue font-medium">Frequencies</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-blue to-green-500 rounded-full"></div>
+                <span className="text-ARRTECH-blue font-medium">Frequencies</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 Supported Frequencies
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
@@ -233,12 +233,12 @@ export default function RfidReadersPage() {
                   </thead>
                   <tbody>
                     {frequencies.map((freq, i) => (
-                      <motion.tr 
+                      <motion.tr
                         key={i}
                         variants={fadeInUp}
                         className="border-b border-white/5 hover:bg-white/5 transition-colors"
                       >
-                        <td className="py-3 px-4 text-ids-orange font-medium">{freq.freq}</td>
+                        <td className="py-3 px-4 text-ARRTECH-orange font-medium">{freq.freq}</td>
                         <td className="py-3 px-4 text-gray-300">{freq.protocols}</td>
                         <td className="py-3 px-4 text-gray-400">{freq.readers}</td>
                       </motion.tr>
@@ -249,28 +249,28 @@ export default function RfidReadersPage() {
             </motion.section>
 
             {/* Section 3: Integration Options */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-ids-yellow rounded-full"></div>
+                <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-ARRTECH-yellow rounded-full"></div>
                 <span className="text-green-400 font-medium">Integration</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 Connection Options
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 gap-5">
                 {integrations.map((item, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     className="flex items-start gap-4 p-5 rounded-xl bg-white/5 border border-white/5 hover:border-green-500/40 transition-all"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500/20 to-ids-yellow/10 flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500/20 to-ARRTECH-yellow/10 flex items-center justify-center shrink-0">
                       <item.icon className="text-green-400" size={20} />
                     </div>
                     <div>
@@ -283,13 +283,13 @@ export default function RfidReadersPage() {
             </motion.section>
 
             {/* CTA Section */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-gradient-to-r from-ids-orange/10 via-ids-yellow/5 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
+              className="bg-gradient-to-r from-ARRTECH-orange/10 via-ARRTECH-yellow/5 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
             >
-              <div className="absolute top-0 right-0 w-72 h-72 bg-ids-orange/10 rounded-full blur-[100px]"></div>
+              <div className="absolute top-0 right-0 w-72 h-72 bg-ARRTECH-orange/10 rounded-full blur-[100px]"></div>
               <div className="relative z-10">
                 <h3 className="text-2xl md:text-3xl font-bold mb-4">Find the Right Reader</h3>
                 <p className="text-gray-300 mb-8 max-w-2xl">
@@ -298,7 +298,7 @@ export default function RfidReadersPage() {
                 <div className="flex flex-wrap gap-4">
                   <Link
                     href="/contact"
-                    className="bg-white text-black font-bold px-8 py-3 rounded-full hover:bg-ids-orange transition-colors flex items-center gap-2 group"
+                    className="bg-white text-black font-bold px-8 py-3 rounded-full hover:bg-ARRTECH-orange transition-colors flex items-center gap-2 group"
                   >
                     Get Recommendation <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </Link>

@@ -5,8 +5,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Breadcrumb, SolutionSidebar, identityAccessMenu } from '@/components/solutions';
-import { 
-  ArrowRight, Sparkles, Shield, Eye, Layers, 
+import {
+  ArrowRight, Sparkles, Shield, Eye, Layers,
   CreditCard, Building, GraduationCap, BadgeCheck, Zap
 } from 'lucide-react';
 
@@ -16,21 +16,21 @@ const laminateTypes = [
     name: 'Generic Holographic',
     desc: 'Standard holographic pattern overlay for basic security',
     security: 'Basic',
-    applications: ['Staff IDs', 'Membership cards', 'Access badges'],
-    color: 'bg-ids-blue'
+    applications: ['Staff ARRTECH', 'Membership cards', 'Access badges'],
+    color: 'bg-ARRTECH-blue'
   },
   {
     name: 'Custom Holographic',
     desc: 'Your logo and design embedded in holographic foil',
     security: 'High',
-    applications: ['Corporate cards', 'Government IDs', 'Student cards'],
-    color: 'bg-ids-orange'
+    applications: ['Corporate cards', 'Government ARRTECH', 'Student cards'],
+    color: 'bg-ARRTECH-orange'
   },
   {
     name: 'Security Laminate',
     desc: 'Micro-text, guilloche, UV features in laminate',
     security: 'Very High',
-    applications: ['National IDs', 'Licenses', 'Passports'],
+    applications: ['National ARRTECH', 'Licenses', 'Passports'],
     color: 'bg-green-500'
   }
 ];
@@ -47,7 +47,7 @@ const securityFeatures = [
 const applicationCards = [
   { icon: CreditCard, name: 'National ID Cards', desc: 'Government-grade security laminates' },
   { icon: Building, name: 'Corporate Badges', desc: 'Branded holographic overlays' },
-  { icon: GraduationCap, name: 'Student IDs', desc: 'Durable anti-counterfeit protection' },
+  { icon: GraduationCap, name: 'Student ARRTECH', desc: 'Durable anti-counterfeit protection' },
   { icon: BadgeCheck, name: 'Licenses & Permits', desc: 'Tamper-evident verification' }
 ];
 
@@ -65,7 +65,7 @@ const staggerContainer = {
 export default function HolographicLaminationPage() {
   const pageTitle = 'Holographic Lamination';
   const parentService = 'Identity & Access';
-  
+
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -83,17 +83,17 @@ export default function HolographicLaminationPage() {
           <SolutionSidebar menuTitle={parentService} sections={identityAccessMenu} />
 
           <main className="w-full lg:w-3/4 order-1 lg:order-2">
-            
+
             {/* Hero Section */}
-            <motion.div 
+            <motion.div
               ref={heroRef}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="relative rounded-3xl overflow-hidden mb-16"
             >
               <motion.div style={{ y: heroY }} className="absolute inset-0">
-                <Image 
-                  src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop" 
+                <Image
+                  src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop"
                   alt="Holographic Lamination"
                   fill
                   priority
@@ -103,8 +103,8 @@ export default function HolographicLaminationPage() {
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/80 to-transparent"></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-[#0f172a]/20"></div>
-              
-              <motion.div 
+
+              <motion.div
                 style={{ opacity: heroOpacity }}
                 className="relative z-10 p-8 md:p-12 h-[420px] md:h-[480px] flex flex-col justify-end"
               >
@@ -113,20 +113,20 @@ export default function HolographicLaminationPage() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.2, duration: 0.6 }}
                 >
-                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ids-orange/20 backdrop-blur-sm rounded-full text-ids-orange text-sm font-medium mb-4">
+                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ARRTECH-orange/20 backdrop-blur-sm rounded-full text-ARRTECH-orange text-sm font-medium mb-4">
                     <Sparkles size={16} /> Card Security
                   </span>
                 </motion.div>
-                <motion.h1 
+                <motion.h1
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.6 }}
                   className="text-4xl md:text-5xl font-bold mb-4 leading-tight"
                 >
                   Holographic<br />
-                  <span className="text-ids-orange">Lamination</span>
+                  <span className="text-ARRTECH-orange">Lamination</span>
                 </motion.h1>
-                <motion.p 
+                <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.6 }}
@@ -140,9 +140,9 @@ export default function HolographicLaminationPage() {
                   transition={{ delay: 0.5, duration: 0.6 }}
                   className="flex flex-wrap gap-4"
                 >
-                  <Link 
+                  <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ids-orange hover:text-black transition-all group"
+                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ARRTECH-orange hover:text-black transition-all group"
                   >
                     Get Sample Kit <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </Link>
@@ -151,23 +151,23 @@ export default function HolographicLaminationPage() {
             </motion.div>
 
             {/* Section 1: Laminate Types */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-orange to-ids-yellow rounded-full"></div>
-                <span className="text-ids-orange font-medium">Options</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-orange to-ARRTECH-yellow rounded-full"></div>
+                <span className="text-ARRTECH-orange font-medium">Options</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 Laminate Types
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-3 gap-6">
                 {laminateTypes.map((type, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -6 }}
@@ -190,29 +190,29 @@ export default function HolographicLaminationPage() {
             </motion.section>
 
             {/* Section 2: Security Features */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-blue to-green-500 rounded-full"></div>
-                <span className="text-ids-blue font-medium">Features</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-blue to-green-500 rounded-full"></div>
+                <span className="text-ARRTECH-blue font-medium">Features</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 Security Elements
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 gap-5">
                 {securityFeatures.map((feature, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
-                    className="flex items-start gap-4 p-5 rounded-xl bg-white/5 border border-white/5 hover:border-ids-blue/40 transition-all group"
+                    className="flex items-start gap-4 p-5 rounded-xl bg-white/5 border border-white/5 hover:border-ARRTECH-blue/40 transition-all group"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-ids-blue/20 to-green-500/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                      <feature.icon className="text-ids-blue" size={20} />
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-ARRTECH-blue/20 to-green-500/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                      <feature.icon className="text-ARRTECH-blue" size={20} />
                     </div>
                     <div>
                       <h3 className="font-bold mb-1">{feature.name}</h3>
@@ -224,29 +224,29 @@ export default function HolographicLaminationPage() {
             </motion.section>
 
             {/* Section 3: Applications */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-ids-yellow rounded-full"></div>
+                <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-ARRTECH-yellow rounded-full"></div>
                 <span className="text-green-400 font-medium">Applications</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 Where It&apos;s Used
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 gap-5">
                 {applicationCards.map((app, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -4 }}
                     className="flex items-center gap-4 p-5 rounded-xl bg-gradient-to-r from-white/5 to-transparent border border-white/10 hover:border-green-500/40 transition-all"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-ids-yellow/10 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-ARRTECH-yellow/10 flex items-center justify-center shrink-0">
                       <app.icon className="text-green-400" size={22} />
                     </div>
                     <div>
@@ -259,13 +259,13 @@ export default function HolographicLaminationPage() {
             </motion.section>
 
             {/* CTA Section */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-gradient-to-r from-ids-orange/10 via-ids-yellow/5 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
+              className="bg-gradient-to-r from-ARRTECH-orange/10 via-ARRTECH-yellow/5 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
             >
-              <div className="absolute top-0 right-0 w-72 h-72 bg-ids-orange/10 rounded-full blur-[100px]"></div>
+              <div className="absolute top-0 right-0 w-72 h-72 bg-ARRTECH-orange/10 rounded-full blur-[100px]"></div>
               <div className="relative z-10">
                 <h3 className="text-2xl md:text-3xl font-bold mb-4">Secure Your Cards</h3>
                 <p className="text-gray-300 mb-8 max-w-2xl">
@@ -274,7 +274,7 @@ export default function HolographicLaminationPage() {
                 <div className="flex flex-wrap gap-4">
                   <Link
                     href="/contact"
-                    className="bg-white text-black font-bold px-8 py-3 rounded-full hover:bg-ids-orange transition-colors flex items-center gap-2 group"
+                    className="bg-white text-black font-bold px-8 py-3 rounded-full hover:bg-ARRTECH-orange transition-colors flex items-center gap-2 group"
                   >
                     Request Samples <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </Link>

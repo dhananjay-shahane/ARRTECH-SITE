@@ -38,15 +38,14 @@ export const PROJECTS: Project[] = [
     title: 'Poskdhara E-Commerce Webapp',
     category: 'Web Development',
     description: 'A robust and scalable e-commerce web application with a seamless shopping experience and secure payment gateways.',
-    image: '/projects/poshakdhara.png',
+    image: '/projects/poshakdhara.webp',
     slug: 'poskdhara-e-commerce-webapp',
-    websiteUrl: 'https://example.com/poskdhara',
     caseStudy: {
       client: 'Retail Enterprise Group',
       timeline: '4 Months',
       images: [
-        '/projects/poshakdhara.png',
-        'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1200&auto=format&fit=crop'
+        '/projects/poshakdhara.webp',
+        'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=75&w=900&auto=format&fit=crop'
       ],
       overviewParagraphs: [
         'Poskdhara is a comprehensive e-commerce platform built to streamline online retail. It integrates advanced inventory management, a seamless checkout experience, and highly secure payment gateways to provide both the merchant and the consumer with a flawless shopping experience.',
@@ -69,15 +68,14 @@ export const PROJECTS: Project[] = [
     title: 'Ontime Trading App',
     category: 'Mobile App',
     description: 'A high-performance mobile trading platform providing real-time market data, secure transactions, and intuitive analytics for traders.',
-    image: '/projects/ontime-app.png',
+    image: '/projects/ontime-app.webp',
     slug: 'ontime-trading-app',
-    websiteUrl: 'https://example.com/ontime-trading',
     caseStudy: {
       client: 'Ontime Financials',
       timeline: '3 Months',
       images: [
-        '/projects/ontime-app.png',
-        'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?q=80&w=1200&auto=format&fit=crop'
+        '/projects/ontime-app.webp',
+        'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?q=75&w=900&auto=format&fit=crop'
       ],
       overviewParagraphs: [
         'The Ontime Trading App is a next-generation mobile brokerage platform designed for high-frequency retail traders. It delivers institutional-grade market data, advanced charting, and lightning-fast execution speeds directly to the users smartphone.',
@@ -99,15 +97,14 @@ export const PROJECTS: Project[] = [
     title: 'Yarn & Knots E-Commerce Website',
     category: 'Web Development',
     description: 'A beautifully crafted online storefront for artisanal yarn and craft products, featuring customized user journeys and cart management.',
-    image: '/projects/yarns-and-knots.png',
+    image: '/projects/yarns-and-knots.webp',
     slug: 'yarn-knots-e-commerce-website',
-    websiteUrl: 'https://example.com/yarn-knots',
     caseStudy: {
       client: 'Yarn & Knots Boutique',
       timeline: '3 Months',
       images: [
-        '/projects/yarns-and-knots.png',
-        'https://images.unsplash.com/photo-1584992236310-6edddc08acff?q=80&w=1200&auto=format&fit=crop'
+        '/projects/yarns-and-knots.webp',
+        'https://images.unsplash.com/photo-1584992236310-6edddc08acff?q=75&w=900&auto=format&fit=crop'
       ],
       overviewParagraphs: [
         'Yarn & Knots is a premium digital storefront designed for a high-end artisanal crafts boutique. The goal was to translate the tactile, cozy experience of a physical yarn store into a visually stunning online shopping experience.',
@@ -129,15 +126,14 @@ export const PROJECTS: Project[] = [
     title: 'EV Charging Station App',
     category: 'Mobile App',
     description: 'An innovative mobile solution for EV drivers to locate nearby charging stations, monitor charging status, and handle payments on the go.',
-    image: '/projects/ev-charging.png',
+    image: '/projects/ev-charging.webp',
     slug: 'ev-charging-station-app',
-    websiteUrl: 'https://example.com/ev-charging',
     caseStudy: {
       client: 'EcoCharge Networks',
       timeline: '5 Months',
       images: [
-        '/projects/ev-charging.png',
-        'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=80&w=1200&auto=format&fit=crop'
+        '/projects/ev-charging.webp',
+        'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=75&w=900&auto=format&fit=crop'
       ],
       overviewParagraphs: [
         'The EV Charging Station App is a comprehensive mobility solution designed to alleviate "range anxiety" for electric vehicle owners. It provides real-time visibility into the availability and status of thousands of charging ports across the country.',
@@ -159,15 +155,14 @@ export const PROJECTS: Project[] = [
     title: 'Kirana Store App',
     category: 'Mobile App',
     description: 'A comprehensive mobile solution designed for local grocers to manage inventory, track sales, and handle digital payments effortlessly.',
-    image: '/projects/kirana-app.png',
+    image: '/projects/kirana-app.webp',
     slug: 'kirana-store-app',
-    websiteUrl: 'https://example.com/kirana-store',
     caseStudy: {
       client: 'Local Retail Network',
       timeline: '4 Months',
       images: [
-        '/projects/kirana-app.png',
-        'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?q=80&w=1200&auto=format&fit=crop'
+        '/projects/kirana-app.webp',
+        'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?q=75&w=900&auto=format&fit=crop'
       ],
       overviewParagraphs: [
         'The Kirana Store App was engineered specifically for small to medium-sized local grocers (Kiranas) to digitize their operations. It transforms a standard smartphone into a powerful point-of-sale and inventory management system.',

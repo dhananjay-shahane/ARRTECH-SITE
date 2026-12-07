@@ -5,9 +5,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Breadcrumb, SolutionSidebar, identityAccessMenu } from '@/components/solutions';
-import { 
-  ArrowRight, CreditCard, Radio, Shield, Cpu, 
-  Layers, Building2, Key, Users, Wallet, 
+import {
+  ArrowRight, CreditCard, Radio, Shield, Cpu,
+  Layers, Building2, Key, Users, Wallet,
   BadgeCheck, Lock, Wifi, NfcIcon
 } from 'lucide-react';
 
@@ -29,7 +29,7 @@ const cardTechnologies = [
     range: '1-5 cm',
     security: 'High',
     useCase: 'Enterprise access, multi-application cards',
-    color: 'border-ids-blue/50'
+    color: 'border-ARRTECH-blue/50'
   },
   {
     icon: Cpu,
@@ -38,7 +38,7 @@ const cardTechnologies = [
     range: 'Contact + Contactless',
     security: 'Very High',
     useCase: 'Banking, government ID, transit',
-    color: 'border-ids-orange/50'
+    color: 'border-ARRTECH-orange/50'
   },
   {
     icon: NfcIcon,
@@ -47,31 +47,31 @@ const cardTechnologies = [
     range: 'Up to 10 cm',
     security: 'High',
     useCase: 'Mobile wallet integration, tap-to-pay',
-    color: 'border-ids-yellow/50'
+    color: 'border-ARRTECH-yellow/50'
   }
 ];
 
 // Solution Benefits - Horizontal timeline
 const solutionBenefits = [
-  { 
+  {
     step: '01',
     title: 'Unified Credential',
     desc: 'One card for door access, time attendance, parking, cafeteria, and logical access',
     icon: CreditCard
   },
-  { 
+  {
     step: '02',
     title: 'Encrypted Security',
     desc: 'AES-128/256 encryption with mutual authentication prevents cloning and data theft',
     icon: Lock
   },
-  { 
+  {
     step: '03',
     title: 'Scalable Deployment',
     desc: 'From 100 cardholders to 500,000+ without architecture changes or performance loss',
     icon: Layers
   },
-  { 
+  {
     step: '04',
     title: 'Future-Ready',
     desc: 'Migrate seamlessly to mobile credentials while maintaining existing infrastructure',
@@ -81,17 +81,17 @@ const solutionBenefits = [
 
 // Application Domains
 const applicationDomains = [
-  { 
+  {
     icon: Building2,
     name: 'Corporate Access Control',
     features: ['Employee ID badges', 'Floor-level restrictions', 'Integration with HR systems']
   },
-  { 
+  {
     icon: Key,
     name: 'Logical Access',
     features: ['PC login authentication', 'VPN access', 'Secure print release']
   },
-  { 
+  {
     icon: Users,
     name: 'Workforce Management',
     features: ['Time & attendance tracking', 'Shift management', 'Payroll integration']
@@ -109,10 +109,10 @@ const staggerContainer = {
   visible: { opacity: 1, transition: { staggerChildren: 0.12 } }
 };
 
-export default function RFIDSmartCardPage() {
+export default function RfidSmartCardPage() {
   const pageTitle = 'RFID & Smart Card Solutions';
   const parentService = 'Identity & Access';
-  
+
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -130,17 +130,17 @@ export default function RFIDSmartCardPage() {
           <SolutionSidebar menuTitle={parentService} sections={identityAccessMenu} />
 
           <main className="w-full lg:w-3/4 order-1 lg:order-2">
-            
+
             {/* Hero Section */}
-            <motion.div 
+            <motion.div
               ref={heroRef}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="relative rounded-3xl overflow-hidden mb-16"
             >
               <motion.div style={{ y: heroY }} className="absolute inset-0">
-                <Image 
-                  src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=2070&auto=format&fit=crop" 
+                <Image
+                  src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=2070&auto=format&fit=crop"
                   alt="RFID Smart Card Solutions"
                   fill
                   priority
@@ -150,8 +150,8 @@ export default function RFIDSmartCardPage() {
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/80 to-transparent"></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-[#0f172a]/20"></div>
-              
-              <motion.div 
+
+              <motion.div
                 style={{ opacity: heroOpacity }}
                 className="relative z-10 p-8 md:p-12 h-[420px] md:h-[480px] flex flex-col justify-end"
               >
@@ -160,20 +160,20 @@ export default function RFIDSmartCardPage() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.2, duration: 0.6 }}
                 >
-                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ids-blue/20 backdrop-blur-sm rounded-full text-ids-blue text-sm font-medium mb-4">
+                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ARRTECH-blue/20 backdrop-blur-sm rounded-full text-ARRTECH-blue text-sm font-medium mb-4">
                     <CreditCard size={16} /> Secure Credential Technology
                   </span>
                 </motion.div>
-                <motion.h1 
+                <motion.h1
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.6 }}
                   className="text-4xl md:text-5xl font-bold mb-4 leading-tight"
                 >
-                  RFID & <span className="text-ids-blue">Smart Card</span><br />
+                  RFID & <span className="text-ARRTECH-blue">Smart Card</span><br />
                   Solutions
                 </motion.h1>
-                <motion.p 
+                <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.6 }}
@@ -187,9 +187,9 @@ export default function RFIDSmartCardPage() {
                   transition={{ delay: 0.5, duration: 0.6 }}
                   className="flex flex-wrap gap-4"
                 >
-                  <Link 
+                  <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ids-blue hover:text-white transition-all group"
+                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ARRTECH-blue hover:text-white transition-all group"
                   >
                     Explore Solutions <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </Link>
@@ -201,15 +201,15 @@ export default function RFIDSmartCardPage() {
             </motion.div>
 
             {/* Section 1: Card Technologies - Comparison Grid */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-blue to-ids-orange rounded-full"></div>
-                <span className="text-ids-blue font-medium">Technology Spectrum</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-blue to-ARRTECH-orange rounded-full"></div>
+                <span className="text-ARRTECH-blue font-medium">Technology Spectrum</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">
                 Card Technologies for Every Use Case
@@ -217,10 +217,10 @@ export default function RFIDSmartCardPage() {
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 From legacy proximity systems to cutting-edge NFC credentials, we supply and integrate the full range of RFID technologies matched to your security requirements.
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 gap-6">
                 {cardTechnologies.map((tech, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ scale: 1.02 }}
@@ -235,7 +235,7 @@ export default function RFIDSmartCardPage() {
                         <div className="grid grid-cols-3 gap-2 mb-3">
                           <div>
                             <span className="text-xs text-gray-500 block">Frequency</span>
-                            <span className="text-sm text-ids-blue font-medium">{tech.frequency}</span>
+                            <span className="text-sm text-ARRTECH-blue font-medium">{tech.frequency}</span>
                           </div>
                           <div>
                             <span className="text-xs text-gray-500 block">Range</span>
@@ -243,7 +243,7 @@ export default function RFIDSmartCardPage() {
                           </div>
                           <div>
                             <span className="text-xs text-gray-500 block">Security</span>
-                            <span className="text-sm text-ids-orange font-medium">{tech.security}</span>
+                            <span className="text-sm text-ARRTECH-orange font-medium">{tech.security}</span>
                           </div>
                         </div>
                         <p className="text-gray-400 text-sm">{tech.useCase}</p>
@@ -255,15 +255,15 @@ export default function RFIDSmartCardPage() {
             </motion.section>
 
             {/* Section 2: Solution Value - Horizontal Steps */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-orange to-ids-yellow rounded-full"></div>
-                <span className="text-ids-orange font-medium">Solution Value</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-orange to-ARRTECH-yellow rounded-full"></div>
+                <span className="text-ARRTECH-orange font-medium">Solution Value</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">
                 Why Organizations Choose Smart Cards
@@ -271,18 +271,18 @@ export default function RFIDSmartCardPage() {
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 Smart cards deliver a compelling ROI by consolidating multiple systems onto a single, secure credential platform.
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {solutionBenefits.map((benefit, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -6 }}
-                    className="relative p-6 rounded-2xl bg-gradient-to-b from-white/5 to-transparent border border-white/10 hover:border-ids-blue/40 transition-all group"
+                    className="relative p-6 rounded-2xl bg-gradient-to-b from-white/5 to-transparent border border-white/10 hover:border-ARRTECH-blue/40 transition-all group"
                   >
-                    <span className="text-4xl font-bold text-white/10 absolute top-4 right-4 group-hover:text-ids-blue/20 transition-colors">{benefit.step}</span>
-                    <div className="w-12 h-12 rounded-xl bg-ids-blue/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                      <benefit.icon className="text-ids-blue" size={22} />
+                    <span className="text-4xl font-bold text-white/10 absolute top-4 right-4 group-hover:text-ARRTECH-blue/20 transition-colors">{benefit.step}</span>
+                    <div className="w-12 h-12 rounded-xl bg-ARRTECH-blue/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                      <benefit.icon className="text-ARRTECH-blue" size={22} />
                     </div>
                     <h3 className="font-bold text-lg mb-2">{benefit.title}</h3>
                     <p className="text-gray-400 text-sm leading-relaxed">{benefit.desc}</p>
@@ -292,14 +292,14 @@ export default function RFIDSmartCardPage() {
             </motion.section>
 
             {/* Section 3: Application Domains - Feature Blocks */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-ids-blue rounded-full"></div>
+                <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-ARRTECH-blue rounded-full"></div>
                 <span className="text-green-400 font-medium">Applications</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">
@@ -308,23 +308,23 @@ export default function RFIDSmartCardPage() {
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 A single smart card can serve multiple functions across your organization, reducing costs and simplifying credential management.
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-3 gap-6">
                 {applicationDomains.map((domain, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ scale: 1.03 }}
-                    className="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10 hover:border-ids-orange/40 transition-all"
+                    className="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10 hover:border-ARRTECH-orange/40 transition-all"
                   >
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-ids-orange/20 to-ids-yellow/20 flex items-center justify-center mb-5">
-                      <domain.icon className="text-ids-orange" size={28} />
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-ARRTECH-orange/20 to-ARRTECH-yellow/20 flex items-center justify-center mb-5">
+                      <domain.icon className="text-ARRTECH-orange" size={28} />
                     </div>
                     <h3 className="font-bold text-xl mb-4">{domain.name}</h3>
                     <ul className="space-y-3">
                       {domain.features.map((feature, j) => (
                         <li key={j} className="flex items-center gap-3 text-gray-300">
-                          <BadgeCheck size={16} className="text-ids-blue shrink-0" />
+                          <BadgeCheck size={16} className="text-ARRTECH-blue shrink-0" />
                           <span className="text-sm">{feature}</span>
                         </li>
                       ))}
@@ -335,14 +335,14 @@ export default function RFIDSmartCardPage() {
             </motion.section>
 
             {/* CTA Section */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-gradient-to-r from-ids-blue/10 via-ids-orange/10 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
+              className="bg-gradient-to-r from-ARRTECH-blue/10 via-ARRTECH-orange/10 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
             >
-              <div className="absolute top-0 right-0 w-72 h-72 bg-ids-blue/10 rounded-full blur-[100px]"></div>
-              <div className="absolute bottom-0 left-1/3 w-48 h-48 bg-ids-orange/10 rounded-full blur-[80px]"></div>
+              <div className="absolute top-0 right-0 w-72 h-72 bg-ARRTECH-blue/10 rounded-full blur-[100px]"></div>
+              <div className="absolute bottom-0 left-1/3 w-48 h-48 bg-ARRTECH-orange/10 rounded-full blur-[80px]"></div>
               <div className="relative z-10">
                 <h3 className="text-2xl md:text-3xl font-bold mb-4">Ready to Upgrade Your Credential Platform?</h3>
                 <p className="text-gray-300 mb-8 max-w-2xl">
@@ -351,7 +351,7 @@ export default function RFIDSmartCardPage() {
                 <div className="flex flex-wrap gap-4">
                   <Link
                     href="/contact"
-                    className="bg-white text-black font-bold px-8 py-3 rounded-full hover:bg-ids-blue hover:text-white transition-colors flex items-center gap-2 group"
+                    className="bg-white text-black font-bold px-8 py-3 rounded-full hover:bg-ARRTECH-blue hover:text-white transition-colors flex items-center gap-2 group"
                   >
                     Schedule Consultation <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </Link>

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Breadcrumb, SolutionSidebar, iotRoboticsMenu } from '@/components/solutions';
-import { 
+import {
   ArrowRight, Monitor, ToggleRight, Gauge, Lightbulb,
   Factory, Building, DoorOpen, Grid3X3
 } from 'lucide-react';
@@ -16,13 +16,13 @@ const productCategories = [
     name: 'Industrial Displays',
     products: ['7-segment LED', 'LCD modules', 'OLED panels'],
     interface: 'I2C, SPI, RS485',
-    color: 'bg-ids-blue'
+    color: 'bg-ARRTECH-blue'
   },
   {
     name: 'Relay Modules',
     products: ['1/2/4/8 channel', 'Solid state', 'DIN rail'],
     interface: 'Digital I/O, Modbus',
-    color: 'bg-ids-orange'
+    color: 'bg-ARRTECH-orange'
   },
   {
     name: 'Interface Components',
@@ -54,7 +54,7 @@ const staggerContainer = {
 export default function DisplaysRelaysPage() {
   const pageTitle = 'Displays & Relay Systems';
   const parentService = 'IoT & Robotics';
-  
+
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -72,17 +72,17 @@ export default function DisplaysRelaysPage() {
           <SolutionSidebar menuTitle={parentService} sections={iotRoboticsMenu} />
 
           <main className="w-full lg:w-3/4 order-1 lg:order-2">
-            
+
             {/* Hero Section */}
-            <motion.div 
+            <motion.div
               ref={heroRef}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="relative rounded-3xl overflow-hidden mb-16"
             >
               <motion.div style={{ y: heroY }} className="absolute inset-0">
-                <Image 
-                  src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop" 
+                <Image
+                  src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop"
                   alt="Displays & Relay Systems"
                   fill
                   priority
@@ -92,8 +92,8 @@ export default function DisplaysRelaysPage() {
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/80 to-transparent"></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-[#0f172a]/20"></div>
-              
-              <motion.div 
+
+              <motion.div
                 style={{ opacity: heroOpacity }}
                 className="relative z-10 p-8 md:p-12 h-[420px] md:h-[480px] flex flex-col justify-end"
               >
@@ -102,20 +102,20 @@ export default function DisplaysRelaysPage() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.2, duration: 0.6 }}
                 >
-                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ids-blue/20 backdrop-blur-sm rounded-full text-ids-blue text-sm font-medium mb-4">
+                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ARRTECH-blue/20 backdrop-blur-sm rounded-full text-ARRTECH-blue text-sm font-medium mb-4">
                     <Monitor size={16} /> Interface Components
                   </span>
                 </motion.div>
-                <motion.h1 
+                <motion.h1
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.6 }}
                   className="text-4xl md:text-5xl font-bold mb-4 leading-tight"
                 >
                   Displays &<br />
-                  <span className="text-ids-blue">Relay Systems</span>
+                  <span className="text-ARRTECH-blue">Relay Systems</span>
                 </motion.h1>
-                <motion.p 
+                <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.6 }}
@@ -129,9 +129,9 @@ export default function DisplaysRelaysPage() {
                   transition={{ delay: 0.5, duration: 0.6 }}
                   className="flex flex-wrap gap-4"
                 >
-                  <Link 
+                  <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ids-blue hover:text-black transition-all group"
+                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ARRTECH-blue hover:text-black transition-all group"
                   >
                     Browse Catalog <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </Link>
@@ -140,23 +140,23 @@ export default function DisplaysRelaysPage() {
             </motion.div>
 
             {/* Section 1: Product Categories */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-blue to-ids-orange rounded-full"></div>
-                <span className="text-ids-blue font-medium">Products</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-blue to-ARRTECH-orange rounded-full"></div>
+                <span className="text-ARRTECH-blue font-medium">Products</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 Product Categories
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-3 gap-6">
                 {productCategories.map((cat, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -6 }}
@@ -178,30 +178,30 @@ export default function DisplaysRelaysPage() {
             </motion.section>
 
             {/* Section 2: Use Cases */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-orange to-green-500 rounded-full"></div>
-                <span className="text-ids-orange font-medium">Applications</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-orange to-green-500 rounded-full"></div>
+                <span className="text-ARRTECH-orange font-medium">Applications</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 Use Cases
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 gap-5">
                 {useCases.map((use, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ x: 4 }}
-                    className="flex items-center gap-4 p-5 rounded-xl bg-white/5 border border-white/5 hover:border-ids-orange/40 transition-all"
+                    className="flex items-center gap-4 p-5 rounded-xl bg-white/5 border border-white/5 hover:border-ARRTECH-orange/40 transition-all"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-ids-orange/20 to-green-500/10 flex items-center justify-center shrink-0">
-                      <use.icon className="text-ids-orange" size={22} />
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-ARRTECH-orange/20 to-green-500/10 flex items-center justify-center shrink-0">
+                      <use.icon className="text-ARRTECH-orange" size={22} />
                     </div>
                     <div>
                       <h3 className="font-bold mb-0.5">{use.name}</h3>
@@ -213,13 +213,13 @@ export default function DisplaysRelaysPage() {
             </motion.section>
 
             {/* CTA Section */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-gradient-to-r from-ids-blue/10 via-ids-orange/5 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
+              className="bg-gradient-to-r from-ARRTECH-blue/10 via-ARRTECH-orange/5 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
             >
-              <div className="absolute top-0 right-0 w-72 h-72 bg-ids-blue/10 rounded-full blur-[100px]"></div>
+              <div className="absolute top-0 right-0 w-72 h-72 bg-ARRTECH-blue/10 rounded-full blur-[100px]"></div>
               <div className="relative z-10">
                 <h3 className="text-2xl md:text-3xl font-bold mb-4">Complete Your System</h3>
                 <p className="text-gray-300 mb-8 max-w-2xl">
@@ -228,7 +228,7 @@ export default function DisplaysRelaysPage() {
                 <div className="flex flex-wrap gap-4">
                   <Link
                     href="/contact"
-                    className="bg-white text-black font-bold px-8 py-3 rounded-full hover:bg-ids-blue transition-colors flex items-center gap-2 group"
+                    className="bg-white text-black font-bold px-8 py-3 rounded-full hover:bg-ARRTECH-blue transition-colors flex items-center gap-2 group"
                   >
                     Get Quote <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </Link>

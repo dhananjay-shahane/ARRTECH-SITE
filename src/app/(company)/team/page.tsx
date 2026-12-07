@@ -2,19 +2,23 @@
 
 import Image from 'next/image';
 import { FadeIn } from '@/components/ui';
+import { DARK_BLUR_DATA_URL, LIGHT_BLUR_DATA_URL } from '@/lib/image-utils';
 
 export default function TeamPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      
+
       {/* Hero Section */}
       <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop"
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=75&w=1400&auto=format&fit=crop"
             alt="ARRTECH Team Background"
             fill
             priority
+            quality={75}
+            placeholder="blur"
+            blurDataURL={DARK_BLUR_DATA_URL}
             sizes="100vw"
             className="object-cover"
           />
@@ -24,7 +28,7 @@ export default function TeamPage() {
         <div className="container mx-auto px-4 relative z-10 text-center">
           <FadeIn>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white tracking-wide">
-              Our <span className="text-ids-orange">Team</span>
+              Our <span className="text-ARRTECH-orange">Team</span>
             </h1>
             <p className="text-lg md:text-xl text-slate-200 max-w-2xl mx-auto leading-relaxed">
               Meet the brilliant minds and strategic leaders driving innovation behind <span className="text-[#F97316] font-semibold">ARRTECH</span>.
@@ -45,23 +49,23 @@ export default function TeamPage() {
                 <stop offset="100%" stopColor="#eab308" />
               </linearGradient>
             </defs>
-            <path 
-              d="M 50,0 C 50,200 180,300 180,400 C 180,500 50,600 50,800 L 10,800 C 10,600 100,500 100,400 C 100,300 10,200 10,0 Z" 
-              fill="url(#swoosh)" 
+            <path
+              d="M 50,0 C 50,200 180,300 180,400 C 180,500 50,600 50,800 L 10,800 C 10,600 100,500 100,400 C 100,300 10,200 10,0 Z"
+              fill="url(#swoosh)"
             />
           </svg>
         </div>
 
         <div className="container mx-auto px-6 md:px-12 relative z-10">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-16 lg:gap-8">
-            
+
             {/* Left Side: Text Content */}
             <div className="lg:w-1/2 lg:pr-16 z-10">
               <FadeIn>
                 <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-8 leading-tight tracking-tight">
-                  Why join <span className="text-ids-orange">ARRTECH?</span>
+                  Why join <span className="text-ARRTECH-orange">ARRTECH?</span>
                 </h2>
-                
+
                 <div className="space-y-6 text-slate-700 text-sm md:text-base leading-relaxed font-medium">
                   <p>
                     ARRTECH promotes a culture of impacting users' lives with our innovations. And we are looking for people who share, understand our vision and contribute to it. Our company facilitates an environment with open communication, togetherness and equal opportunities.
@@ -78,14 +82,16 @@ export default function TeamPage() {
               <FadeIn direction="left" className="relative w-full max-w-[450px] flex justify-center">
                 {/* Background Red Circle */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] md:w-[400px] md:h-[400px] bg-[#ff5536] rounded-full z-0 shadow-lg"></div>
-                
+
                 {/* Portrait Image inside a Pill shape */}
                 <Image
-                  src="/img/team-page-model.png"
+                  src="/img/team-page-model.webp"
                   alt="Join ARRTECH Team"
-                  width={1024}
-                  height={1536}
+                  width={800}
+                  height={1200}
                   loading="lazy"
+                  placeholder="blur"
+                  blurDataURL={LIGHT_BLUR_DATA_URL}
                   sizes="(max-width: 768px) 260px, 320px"
                   className="relative z-10 w-[260px] md:w-[320px] h-[380px] md:h-[480px] object-cover object-top rounded-t-full rounded-b-full shadow-2xl border-4 border-white"
                 />
@@ -101,12 +107,12 @@ export default function TeamPage() {
         <div className="container mx-auto px-4 max-w-5xl">
           <FadeIn>
             <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4 tracking-tight">Our Core <span className="text-ids-orange">Capabilities</span></h2>
+              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4 tracking-tight">Our Core <span className="text-ARRTECH-orange">Capabilities</span></h2>
               <p className="text-slate-500 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
                 We deliver exceptional results across a wide range of technologies, driven by a team of dedicated experts passionate about solving complex enterprise problems.
               </p>
             </div>
-            
+
             <div className="space-y-4">
               {[
                 { domain: 'Enterprise E-Commerce Solutions', projects: '4 Delivered', stack: 'Next.js, Node.js, Stripe' },
@@ -118,13 +124,13 @@ export default function TeamPage() {
                 { domain: 'Fintech & Secure Platforms', projects: '3 Delivered', stack: 'Java, Spring Boot, Auth0' },
               ].map((item, i) => (
                 <div key={i} className="group relative flex flex-col md:flex-row items-center justify-between p-5 md:p-6 bg-white border border-slate-200 hover:border-slate-300 rounded-sm hover:shadow-md transition-all duration-300 overflow-hidden">
-                  
+
                   {/* Left Edge Accent Polygon */}
                   <div className="absolute left-0 top-0 bottom-0 w-4 bg-[#ffe4d6]" style={{ clipPath: 'polygon(0 0, 100% 50%, 0 100%)' }}></div>
-                  
+
                   {/* Left Side: Domain */}
                   <div className="w-full md:w-1/3 mb-4 md:mb-0 pl-6 md:pl-8">
-                    <h3 className="font-bold text-slate-800 text-base md:text-lg group-hover:text-ids-orange transition-colors">{item.domain}</h3>
+                    <h3 className="font-bold text-slate-800 text-base md:text-lg group-hover:text-ARRTECH-orange transition-colors">{item.domain}</h3>
                   </div>
 
                   {/* Middle: Projects & Stack */}
@@ -156,12 +162,12 @@ export default function TeamPage() {
         <div className="container mx-auto px-4 max-w-7xl">
           <FadeIn>
             <div className="text-center mb-20">
-              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4 tracking-tight">Our Work <span className="text-ids-orange">Process</span></h2>
+              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4 tracking-tight">Our Work <span className="text-ARRTECH-orange">Process</span></h2>
               <p className="text-slate-500 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
                 A structured, transparent, and collaborative approach to transforming your ideas into powerful digital solutions.
               </p>
             </div>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4">
               {[
                 {
@@ -224,6 +230,6 @@ export default function TeamPage() {
       </section>
 
       {/* CTA Section */}
-          </div>
+    </div>
   );
 }

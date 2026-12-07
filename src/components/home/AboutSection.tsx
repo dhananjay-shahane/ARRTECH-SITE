@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { SECTION_HEADING_STYLES } from '@/constants/theme';
 import { motion } from 'framer-motion';
+import { LIGHT_BLUR_DATA_URL } from '@/lib/image-utils';
 
 
 export const AboutSection = () => {
@@ -29,10 +30,13 @@ export const AboutSection = () => {
             <div className="relative z-10 w-full max-w-[480px] aspect-[4/5] rounded-[2rem] p-2 border-2 border-[#F97316] bg-white shadow-2xl">
               <div className="w-full h-full rounded-[1.5rem] overflow-hidden relative">
                 <Image
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop"
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=75&w=800&auto=format&fit=crop"
                   alt="ARRTECH Engineering Team"
                   fill
                   loading="lazy"
+                  quality={75}
+                  placeholder="blur"
+                  blurDataURL={LIGHT_BLUR_DATA_URL}
                   sizes="(max-width: 768px) 100vw, 480px"
                   className="object-cover"
                 />
@@ -53,7 +57,7 @@ export const AboutSection = () => {
             </div>
 
             <h2 className={SECTION_HEADING_STYLES.primary}>
-              We are <span className="text-ids-orange">ARRTECH</span>
+              We are <span className="text-ARRTECH-orange">ARRTECH</span>
             </h2>
 
             <p className="text-slate-600 leading-relaxed mb-10 text-base md:text-lg">

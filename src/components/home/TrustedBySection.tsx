@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import Link from 'next/link';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { Handshake, Building2, Truck, Fingerprint, Building, Server, Car, Smartphone, Train, Sparkles } from 'lucide-react';
 import { SECTION_HEADING_STYLES } from '@/constants/theme';
@@ -76,7 +77,7 @@ export const TrustedBySection = () => {
             {/* Title */}
             <h2 className={`${SECTION_HEADING_STYLES.primary} mb-12`}>
               Where Industry<br />
-              Leaders <span className="text-ids-orange">Unite</span>
+              Leaders <span className="text-ARRTECH-orange">Unite</span>
             </h2>
 
             {/* CTA Card */}
@@ -87,14 +88,13 @@ export const TrustedBySection = () => {
               <p className="text-foreground-muted text-sm mb-5">
                 Trusted by government bodies and leading organizations across India.
               </p>
-              <motion.button
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.98 }}
-                className="bg-accent hover:bg-accent/90 text-white px-6 py-3 rounded-full text-sm font-semibold flex items-center gap-2 transition-colors"
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white px-6 py-3 rounded-full text-sm font-semibold transition-all hover:scale-[1.03] active:scale-[0.98] w-fit"
               >
                 Partner With Us
                 <Sparkles size={16} />
-              </motion.button>
+              </Link>
             </div>
           </motion.div>
 

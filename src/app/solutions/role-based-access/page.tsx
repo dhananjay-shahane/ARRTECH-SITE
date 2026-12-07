@@ -5,9 +5,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Breadcrumb, SolutionSidebar, identityAccessMenu } from '@/components/solutions';
-import { 
+import {
   ArrowRight, Users, Lock, Shield, Key,
-  Building2, Layers, UserCog, GitBranch, 
+  Building2, Layers, UserCog, GitBranch,
   ShieldCheck, Eye, Database, Settings
 } from 'lucide-react';
 
@@ -41,32 +41,32 @@ const accessModels = [
 
 // Role Hierarchy Visualization
 const roleHierarchy = [
-  { level: 1, role: 'Executive', zones: 'All Areas', color: 'bg-ids-orange' },
-  { level: 2, role: 'Department Head', zones: 'Department + Common', color: 'bg-ids-blue' },
-  { level: 3, role: 'Team Lead', zones: 'Team Zones + Common', color: 'bg-ids-yellow' },
+  { level: 1, role: 'Executive', zones: 'All Areas', color: 'bg-ARRTECH-orange' },
+  { level: 2, role: 'Department Head', zones: 'Department + Common', color: 'bg-ARRTECH-blue' },
+  { level: 3, role: 'Team Lead', zones: 'Team Zones + Common', color: 'bg-ARRTECH-yellow' },
   { level: 4, role: 'Employee', zones: 'Assigned Zones Only', color: 'bg-green-500' },
   { level: 5, role: 'Contractor', zones: 'Specific Project Areas', color: 'bg-gray-500' }
 ];
 
 // Policy Management Features
 const policyFeatures = [
-  { 
-    icon: GitBranch, 
+  {
+    icon: GitBranch,
     title: 'Inheritance & Nesting',
     desc: 'Create role hierarchies where child roles inherit parent permissions, simplifying administration'
   },
-  { 
-    icon: Clock, 
+  {
+    icon: Clock,
     title: 'Time-Based Restrictions',
     desc: 'Limit access to specific hours, days, or date ranges. Perfect for shift workers and temporary staff'
   },
-  { 
-    icon: Database, 
+  {
+    icon: Database,
     title: 'HR System Sync',
     desc: 'Auto-provision and de-provision access based on employee status changes in SAP, Workday, or custom HRMS'
   },
-  { 
-    icon: Eye, 
+  {
+    icon: Eye,
     title: 'Access Reviews',
     desc: 'Scheduled certification campaigns to validate user entitlements and maintain least-privilege compliance'
   }
@@ -89,7 +89,7 @@ const staggerContainer = {
 export default function RoleBasedAccessPage() {
   const pageTitle = 'Role-Based Access Management';
   const parentService = 'Identity & Access';
-  
+
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -107,17 +107,17 @@ export default function RoleBasedAccessPage() {
           <SolutionSidebar menuTitle={parentService} sections={identityAccessMenu} />
 
           <main className="w-full lg:w-3/4 order-1 lg:order-2">
-            
+
             {/* Hero Section */}
-            <motion.div 
+            <motion.div
               ref={heroRef}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="relative rounded-3xl overflow-hidden mb-16"
             >
               <motion.div style={{ y: heroY }} className="absolute inset-0">
-                <Image 
-                  src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=2070&auto=format&fit=crop" 
+                <Image
+                  src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=2070&auto=format&fit=crop"
                   alt="Role Based Access Control"
                   fill
                   priority
@@ -127,8 +127,8 @@ export default function RoleBasedAccessPage() {
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/80 to-transparent"></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-[#0f172a]/20"></div>
-              
-              <motion.div 
+
+              <motion.div
                 style={{ opacity: heroOpacity }}
                 className="relative z-10 p-8 md:p-12 h-[420px] md:h-[480px] flex flex-col justify-end"
               >
@@ -137,20 +137,20 @@ export default function RoleBasedAccessPage() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.2, duration: 0.6 }}
                 >
-                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ids-orange/20 backdrop-blur-sm rounded-full text-ids-orange text-sm font-medium mb-4">
+                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ARRTECH-orange/20 backdrop-blur-sm rounded-full text-ARRTECH-orange text-sm font-medium mb-4">
                     <ShieldCheck size={16} /> Least-Privilege Security
                   </span>
                 </motion.div>
-                <motion.h1 
+                <motion.h1
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.6 }}
                   className="text-4xl md:text-5xl font-bold mb-4 leading-tight"
                 >
-                  Role-Based <span className="text-ids-orange">Access</span><br />
+                  Role-Based <span className="text-ARRTECH-orange">Access</span><br />
                   Management
                 </motion.h1>
-                <motion.p 
+                <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.6 }}
@@ -164,9 +164,9 @@ export default function RoleBasedAccessPage() {
                   transition={{ delay: 0.5, duration: 0.6 }}
                   className="flex flex-wrap gap-4"
                 >
-                  <Link 
+                  <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ids-orange hover:text-white transition-all group"
+                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ARRTECH-orange hover:text-white transition-all group"
                   >
                     Request Assessment <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </Link>
@@ -178,15 +178,15 @@ export default function RoleBasedAccessPage() {
             </motion.div>
 
             {/* Section 1: Role Hierarchy - Visual Ladder */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-orange to-ids-yellow rounded-full"></div>
-                <span className="text-ids-orange font-medium">Hierarchy</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-orange to-ARRTECH-yellow rounded-full"></div>
+                <span className="text-ARRTECH-orange font-medium">Hierarchy</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">
                 Access Levels Mirror Your Org Chart
@@ -194,10 +194,10 @@ export default function RoleBasedAccessPage() {
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 Define role hierarchies that reflect your organization. Higher roles automatically inherit permissions from lower levels, reducing admin overhead.
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="space-y-3">
                 {roleHierarchy.map((role, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ x: 10 }}
@@ -218,15 +218,15 @@ export default function RoleBasedAccessPage() {
             </motion.section>
 
             {/* Section 2: Access Models - Comparison Cards */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-blue to-ids-orange rounded-full"></div>
-                <span className="text-ids-blue font-medium">Models</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-blue to-ARRTECH-orange rounded-full"></div>
+                <span className="text-ARRTECH-blue font-medium">Models</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">
                 Choose the Right Access Model
@@ -234,21 +234,20 @@ export default function RoleBasedAccessPage() {
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 Our platform supports multiple access control models. Most organizations use role-based as a foundation, enhanced with attribute-based rules for complex scenarios.
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-3 gap-6">
                 {accessModels.map((model, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -8 }}
-                    className={`p-6 rounded-2xl border transition-all ${
-                      model.highlight 
-                        ? 'bg-gradient-to-br from-ids-blue/20 to-ids-orange/10 border-ids-blue/50' 
+                    className={`p-6 rounded-2xl border transition-all ${model.highlight
+                        ? 'bg-gradient-to-br from-ARRTECH-blue/20 to-ARRTECH-orange/10 border-ARRTECH-blue/50'
                         : 'bg-white/5 border-white/10 hover:border-white/30'
-                    }`}
+                      }`}
                   >
                     {model.highlight && (
-                      <span className="text-xs font-bold text-ids-blue bg-ids-blue/20 px-3 py-1 rounded-full mb-4 inline-block">
+                      <span className="text-xs font-bold text-ARRTECH-blue bg-ARRTECH-blue/20 px-3 py-1 rounded-full mb-4 inline-block">
                         RECOMMENDED
                       </span>
                     )}
@@ -261,21 +260,21 @@ export default function RoleBasedAccessPage() {
                       <span className="text-xs text-gray-500">Example:</span>
                       <p className="text-sm text-gray-300 italic">{model.example}</p>
                     </div>
-                    <span className="text-xs text-ids-yellow">Best for: {model.bestFor}</span>
+                    <span className="text-xs text-ARRTECH-yellow">Best for: {model.bestFor}</span>
                   </motion.div>
                 ))}
               </motion.div>
             </motion.section>
 
             {/* Section 3: Policy Management Features */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-ids-blue rounded-full"></div>
+                <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-ARRTECH-blue rounded-full"></div>
                 <span className="text-green-400 font-medium">Features</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">
@@ -284,16 +283,16 @@ export default function RoleBasedAccessPage() {
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 Go beyond simple role assignments with powerful policy features that adapt to your evolving security requirements.
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 gap-6">
                 {policyFeatures.map((feature, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ scale: 1.02 }}
                     className="flex items-start gap-5 p-6 rounded-2xl bg-gradient-to-br from-white/5 to-transparent border border-white/10 hover:border-green-500/30 transition-all group"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-ids-blue/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-ARRTECH-blue/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                       <feature.icon className="text-green-400" size={22} />
                     </div>
                     <div>
@@ -306,13 +305,13 @@ export default function RoleBasedAccessPage() {
             </motion.section>
 
             {/* CTA Section */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-gradient-to-r from-ids-orange/10 via-ids-blue/10 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
+              className="bg-gradient-to-r from-ARRTECH-orange/10 via-ARRTECH-blue/10 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
             >
-              <div className="absolute top-0 right-0 w-72 h-72 bg-ids-orange/10 rounded-full blur-[100px]"></div>
+              <div className="absolute top-0 right-0 w-72 h-72 bg-ARRTECH-orange/10 rounded-full blur-[100px]"></div>
               <div className="relative z-10">
                 <h3 className="text-2xl md:text-3xl font-bold mb-4">Implement Zero-Trust Access Today</h3>
                 <p className="text-gray-300 mb-8 max-w-2xl">
@@ -321,7 +320,7 @@ export default function RoleBasedAccessPage() {
                 <div className="flex flex-wrap gap-4">
                   <Link
                     href="/contact"
-                    className="bg-white text-black font-bold px-8 py-3 rounded-full hover:bg-ids-orange hover:text-white transition-colors flex items-center gap-2 group"
+                    className="bg-white text-black font-bold px-8 py-3 rounded-full hover:bg-ARRTECH-orange hover:text-white transition-colors flex items-center gap-2 group"
                   >
                     Get Security Assessment <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </Link>

@@ -6,6 +6,7 @@ import { Calendar } from 'lucide-react';
 import { FadeIn } from '@/components/ui';
 import { motion } from 'framer-motion';
 import { SECTION_HEADING_STYLES } from '@/constants/theme';
+import { LIGHT_BLUR_DATA_URL } from '@/lib/image-utils';
 
 export const CTASection = () => {
   return (
@@ -63,11 +64,13 @@ export const CTASection = () => {
                 whileHover={{ scale: 1.04 }}
               >
                 <Image
-                  src="/arrtech_logo.png"
+                  src="/arrtech_logo.webp"
                   alt="ARRTECH APPS AND DATA SOLUTIONS Logo"
                   width={310}
                   height={310}
                   loading="lazy"
+                  placeholder="blur"
+                  blurDataURL={LIGHT_BLUR_DATA_URL}
                   sizes="(max-width: 640px) 220px, (max-width: 768px) 270px, 310px"
                   className="w-full h-full object-contain"
                 />

@@ -49,7 +49,7 @@ const TestimonialCard = ({ testimonial }: { testimonial: typeof testimonials[0] 
   return (
     <div className="group flex-shrink-0 w-[350px] sm:w-[420px] md:w-[480px]">
       <div className="relative h-[280px] sm:h-[260px] bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-6 md:p-8 flex flex-col transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)]">
-        
+
         {/* Orange L-Shape Decorative Border */}
         <div className="absolute top-0 left-0 w-24 h-full border-t-[4px] border-l-[4px] border-[#F97316] pointer-events-none" />
 
@@ -118,16 +118,16 @@ export const TestimonialsSection = () => {
   // Auto-scroll using useAnimationFrame for smooth animation
   useAnimationFrame(() => {
     if (!scrollRef.current || isPaused || isDragging) return;
-    
+
     const scrollContainer = scrollRef.current;
     const maxScroll = scrollContainer.scrollWidth / 3; // Since we have 3x testimonials
-    
+
     xRef.current += 0.5; // Speed of scroll
-    
+
     if (xRef.current >= maxScroll) {
       xRef.current = 0;
     }
-    
+
     scrollContainer.scrollLeft = xRef.current;
   });
 
@@ -180,7 +180,7 @@ export const TestimonialsSection = () => {
   }, []);
 
   return (
-    <section 
+    <section
       className="py-16 md:py-24 lg:py-32 bg-[#fafafa] relative overflow-hidden"
       style={{
         backgroundImage: 'radial-gradient(#e5e7eb 2px, transparent 2px)',
@@ -197,7 +197,7 @@ export const TestimonialsSection = () => {
           className="text-center mb-12 md:mb-16"
         >
           <h2 className={SECTION_HEADING_STYLES.primary}>
-            What Our <span className="text-ids-orange font-semibold">Clients</span> Say
+            What Our <span className="text-ARRTECH-orange font-semibold">Clients</span> Say
           </h2>
           <p className="text-slate-500 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
             Don&apos;t just take our word for it. Read what our partners and clients have to say about their experience working with our dedicated team of professionals.
@@ -206,10 +206,10 @@ export const TestimonialsSection = () => {
       </div>
 
       {/* Horizontal Auto-Scroll Container */}
-      <div 
+      <div
         ref={scrollRef}
         className="flex gap-6 md:gap-8 overflow-x-auto pb-10 pt-4 px-4 md:px-8 select-none"
-        style={{ 
+        style={{
           scrollbarWidth: 'none',
           msOverflowStyle: 'none',
           WebkitOverflowScrolling: 'touch',

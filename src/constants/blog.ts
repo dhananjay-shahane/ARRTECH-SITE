@@ -30,9 +30,9 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '8 min read',
     author: 'ARRTECH Editorial Team',
     image:
-      'https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1677442136019-21780ecad995?q=75&w=900&auto=format&fit=crop',
     secondaryImage:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=75&w=900&auto=format&fit=crop',
     intro:
       'Artificial Intelligence is no longer just a buzzword; it is a fundamental shift in how enterprises operate. From automating routine tasks to generating complex business insights, AI is reshaping the corporate landscape at an unprecedented pace.',
     quote:
@@ -82,9 +82,9 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '6 min read',
     author: 'ARRTECH Editorial Team',
     image:
-      'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=75&w=900&auto=format&fit=crop',
     secondaryImage:
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=75&w=900&auto=format&fit=crop',
     intro:
       'Modern B2B and consumer web applications demand instant page transitions, strong technical SEO, and clean API integration without fragile tooling.',
     quote:
@@ -127,9 +127,9 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '7 min read',
     author: 'ARRTECH Editorial Team',
     image:
-      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=75&w=900&auto=format&fit=crop',
     secondaryImage:
-      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=75&w=900&auto=format&fit=crop',
     intro:
       'High-growth platforms rarely fail from average daily traffic—they fail during sudden bursts. Resilient cloud architecture requires proactive load distribution, caching, and automated observability.',
     quote:
@@ -168,9 +168,9 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '6 min read',
     author: 'ARRTECH Editorial Team',
     image:
-      'https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1561070791-2526d30994b5?q=75&w=900&auto=format&fit=crop',
     secondaryImage:
-      'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=75&w=900&auto=format&fit=crop',
     intro:
       'Enterprise software does not have to feel complex. Thoughtful information hierarchy, fast keyboard workflows, and clear empty/loading states directly lift product adoption.',
     quote:
@@ -205,9 +205,9 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '9 min read',
     author: 'ARRTECH Editorial Team',
     image:
-      'https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?q=75&w=900&auto=format&fit=crop',
     secondaryImage:
-      'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=75&w=900&auto=format&fit=crop',
     intro:
       'Financial platforms operate under continuous regulatory scrutiny and adversarial pressure. Security controls must be engineered into authentication, ledger state machines, and API boundaries from day one.',
     quote:
@@ -246,9 +246,9 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '7 min read',
     author: 'ARRTECH Editorial Team',
     image:
-      'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=75&w=900&auto=format&fit=crop',
     secondaryImage:
-      'https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1551650975-87deedd944c3?q=75&w=900&auto=format&fit=crop',
     intro:
       'Enterprises launching Android and iOS experiences can ship twice as fast by sharing business logic, state management, and design systems with modern cross-platform stacks.',
     quote:

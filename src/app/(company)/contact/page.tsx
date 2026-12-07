@@ -4,6 +4,8 @@ import { useState, useRef } from 'react';
 import Image from 'next/image';
 import { FadeIn } from '@/components/ui';
 import { Mail, Phone, Send, ChevronDown, MessageCircle, MapPin, Clock, Star, Navigation } from 'lucide-react';
+import { DARK_BLUR_DATA_URL } from '@/lib/image-utils';
+import { CONTACT_FAQS } from '@/constants/contact-faqs';
 
 interface FAQItemProps {
   question: string;
@@ -14,7 +16,7 @@ const FAQItem = ({ question, answer }: FAQItemProps) => {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm transition-all duration-300 hover:shadow-md">
-      <button 
+      <button
         className="w-full flex justify-between items-center text-left hover:text-primary transition-colors focus:outline-none"
         onClick={() => setIsOpen(!isOpen)}
       >
@@ -57,7 +59,7 @@ const QuestionMarkGraphic = () => (
 
     {/* Floating white sphere (Left) */}
     <circle cx="26" cy="64" r="8" fill="url(#sphereGrad)" filter="url(#sphereShadow)" />
-    
+
     {/* Floating white sphere (Right) */}
     <circle cx="94" cy="76" r="10" fill="url(#sphereGrad)" filter="url(#sphereShadow)" />
 
@@ -82,15 +84,18 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-800">
-      
+
       {/* 1. Sleek Hero Header */}
       <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop"
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=75&w=1400&auto=format&fit=crop"
             alt="Contact ARRTECH Background"
             fill
             priority
+            quality={75}
+            placeholder="blur"
+            blurDataURL={DARK_BLUR_DATA_URL}
             sizes="100vw"
             className="object-cover"
           />
@@ -115,12 +120,12 @@ export default function ContactPage() {
           <FadeIn>
             <div className="text-center mb-12">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 border border-slate-200 mb-6">
-                <div className="w-2 h-2 rounded-full bg-ids-orange animate-pulse" />
+                <div className="w-2 h-2 rounded-full bg-ARRTECH-orange animate-pulse" />
                 <span className="text-slate-700 font-bold text-xs tracking-widest uppercase">Our Headquarters</span>
               </div>
               <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight text-slate-900">
-                Visit Our Corporate<br/>
-                <span className="italic text-ids-orange">Headquarters</span>
+                Visit Our Corporate<br />
+                <span className="italic text-ARRTECH-orange">Headquarters</span>
               </h2>
             </div>
           </FadeIn>
@@ -140,20 +145,20 @@ export default function ContactPage() {
                     </span>
                   </div>
                   <h3 className="font-extrabold text-2xl text-slate-900 mb-6">ARRTECH</h3>
-                  
+
                   <div className="space-y-4 text-slate-600 mb-8">
                     <div className="flex items-start gap-3">
-                      <MapPin size={18} className="text-ids-orange mt-1 shrink-0" />
+                      <MapPin size={18} className="text-ARRTECH-orange mt-1 shrink-0" />
                       <p className="text-sm md:text-base leading-relaxed">
                         Sector 30A, Vashi, Navi Mumbai, Maharashtra 400703
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Phone size={18} className="text-ids-orange shrink-0" />
+                      <Phone size={18} className="text-ARRTECH-orange shrink-0" />
                       <p className="text-sm md:text-base leading-relaxed">+91 93722 09322</p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Clock size={18} className="text-ids-orange shrink-0" />
+                      <Clock size={18} className="text-ARRTECH-orange shrink-0" />
                       <p className="text-sm md:text-base leading-relaxed">9:00 AM - 6:00 PM (Mon - Sat)</p>
                     </div>
                   </div>
@@ -168,13 +173,13 @@ export default function ContactPage() {
                     </div>
                     <span className="text-sm font-bold text-slate-700">4.9 / 5.0 (142 reviews)</span>
                   </div>
-                  
+
                   <div className="flex gap-2">
-                    <a 
+                    <a
                       href="https://www.google.com/maps/search/?api=1&query=Sector%2030A%2C%20Vashi%2C%20Navi%20Mumbai%2C%20Maharashtra%20400703"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 bg-ids-orange hover:bg-ids-orange/90 active:scale-[0.98] text-white font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 text-sm shadow-md"
+                      className="flex-1 bg-ARRTECH-orange hover:bg-ARRTECH-orange/90 active:scale-[0.98] text-white font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 text-sm shadow-md"
                     >
                       <Navigation size={16} /> Get Directions
                     </a>
@@ -186,7 +191,7 @@ export default function ContactPage() {
             {/* Right - Live Google Map */}
             <FadeIn direction="left" className="lg:col-span-2">
               <div className="bg-white rounded-3xl shadow-sm overflow-hidden border border-slate-200 h-[450px] lg:h-full min-h-[450px] relative">
-                <iframe 
+                <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.792518386478!2d72.99621131490234!3d19.064400087094033!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c14e13d56d11%3A0xe54ef92bb609b52a!2sVashi%2C%20Navi%20Mumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin"
                   width="100%"
                   height="100%"
@@ -206,71 +211,71 @@ export default function ContactPage() {
       <section ref={formRef} className="relative py-20 md:py-24">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            
+
             {/* Left Column Info */}
             <FadeIn>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-200/60 border border-slate-300/50 mb-6">
-                <div className="w-2 h-2 rounded-full bg-ids-orange" />
+                <div className="w-2 h-2 rounded-full bg-ARRTECH-orange" />
                 <span className="text-slate-700 font-semibold text-xs tracking-widest uppercase">Get In Touch</span>
               </div>
               <h2 className="text-3xl md:text-5xl font-black mb-8 leading-tight text-slate-900">
-                Let&apos;s Build the <br/>
-                <span className="italic text-ids-orange">Future Together</span>
+                Let&apos;s Build the <br />
+                <span className="italic text-ARRTECH-orange">Future Together</span>
               </h2>
               <p className="text-base md:text-lg text-slate-600 max-w-xl mb-12 leading-relaxed">
                 Whether you have a question about our enterprise software suites, cloud migration audits, custom pricing quotes, or anything else, our team is ready to respond.
               </p>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-white border border-slate-200/80 p-6 rounded-2xl hover:border-ids-orange/50 transition-colors group shadow-sm">
-                  <Mail className="text-ids-orange mb-4" size={24} />
+                <div className="bg-white border border-slate-200/80 p-6 rounded-2xl hover:border-ARRTECH-orange/50 transition-colors group shadow-sm">
+                  <Mail className="text-ARRTECH-orange mb-4" size={24} />
                   <h3 className="font-bold text-lg mb-1 text-slate-800">Sales Inquiry</h3>
                   <p className="text-sm text-slate-500 mb-2">For custom platforms & quotes</p>
-                  <a href="mailto:info@arrtech.in" className="text-ids-orange text-sm font-bold hover:underline">info@arrtech.in</a>
+                  <a href="mailto:info@arrtech.in" className="text-ARRTECH-orange text-sm font-bold hover:underline">info@arrtech.in</a>
                 </div>
-                <div className="bg-white border border-slate-200/80 p-6 rounded-2xl hover:border-ids-orange/50 transition-colors group shadow-sm">
-                  <MessageCircle className="text-ids-orange mb-4" size={24} />
+                <div className="bg-white border border-slate-200/80 p-6 rounded-2xl hover:border-ARRTECH-orange/50 transition-colors group shadow-sm">
+                  <MessageCircle className="text-ARRTECH-orange mb-4" size={24} />
                   <h3 className="font-bold text-lg mb-1 text-slate-800">Technical Support</h3>
                   <p className="text-sm text-slate-500 mb-2">For client platforms & SLAs</p>
-                  <a href="mailto:info@arrtech.in" className="text-ids-orange text-sm font-bold hover:underline">info@arrtech.in</a>
+                  <a href="mailto:info@arrtech.in" className="text-ARRTECH-orange text-sm font-bold hover:underline">info@arrtech.in</a>
                 </div>
               </div>
             </FadeIn>
-            
+
             {/* Right Column Interactive Card */}
             <FadeIn direction="left">
               <div className="bg-white border border-slate-200/80 rounded-3xl p-8 md:p-12 shadow-md relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-ids-orange/5 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2"></div>
-                
+                <div className="absolute top-0 right-0 w-64 h-64 bg-ARRTECH-orange/5 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2"></div>
+
                 <h3 className="text-2xl font-bold mb-6 relative z-10 text-slate-800">Send us a Message</h3>
                 <form className="space-y-6 relative z-10">
                   <div className="grid grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <label className="text-xs font-bold text-slate-500 uppercase tracking-wide">First Name</label>
-                      <input type="text" className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-800 focus:outline-none focus:border-ids-orange focus:ring-1 focus:ring-ids-orange transition-all" placeholder="Jane" />
+                      <input type="text" className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-800 focus:outline-none focus:border-ARRTECH-orange focus:ring-1 focus:ring-ARRTECH-orange transition-all" placeholder="Jane" />
                     </div>
                     <div className="space-y-2">
                       <label className="text-xs font-bold text-slate-500 uppercase tracking-wide">Last Name</label>
-                      <input type="text" className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-800 focus:outline-none focus:border-ids-orange focus:ring-1 focus:ring-ids-orange transition-all" placeholder="Doe" />
+                      <input type="text" className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-800 focus:outline-none focus:border-ARRTECH-orange focus:ring-1 focus:ring-ARRTECH-orange transition-all" placeholder="Doe" />
                     </div>
                   </div>
-                  
+
                   <div className="space-y-2">
                     <label className="text-xs font-bold text-slate-500 uppercase tracking-wide">Email Address</label>
-                    <input type="email" className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-800 focus:outline-none focus:border-ids-orange focus:ring-1 focus:ring-ids-orange transition-all" placeholder="jane@company.com" />
+                    <input type="email" className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-800 focus:outline-none focus:border-ARRTECH-orange focus:ring-1 focus:ring-ARRTECH-orange transition-all" placeholder="jane@company.com" />
                   </div>
 
                   <div className="space-y-2">
                     <label className="text-xs font-bold text-slate-500 uppercase tracking-wide">Phone Number</label>
-                    <input type="tel" className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-800 focus:outline-none focus:border-ids-orange focus:ring-1 focus:ring-ids-orange transition-all" placeholder="+91 98765 43210" />
+                    <input type="tel" className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-800 focus:outline-none focus:border-ARRTECH-orange focus:ring-1 focus:ring-ARRTECH-orange transition-all" placeholder="+91 98765 43210" />
                   </div>
 
                   <div className="space-y-2">
                     <label className="text-xs font-bold text-slate-500 uppercase tracking-wide">Message</label>
-                    <textarea rows={4} className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-800 focus:outline-none focus:border-ids-orange focus:ring-1 focus:ring-ids-orange transition-all resize-none" placeholder="Tell us about your project..."></textarea>
+                    <textarea rows={4} className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 text-slate-800 focus:outline-none focus:border-ARRTECH-orange focus:ring-1 focus:ring-ARRTECH-orange transition-all resize-none" placeholder="Tell us about your project..."></textarea>
                   </div>
 
-                  <button type="button" className="w-full bg-gradient-to-r from-primary via-highlight to-ids-orange hover:opacity-90 text-white font-bold py-4 rounded-xl transition-all flex items-center justify-center gap-2 transform active:scale-95 shadow-md">
+                  <button type="button" className="w-full bg-gradient-to-r from-primary via-highlight to-ARRTECH-orange hover:opacity-90 text-white font-bold py-4 rounded-xl transition-all flex items-center justify-center gap-2 transform active:scale-95 shadow-md">
                     Send Message <Send size={18} />
                   </button>
                 </form>
@@ -284,26 +289,26 @@ export default function ContactPage() {
       <section className="py-24 bg-slate-100 border-t border-slate-200">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16 items-start">
-            
+
             {/* Left Column - Heading & Card (Identical to Screenshot Left Card) */}
             <div className="lg:col-span-1 flex flex-col">
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-8">
-                Frequently<br/>asked<br/>questions?
+                Frequently<br />asked<br />questions?
               </h2>
-              
+
               {/* support CTA Card */}
               <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm flex flex-col items-center text-center w-full max-w-[340px] mx-auto lg:mx-0">
                 {/* 3D Blue Question Mark Visual */}
                 <div className="mb-6 flex justify-center w-full">
                   <QuestionMarkGraphic />
                 </div>
-                
+
                 <p className="text-slate-800 font-bold text-sm leading-relaxed mb-6 px-2">
                   Still have any question? Please contact our sales team
                 </p>
-                
+
                 {/* Royal Black Button */}
-                <button 
+                <button
                   onClick={scrollToForm}
                   className="w-full bg-black hover:bg-slate-900 active:scale-[0.98] text-white font-bold py-3.5 px-6 rounded-2xl transition-all shadow-sm text-sm"
                 >
@@ -312,34 +317,9 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Right Column - Accordion List (Identical to Screenshot Right Side) */}
+            {/* Right Column - Accordion List */}
             <div className="lg:col-span-2 space-y-4">
-              {[
-                { 
-                  question: "What services does ARRTECH offer?", 
-                  answer: "ARRTECH offers high-fidelity custom enterprise software development, cross-platform mobile apps (using Flutter), advanced AI & LLM integration, desktop platforms, and secure cloud & cyber infrastructure." 
-                },
-                { 
-                  question: "How can I integrate ARRTECH technologies into my existing platforms?", 
-                  answer: "Our systems engineers specialize in seamless integrations. We build custom SDKs, robust REST/GraphQL APIs, and secure middleware to sync new AI, mobile, or cloud solutions with your legacy systems." 
-                },
-                { 
-                  question: "Is ARRTECH compliant with enterprise data protection regulations?", 
-                  answer: "Yes, security and compliance are built into our DNA. We strictly adhere to SOC2, GDPR, HIPAA, and ISO 27001 standards, ensuring your enterprise and customer data are fully protected." 
-                },
-                { 
-                  question: "How does ARRTECH ensure the security of my intellectual property?", 
-                  answer: "We enforce strict NDAs and deliver full source-code ownership to our clients. All applications are designed with secure-by-default protocols, and we conduct thorough vulnerability assessments prior to deployment." 
-                },
-                { 
-                  question: "Does ARRTECH support international projects and systems?", 
-                  answer: "Absolutely. We architect globally distributed cloud platforms and localized mobile app systems that serve enterprise clients across India, North America, Europe, and Asia." 
-                },
-                { 
-                  question: "Does ARRTECH offer support and maintenance packages after launch?", 
-                  answer: "Yes, we provide dedicated post-launch support SLA packages, 24/7 technical monitoring, database optimization, and continuous feature updates to keep your systems running at peak performance." 
-                },
-              ].map((item, i) => (
+              {CONTACT_FAQS.map((item, i) => (
                 <FadeIn key={i} delay={i * 60}>
                   <FAQItem question={item.question} answer={item.answer} />
                 </FadeIn>
@@ -351,6 +331,6 @@ export default function ContactPage() {
       </section>
 
       {/* 5. CTA Section */}
-          </div>
+    </div>
   );
 }

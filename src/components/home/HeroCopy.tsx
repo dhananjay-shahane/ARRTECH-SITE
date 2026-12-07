@@ -149,7 +149,7 @@ export const HeroCopy: React.FC = () => {
                 {/* GIF Container */}
                 <div className="flex-1 w-full min-h-[140px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
                   <Image
-                    src="/gif/real_website_ui_animation.gif"
+                    src="/gif/real_website_ui_animation.webp"
                     alt="Web Development Demonstration"
                     fill
                     unoptimized
@@ -177,7 +177,7 @@ export const HeroCopy: React.FC = () => {
                 {/* GIF Container - Styled like a premium phone screen with white background to match card */}
                 <div className="flex-1 w-full min-h-[140px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
                   <Image
-                    src="/gif/shopping_app_mobile_only.gif"
+                    src="/gif/shopping_app_mobile_only.webp"
                     alt="Mobile App Development Demonstration"
                     fill
                     unoptimized
@@ -238,7 +238,7 @@ export const HeroCopy: React.FC = () => {
                 
                 <div className="w-[74px] h-[74px] rounded-2xl bg-white flex items-center justify-center select-none z-10 shadow-inner p-1.5">
                   <Image
-                    src="/arrtech-emblem.png"
+                    src="/arrtech-emblem.webp"
                     alt="ARRTECH Logo"
                     width={64}
                     height={64}
@@ -266,7 +266,7 @@ export const HeroCopy: React.FC = () => {
                 {/* GIF Container */}
                 <div className="flex-1 w-full min-h-[150px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
                   <Image
-                    src="/gif/ai_llm_animation_very_slow.gif"
+                    src="/gif/ai_llm_animation_very_slow.webp"
                     alt="AI and LLM Models Demonstration"
                     fill
                     unoptimized
@@ -299,7 +299,7 @@ export const HeroCopy: React.FC = () => {
                 {/* GIF Container */}
                 <div className="flex-1 w-full min-h-[140px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
                   <Image
-                    src="/gif/desktop_application_animation.gif"
+                    src="/gif/desktop_application_animation.webp"
                     alt="Desktop Platforms Demonstration"
                     fill
                     unoptimized
@@ -327,7 +327,7 @@ export const HeroCopy: React.FC = () => {
                 {/* GIF Container */}
                 <div className="flex-1 w-full min-h-[140px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
                   <Image
-                    src="/gif/cloud_cyber_systems_slow.gif"
+                    src="/gif/cloud_cyber_systems_slow.webp"
                     alt="Cloud and Cyber Systems Demonstration"
                     fill
                     unoptimized

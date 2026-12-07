@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    /* === IDS Brand Colors === */
-    --ids-blue: 210 100% 56%;          /* #1E90FF */
-    --ids-yellow: 331 100% 65%;         /* #FF4FA3 */
-    --ids-orange: 25 100% 55%;         /* #FF7A1A */
+    /* === ARRTECH Brand Colors === */
+    --ARRTECH-blue: 210 100% 56%;          /* #1E90FF */
+    --ARRTECH-yellow: 331 100% 65%;         /* #FF4FA3 */
+    --ARRTECH-orange: 25 100% 55%;         /* #FF7A1A */
 
     /* === Light Mode Theme === */
     --background: 0 0% 100%;           /* #ffffff - Pure white */

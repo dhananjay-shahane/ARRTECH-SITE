@@ -23,7 +23,7 @@ const partners = [
 export const PartnersSection = () => {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: '-100px' });
-  
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start end', 'end start'],
@@ -32,29 +32,29 @@ export const PartnersSection = () => {
   const x = useTransform(scrollYProgress, [0, 1], [0, -100]);
 
   return (
-    <section 
-      ref={sectionRef} 
+    <section
+      ref={sectionRef}
       className="py-20 bg-[#fafafa] relative overflow-hidden"
       style={{
         backgroundImage: 'radial-gradient(#e5e7eb 2px, transparent 2px)',
         backgroundSize: '24px 24px'
       }}
     >
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="container mx-auto px-4 mb-12 text-center relative z-10"
       >
-        <h3 className={SECTION_HEADING_STYLES.primary}>Powered by Industry <span className="text-ids-orange">Leaders</span></h3>
+        <h3 className={SECTION_HEADING_STYLES.primary}>Powered by Industry <span className="text-ARRTECH-orange">Leaders</span></h3>
       </motion.div>
 
       {/* Scrolling Marquee with Parallax */}
       <div className="relative w-full overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">
         <motion.div style={{ x }} className="flex w-max animate-scroll">
           {[...partners, ...partners].map((partner, i) => (
-            <motion.div 
-              key={i} 
+            <motion.div
+              key={i}
               initial={{ opacity: 0, scale: 0.8 }}
               animate={isInView ? { opacity: 0.5, scale: 1 } : { opacity: 0, scale: 0.8 }}
               transition={{ duration: 0.4, delay: i * 0.02 }}

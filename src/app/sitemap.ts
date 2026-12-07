@@ -9,7 +9,7 @@ import { SERVICES } from '@/constants/services';
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
   const appDirectory = path.join(process.cwd(), 'src/app');
-  const currentDate = new Date().toISOString();
+  const lastModified = process.env.NEXT_PUBLIC_BUILD_DATE || '2026-12-07T00:00:00.000Z';
 
   const routesSet = new Set<string>();
 
@@ -129,7 +129,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const cleanRoute = route === '/' ? '' : route;
       return {
         url: `${baseUrl}${cleanRoute}`,
-        lastModified: currentDate,
+        lastModified,
         changeFrequency,
         priority,
       };

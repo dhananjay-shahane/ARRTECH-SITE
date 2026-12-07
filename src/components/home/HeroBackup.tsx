@@ -34,33 +34,33 @@ export const HeroBackup = () => {
       </motion.div>
 
       <motion.div style={{ y: textY, opacity }} className="container mx-auto px-4 z-20 relative text-center">
-        <motion.div 
+        <motion.div
           initial={{ y: -20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-md mb-8 hover:bg-white/20 transition-colors cursor-pointer group"
         >
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ids-orange opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-ids-orange"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ARRTECH-orange opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-ARRTECH-orange"></span>
           </span>
           <span className="text-xs font-semibold tracking-wide uppercase text-white/90">New: Hologram Technology 2.0</span>
           <ArrowRight size={12} className="text-white/60 group-hover:translate-x-1 transition-transform" />
         </motion.div>
 
-        <motion.h1 
+        <motion.h1
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="text-5xl md:text-7xl lg:text-9xl font-black text-white tracking-tighter mb-8 leading-[0.9]"
         >
           Empower your <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-ids-blue via-ids-yellow to-ids-orange animate-gradient-x">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-ARRTECH-blue via-ARRTECH-yellow to-ARRTECH-orange animate-gradient-x">
             digital presence.
           </span>
         </motion.h1>
-        
-        <motion.p 
+
+        <motion.p
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -69,7 +69,7 @@ export const HeroBackup = () => {
           Certify your brand with cutting-edge holographic ID solutions. The power of intelligent automation for your work.
         </motion.p>
 
-        <motion.div 
+        <motion.div
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -86,9 +86,9 @@ export const HeroBackup = () => {
           </button>
         </motion.div>
       </motion.div>
-      
+
       {/* Scroll indicator */}
-      <motion.div 
+      <motion.div
         style={{ opacity }}
         className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce cursor-pointer"
       >

@@ -13,7 +13,7 @@ const cardPrograms = [
   { icon: Landmark, title: 'National ID Cards', desc: 'Population-scale identity cards with biometric data, RFID chip encoding, and multi-layer security features' },
   { icon: CreditCard, title: 'Driving License', desc: 'ISO CR80 format DL cards with MRZ, 2D barcode, and state-specific security overlays for RTO issuance' },
   { icon: Heart, title: 'Health Cards', desc: 'ABHA (Ayushman Bharat Health Account) enabled cards linking beneficiaries to health insurance schemes' },
-  { icon: GraduationCap, title: 'Student IDs', desc: 'University and school identity cards with library access, exam hall entry, and attendance tracking' },
+  { icon: GraduationCap, title: 'Student ARRTECH', desc: 'University and school identity cards with library access, exam hall entry, and attendance tracking' },
 ];
 
 // Security features
@@ -66,7 +66,7 @@ export default function GovernanceCardsPage() {
                 <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
                   <span className="inline-block px-4 py-1 rounded-full bg-amber-500/20 text-amber-300 text-sm font-medium mb-4 border border-amber-500/30">Government ID Programs</span>
                   <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4">Governance<br /><span className="text-amber-400">Card Solutions</span></h1>
-                  <p className="text-xl text-gray-300 max-w-2xl">Secure identity cards for government programs—national IDs, driving licenses, health cards, and more.</p>
+                  <p className="text-xl text-gray-300 max-w-2xl">Secure identity cards for government programs—national ARRTECH, driving licenses, health cards, and more.</p>
                 </motion.div>
               </div>
             </motion.div>

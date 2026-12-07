@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { motion, useScroll, useTransform, useInView, MotionValue } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { SECTION_HEADING_STYLES } from '@/constants/theme';
+import { LIGHT_BLUR_DATA_URL } from '@/lib/image-utils';
 
 const caseStudies = [
   {
@@ -14,7 +15,7 @@ const caseStudies = [
     industry: 'CLOTHING & CUSTOM RETAIL',
     title: 'Poshakdhara — A Premium Multi-Vendor E-Commerce Web App',
     description: 'Engineered a highly responsive multi-tenant e-commerce web application featuring optimized storefront speeds, real-time inventories, integrated multi-vendor dashboards, and customized secure payment checkouts.',
-    image: '/projects/poshakdhara.png',
+    image: '/projects/poshakdhara.webp',
     link: '/software/poskdhara-e-commerce-webapp',
   },
   {
@@ -23,7 +24,7 @@ const caseStudies = [
     industry: 'FINANCIAL MARKETS',
     title: 'Ontime Trading App — High-Performance Real-Time Trading Platform',
     description: 'Constructed a low-latency trading application with interactive charts, sub-millisecond stock and crypto tickers, highly secure wallets, and decentralized transaction engines serving active traders daily.',
-    image: '/projects/ontime-app.png',
+    image: '/projects/ontime-app.webp',
     link: '/software/ontime-trading-app',
   },
 ];
@@ -100,6 +101,9 @@ const CaseStudyCard = ({
                 alt={study.title}
                 fill
                 loading="lazy"
+                quality={75}
+                placeholder="blur"
+                blurDataURL={LIGHT_BLUR_DATA_URL}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-contain bg-slate-50/50 transition-transform duration-700 group-hover:scale-105"
               />
@@ -140,7 +144,7 @@ export const ProvenResultsSection = () => {
           className="text-center mb-10 md:mb-14"
         >
           <h2 className={SECTION_HEADING_STYLES.primary}>
-            Proven Results Across <span className="text-ids-orange">Industries</span>
+            Proven Results Across <span className="text-ARRTECH-orange">Industries</span>
           </h2>
           <p className="text-foreground-secondary text-base md:text-lg max-w-2xl mx-auto mt-4 leading-relaxed">
             Explore how we&apos;ve helped organizations transform their digital presence, automate their processes, and achieve measurable business outcomes through our tailored IT solutions.

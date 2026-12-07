@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Breadcrumb, SolutionSidebar, iotRoboticsMenu } from '@/components/solutions';
-import { 
+import {
   ArrowRight, Car, BarChart3, Bot, Timer,
   ParkingCircle, ArrowUpRight, Gauge, Check
 } from 'lucide-react';
@@ -47,7 +47,7 @@ const staggerContainer = {
 export default function AutomatedTestTracksPage() {
   const pageTitle = 'Automated Driving Test Tracks';
   const parentService = 'IoT & Robotics';
-  
+
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -65,17 +65,17 @@ export default function AutomatedTestTracksPage() {
           <SolutionSidebar menuTitle={parentService} sections={iotRoboticsMenu} />
 
           <main className="w-full lg:w-3/4 order-1 lg:order-2">
-            
+
             {/* Hero Section */}
-            <motion.div 
+            <motion.div
               ref={heroRef}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="relative rounded-3xl overflow-hidden mb-16"
             >
               <motion.div style={{ y: heroY }} className="absolute inset-0">
-                <Image 
-                  src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2070&auto=format&fit=crop" 
+                <Image
+                  src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2070&auto=format&fit=crop"
                   alt="Automated Driving Test Tracks"
                   fill
                   priority
@@ -85,8 +85,8 @@ export default function AutomatedTestTracksPage() {
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/80 to-transparent"></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-[#0f172a]/20"></div>
-              
-              <motion.div 
+
+              <motion.div
                 style={{ opacity: heroOpacity }}
                 className="relative z-10 p-8 md:p-12 h-[420px] md:h-[480px] flex flex-col justify-end"
               >
@@ -99,7 +99,7 @@ export default function AutomatedTestTracksPage() {
                     <Car size={16} /> RTO Automation
                   </span>
                 </motion.div>
-                <motion.h1 
+                <motion.h1
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.6 }}
@@ -108,7 +108,7 @@ export default function AutomatedTestTracksPage() {
                   Automated Driving<br />
                   <span className="text-green-400">Test Tracks</span>
                 </motion.h1>
-                <motion.p 
+                <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.6 }}
@@ -122,7 +122,7 @@ export default function AutomatedTestTracksPage() {
                   transition={{ delay: 0.5, duration: 0.6 }}
                   className="flex flex-wrap gap-4"
                 >
-                  <Link 
+                  <Link
                     href="/contact"
                     className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-green-400 hover:text-black transition-all group"
                   >
@@ -133,29 +133,29 @@ export default function AutomatedTestTracksPage() {
             </motion.div>
 
             {/* Section 1: Test Modules */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-ids-blue rounded-full"></div>
+                <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-ARRTECH-blue rounded-full"></div>
                 <span className="text-green-400 font-medium">Modules</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 Test Modules
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 gap-5">
                 {testModules.map((mod, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ x: 4 }}
                     className="flex items-start gap-4 p-5 rounded-xl bg-white/5 border border-white/5 hover:border-green-500/40 transition-all"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-ids-blue/10 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-ARRTECH-blue/10 flex items-center justify-center shrink-0">
                       <mod.icon className="text-green-400" size={22} />
                     </div>
                     <div className="flex-1">
@@ -171,30 +171,30 @@ export default function AutomatedTestTracksPage() {
             </motion.section>
 
             {/* Section 2: System Features */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-blue to-ids-orange rounded-full"></div>
-                <span className="text-ids-blue font-medium">Technology</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-blue to-ARRTECH-orange rounded-full"></div>
+                <span className="text-ARRTECH-blue font-medium">Technology</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 System Features
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 gap-5">
                 {systemFeatures.map((feat, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -4 }}
-                    className="flex items-center gap-4 p-5 rounded-xl bg-gradient-to-b from-white/5 to-transparent border border-white/10 hover:border-ids-blue/40 transition-all"
+                    className="flex items-center gap-4 p-5 rounded-xl bg-gradient-to-b from-white/5 to-transparent border border-white/10 hover:border-ARRTECH-blue/40 transition-all"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-ids-blue/20 to-ids-orange/10 flex items-center justify-center shrink-0">
-                      <feat.icon className="text-ids-blue" size={22} />
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-ARRTECH-blue/20 to-ARRTECH-orange/10 flex items-center justify-center shrink-0">
+                      <feat.icon className="text-ARRTECH-blue" size={22} />
                     </div>
                     <div>
                       <h3 className="font-bold mb-0.5">{feat.name}</h3>
@@ -206,29 +206,29 @@ export default function AutomatedTestTracksPage() {
             </motion.section>
 
             {/* Section 3: Benefits */}
-            <motion.section 
+            <motion.section
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-20"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-orange to-ids-yellow rounded-full"></div>
-                <span className="text-ids-orange font-medium">Impact</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-orange to-ARRTECH-yellow rounded-full"></div>
+                <span className="text-ARRTECH-orange font-medium">Impact</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">
                 Key Benefits
               </motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-3 gap-6">
                 {benefits.map((ben, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -6 }}
-                    className="p-6 rounded-2xl bg-gradient-to-b from-white/5 to-transparent border border-white/10 hover:border-ids-orange/40 transition-all text-center"
+                    className="p-6 rounded-2xl bg-gradient-to-b from-white/5 to-transparent border border-white/10 hover:border-ARRTECH-orange/40 transition-all text-center"
                   >
-                    <div className="text-4xl font-bold text-ids-orange mb-2">{ben.value}</div>
+                    <div className="text-4xl font-bold text-ARRTECH-orange mb-2">{ben.value}</div>
                     <h3 className="font-bold mb-1">{ben.title}</h3>
                     <p className="text-xs text-gray-400">{ben.desc}</p>
                   </motion.div>
@@ -237,11 +237,11 @@ export default function AutomatedTestTracksPage() {
             </motion.section>
 
             {/* CTA Section */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="bg-gradient-to-r from-green-500/10 via-ids-blue/5 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
+              className="bg-gradient-to-r from-green-500/10 via-ARRTECH-blue/5 to-transparent border border-white/10 rounded-3xl p-8 md:p-12 relative overflow-hidden"
             >
               <div className="absolute top-0 right-0 w-72 h-72 bg-green-500/10 rounded-full blur-[100px]"></div>
               <div className="relative z-10">

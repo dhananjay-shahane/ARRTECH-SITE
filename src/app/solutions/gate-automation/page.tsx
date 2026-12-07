@@ -20,7 +20,7 @@ export default function GateAutomationPage() {
 
   return (
     <div className="pt-24 min-h-screen bg-[#0f172a] text-white">
-      <Breadcrumb pageTitle={pageTitle} parentService={parentService} parentPath="/software/government-e-governance" />
+      <Breadcrumb pageTitle={pageTitle} parentService={parentService} parentPath="/software/government-e-governance" renderAsH1 />
 
       <div className="container mx-auto px-4 py-12">
         <div className="flex flex-col lg:flex-row gap-12">
@@ -28,14 +28,14 @@ export default function GateAutomationPage() {
 
           <main className="w-full lg:w-3/4 order-1 lg:order-2">
             <FadeIn>
-              <SolutionHero 
-                title={pageTitle} 
-                image="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2070&auto=format&fit=crop" 
+              <SolutionHero
+                title={pageTitle}
+                image="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2070&auto=format&fit=crop"
               />
 
               <div className="prose prose-invert prose-lg max-w-none mb-12">
                 <p className="lead text-2xl text-gray-300 font-light leading-relaxed">
-                  IDS SmartTech delivers cutting-edge <strong>{pageTitle}</strong> solutions designed to optimize your {parentService} infrastructure.
+                  ARRTECH delivers cutting-edge <strong>{pageTitle}</strong> solutions designed to optimize your {parentService} infrastructure.
                 </p>
                 <p className="text-gray-400">
                   Our enterprise-grade implementation ensures scalability, security, and operational excellence. Whether deploying for a single site or a global network, our platform adapts to your specific requirements, providing robust performance and actionable insights.
@@ -49,7 +49,7 @@ export default function GateAutomationPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
                 {capabilities.map((cap, i) => (
                   <div key={i} className="flex items-start gap-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:border-white/20 transition-colors">
-                    <div className="mt-1 w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-ids-blue shrink-0">
+                    <div className="mt-1 w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-ARRTECH-blue shrink-0">
                       <CircleCheck size={14} />
                     </div>
                     <div>

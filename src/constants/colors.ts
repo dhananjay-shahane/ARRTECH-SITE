@@ -1,9 +1,9 @@
 /**
  * Application Colors
- * Brand colors derived from IDS SmartTech Logo
+ * Brand colors derived from ARRTECH Brand Palette
  * 
  * These values should match the CSS variables in globals.css
- * Use Tailwind classes (e.g., 'text-ids-blue', 'bg-primary') instead of these constants when possible
+ * Use Tailwind classes (e.g., 'text-ARRTECH-blue', 'bg-primary') instead of these constants when possible
  */
 
 export const BRAND_COLORS = {

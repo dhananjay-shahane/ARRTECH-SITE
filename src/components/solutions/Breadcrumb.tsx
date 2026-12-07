@@ -7,9 +7,15 @@ interface BreadcrumbProps {
   pageTitle: string;
   parentService: string;
   parentPath: string;
+  renderAsH1?: boolean;
 }
 
-export function Breadcrumb({ pageTitle, parentService, parentPath }: BreadcrumbProps) {
+export function Breadcrumb({
+  pageTitle,
+  parentService,
+  parentPath,
+  renderAsH1 = false,
+}: BreadcrumbProps) {
   return (
     <div className="bg-[#0b1120] border-b border-white/5 py-12">
       <div className="container mx-auto px-4">
@@ -18,9 +24,13 @@ export function Breadcrumb({ pageTitle, parentService, parentPath }: BreadcrumbP
           <ChevronRight size={14} />
           <Link href={parentPath} className="hover:text-white transition-colors">{parentService}</Link>
           <ChevronRight size={14} />
-          <span className="text-ids-blue font-medium">{pageTitle}</span>
+          <span className="text-ARRTECH-blue font-medium">{pageTitle}</span>
         </div>
-        <h1 className="text-3xl md:text-5xl font-bold text-white">{pageTitle}</h1>
+        {renderAsH1 ? (
+          <h1 className="text-3xl md:text-5xl font-bold text-white">{pageTitle}</h1>
+        ) : (
+          <p className="text-3xl md:text-5xl font-bold text-white">{pageTitle}</p>
+        )}
       </div>
     </div>
   );

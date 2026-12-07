@@ -4,9 +4,9 @@ import { useState, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { 
-  Shield, 
-  Code, 
+import {
+  Shield,
+  Code,
   Server,
   CheckCircle2,
   Brain,
@@ -106,7 +106,7 @@ export const OurApproachSection = () => {
   const content = categoryContent[activeCategory];
 
   return (
-    <section 
+    <section
       className="bg-[#fafafa] relative scroll-smooth overflow-hidden py-16 md:py-24"
       style={{
         backgroundImage: 'radial-gradient(#e5e7eb 2px, transparent 2px)',
@@ -127,7 +127,7 @@ export const OurApproachSection = () => {
           className="text-center mb-10 md:mb-14"
         >
           <h2 className={SECTION_HEADING_STYLES.secondary + " max-w-4xl mx-auto"}>
-            Custom Software & Enterprise Platforms <span className="text-ids-orange">Solutions</span>
+            Custom Software & Enterprise Platforms <span className="text-ARRTECH-orange">Solutions</span>
           </h2>
           <p className="text-foreground-secondary text-base md:text-lg max-w-2xl mx-auto mt-4">
             ARRTECH APPS AND DATA SOLUTIONS makes it easy for organizations to build scalable digital ecosystems, automate processes, and accelerate growth with confidence.
@@ -150,8 +150,8 @@ export const OurApproachSection = () => {
                 className={`
                   relative px-4 md:px-6 py-2 md:py-2.5 rounded-full text-xs md:text-sm font-medium
                   transition-all duration-300 border
-                  ${isActive 
-                    ? 'bg-primary text-white border-primary shadow-lg shadow-primary/25' 
+                  ${isActive
+                    ? 'bg-primary text-white border-primary shadow-lg shadow-primary/25'
                     : 'bg-card text-foreground border-border hover:border-primary/50 hover:bg-secondary'
                   }
                 `}
@@ -199,7 +199,7 @@ export const OurApproachSection = () => {
                 </div>
                 {/* Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent rounded-2xl md:rounded-3xl" />
-                
+
                 {/* Floating Badge */}
                 <div className="absolute bottom-4 left-4 right-4">
                   <div className="bg-white/95 backdrop-blur-sm rounded-xl p-3 md:p-4 shadow-lg">
@@ -227,7 +227,7 @@ export const OurApproachSection = () => {
                 <br />
                 <span className="text-foreground-secondary">{content.subheading}</span>
               </h3>
-              
+
               <p className="text-foreground-secondary text-base md:text-lg mt-4 mb-8">
                 {content.description}
               </p>

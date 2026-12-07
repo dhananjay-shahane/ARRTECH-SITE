@@ -6,6 +6,7 @@ import { motion, useInView } from 'framer-motion';
 import Image from 'next/image';
 import { SECTION_HEADING_STYLES } from '@/constants/theme';
 import { BLOG_POSTS } from '@/constants/blog';
+import { DARK_BLUR_DATA_URL } from '@/lib/image-utils';
 
 const featuredPosts = BLOG_POSTS.slice(0, 3);
 
@@ -16,7 +17,7 @@ export const BlogSection = () => {
   const secondaryPosts = featuredPosts.slice(1);
 
   return (
-    <section 
+    <section
       className="py-16 md:py-24 bg-white relative overflow-hidden"
       style={{
         backgroundImage: 'radial-gradient(#e5e7eb 2px, transparent 2px)',
@@ -33,7 +34,7 @@ export const BlogSection = () => {
           className="text-center mb-12"
         >
           <h2 className={SECTION_HEADING_STYLES.primary}>
-            Latest Technology <span className="text-ids-orange font-semibold">News</span> And <span className="text-ids-orange font-semibold">Blog</span>
+            Latest Technology <span className="text-ARRTECH-orange font-semibold">News</span> And <span className="text-ARRTECH-orange font-semibold">Blog</span>
           </h2>
           <p className="text-slate-500 text-sm md:text-base font-medium">
             Discover All That&apos;s Trending In Technology, Business, Enterprises, And Outside
@@ -42,7 +43,7 @@ export const BlogSection = () => {
 
         {/* Blog Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
+
           {/* Featured Post (Left) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -51,15 +52,18 @@ export const BlogSection = () => {
             className="group relative h-[400px] md:h-[500px] rounded-sm overflow-hidden bg-slate-100 cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300"
           >
             <Link href={`/blog/${leadPost.slug}`} className="block w-full h-full">
-              <Image 
+              <Image
                 src={leadPost.image}
                 alt={leadPost.title}
                 fill
                 loading="lazy"
+                quality={75}
+                placeholder="blur"
+                blurDataURL={DARK_BLUR_DATA_URL}
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              
+
               {/* Category Pill */}
               <div className="absolute top-6 left-6 z-20 bg-[#F97316] text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg">
                 {leadPost.category}
@@ -90,15 +94,18 @@ export const BlogSection = () => {
                 className="group relative h-[190px] md:h-[238px] rounded-sm overflow-hidden bg-slate-100 cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300"
               >
                 <Link href={`/blog/${post.slug}`} className="block w-full h-full">
-                  <Image 
+                  <Image
                     src={post.image}
                     alt={post.title}
                     fill
                     loading="lazy"
+                    quality={75}
+                    placeholder="blur"
+                    blurDataURL={DARK_BLUR_DATA_URL}
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  
+
                   {/* Category Pill */}
                   <div className="absolute top-4 left-4 z-20 bg-[#F97316] text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
                     {post.category}

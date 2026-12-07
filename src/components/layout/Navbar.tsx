@@ -2,12 +2,17 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ChevronDown, Shield, Search, ArrowRight, Mail, FileText } from 'lucide-react';
 import { MENU_ITEMS } from '@/constants';
 import { Logo } from '@/components/ui';
-import { SearchModal } from './SearchModal';
 import type { MenuItem } from '@/types';
+
+const SearchModal = dynamic(
+  () => import('./SearchModal').then((m) => m.SearchModal),
+  { ssr: false }
+);
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -277,7 +282,9 @@ export const Navbar = () => {
         </div>
       </nav>
 
-      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      {isSearchOpen && (
+        <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      )}
     </>
   );
 };

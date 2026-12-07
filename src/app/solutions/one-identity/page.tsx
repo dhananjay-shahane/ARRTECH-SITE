@@ -18,7 +18,7 @@ const platformPillars = [
 
 // Linked identity ecosystem
 const linkedCredentials = [
-  { icon: CreditCard, title: 'Government IDs', desc: 'Aadhaar, PAN, Voter ID, Passport, Driving License linked for cross-verification and fraud prevention.', status: 'Primary Link' },
+  { icon: CreditCard, title: 'Government ARRTECH', desc: 'Aadhaar, PAN, Voter ID, Passport, Driving License linked for cross-verification and fraud prevention.', status: 'Primary Link' },
   { icon: Building2, title: 'Financial Accounts', desc: 'Bank accounts, insurance policies, and investment accounts seeded with verified identity.', status: 'Financial Link' },
   { icon: Heart, title: 'Welfare Schemes', desc: 'Direct Benefit Transfer, pension, and subsidy disbursements tied to unique identity.', status: 'DBT Enabled' },
   { icon: Smartphone, title: 'Digital Credentials', desc: 'DigiLocker, mAadhaar, and e-Sign integration for paperless transactions.', status: 'Mobile Ready' },

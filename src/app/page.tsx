@@ -1,43 +1,78 @@
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import { Hero } from '@/components/home/Hero';
 import { AboutSection } from '@/components/home/AboutSection';
 import { PartnersSection } from '@/components/home/PartnersSection';
 import { OurExpertiseSection } from '@/components/home/OurExpertiseSection';
-import { ProvenResultsSection } from '@/components/home/ProvenResultsSection';
-import { ProjectsShowcaseSection } from '@/components/home/ProjectsShowcaseSection';
-import { TestimonialsSection } from '@/components/home/TestimonialsSection';
-import { OurApproachSection } from '@/components/home/OurApproachSection';
-import { BlogSection } from '@/components/home/BlogSection';
-import { BeamSection } from '@/components/home/BeamSection';
-import { createPageMetadata } from '@/lib/seo';
+import { OG_IMAGE_PATH, SITE_NAME, SITE_URL } from '@/lib/site-config';
 
-export const metadata: Metadata = createPageMetadata({
-  title: 'Custom Enterprise Software, AI & Cloud Platforms',
-  description:
-    'ARRTECH APPS AND DATA SOLUTIONS builds scalable enterprise web and mobile applications, AI/LLM workflows, cloud infrastructure, and e-governance platforms across India.',
-  path: '/',
-});
+const BeamSection = dynamic(() =>
+  import('@/components/home/BeamSection').then((m) => m.BeamSection)
+);
+const ProvenResultsSection = dynamic(() =>
+  import('@/components/home/ProvenResultsSection').then((m) => m.ProvenResultsSection)
+);
+const OurApproachSection = dynamic(() =>
+  import('@/components/home/OurApproachSection').then((m) => m.OurApproachSection)
+);
+const ProjectsShowcaseSection = dynamic(() =>
+  import('@/components/home/ProjectsShowcaseSection').then((m) => m.ProjectsShowcaseSection)
+);
+const TestimonialsSection = dynamic(() =>
+  import('@/components/home/TestimonialsSection').then((m) => m.TestimonialsSection)
+);
+const BlogSection = dynamic(() =>
+  import('@/components/home/BlogSection').then((m) => m.BlogSection)
+);
+
+const homeTitle = 'ARRTECH | Custom Software, AI & Cloud Solutions India';
+const homeDescription =
+  'ARRTECH builds custom enterprise web & mobile apps, AI/LLM platforms, SaaS systems, cloud infrastructure, and e-governance software across India.';
+
+export const metadata: Metadata = {
+  title: {
+    absolute: homeTitle,
+  },
+  description: homeDescription,
+  alternates: {
+    canonical: SITE_URL,
+  },
+  openGraph: {
+    title: homeTitle,
+    description: homeDescription,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    type: 'website',
+    locale: 'en_IN',
+    images: [
+      {
+        url: `${SITE_URL}${OG_IMAGE_PATH}`,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} - Custom Enterprise Software & Cloud Platforms`,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: homeTitle,
+    description: homeDescription,
+    images: [`${SITE_URL}${OG_IMAGE_PATH}`],
+  },
+};
 
 export default function HomePage() {
   return (
-    <div className="bg-background relative">
-      {/* Zigzag Background Pattern using Logo Colors */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        {/* Zigzag stripes */}
-        <svg className="absolute inset-0 w-full h-full opacity-[0.03]" preserveAspectRatio="none">
-          <defs>
-            <pattern id="zigzag" x="0" y="0" width="100" height="50" patternUnits="userSpaceOnUse">
-              <path d="M0 25 L25 0 L50 25 L75 0 L100 25 L100 50 L75 25 L50 50 L25 25 L0 50 Z" fill="hsl(var(--primary))" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#zigzag)" />
-        </svg>
-        {/* Gradient blobs */}
-        <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[150px] -translate-x-1/2 -translate-y-1/2" />
-        <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-highlight/5 rounded-full blur-[150px] translate-x-1/2" />
-        <div className="absolute bottom-1/4 left-1/4 w-[400px] h-[400px] bg-accent/5 rounded-full blur-[150px]" />
-        <div className="absolute bottom-0 right-1/3 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[150px] translate-y-1/2" />
-      </div>
+    <div className="bg-background relative overflow-x-hidden">
+      {/* Lightweight Static Gradient Backdrop (Zero fixed blur repaints on scroll) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none z-0 opacity-60"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 15% 15%, rgba(249,115,22,0.05), transparent 40%), radial-gradient(circle at 85% 35%, rgba(59,130,246,0.05), transparent 45%)',
+        }}
+      />
 
       <div className="relative z-10">
         <Hero />

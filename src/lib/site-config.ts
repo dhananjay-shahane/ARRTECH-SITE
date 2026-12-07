@@ -8,4 +8,4 @@ export const CONTACT_EMAIL = 'info@arrtech.in';
 export const CONTACT_PHONE = '+91 9372209322';
 export const OG_IMAGE_PATH = '/og-image.png';
 export const LOGO_PATH = '/arrtech_logo.png';
-export const EMBLEM_PATH = '/arrtech-emblem.png';
+export const EMBLEM_PATH = '/arrtech-emblem.webp';

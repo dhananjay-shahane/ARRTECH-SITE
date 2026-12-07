@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { createPageMetadata } from '@/lib/seo';
+import { createBreadcrumbSchema, createPageMetadata } from '@/lib/seo';
+import { SITE_NAME, SITE_URL } from '@/lib/site-config';
 
 const SOLUTION_META: Record<string, { title: string; description: string }> = {
   'citizen-identity': {
@@ -121,6 +122,55 @@ export async function generateMetadata({
   });
 }
 
-export default function SolutionSlugLayout({ children }: { children: React.ReactNode }) {
-  return children;
+export default async function SolutionSlugLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const info = SOLUTION_META[slug];
+  const fallbackTitle = slug
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+  const title = info?.title || fallbackTitle;
+  const description =
+    info?.description ||
+    `Explore ${fallbackTitle} solutions engineered by ARRTECH APPS AND DATA SOLUTIONS.`;
+
+  const breadcrumbSchema = createBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Solutions', path: '/software/government-e-governance' },
+    { name: title, path: `/solutions/${slug}` },
+  ]);
+
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: title,
+    description,
+    url: `${SITE_URL}/solutions/${slug}`,
+    provider: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    areaServed: 'India',
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      {children}
+    </>
+  );
 }

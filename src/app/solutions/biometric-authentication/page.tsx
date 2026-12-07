@@ -9,33 +9,33 @@ import { ArrowRight, Fingerprint, Eye, Scan, UserCheck, Shield, Zap, Clock, Buil
 
 // Biometric Modalities
 const biometricTypes = [
-  { 
-    icon: Fingerprint, 
-    name: 'Fingerprint Recognition', 
+  {
+    icon: Fingerprint,
+    name: 'Fingerprint Recognition',
     desc: 'Most widely used biometric. Captures unique ridge patterns for accurate identification.',
     accuracy: '99.9%',
     speed: '<1 sec',
     image: 'https://images.unsplash.com/photo-1585079374502-415f8516dcc3?q=80&w=600&auto=format&fit=crop'
   },
-  { 
-    icon: Eye, 
-    name: 'Iris Recognition', 
+  {
+    icon: Eye,
+    name: 'Iris Recognition',
     desc: 'Captures unique iris patterns. Highly accurate even with glasses or contact lenses.',
     accuracy: '99.99%',
     speed: '2-3 sec',
     image: 'https://images.unsplash.com/photo-1494869042583-f6c911f04b4c?q=80&w=600&auto=format&fit=crop'
   },
-  { 
-    icon: Scan, 
-    name: 'Face Recognition', 
+  {
+    icon: Scan,
+    name: 'Face Recognition',
     desc: 'Contactless identification using facial features. Works with masks and in low light.',
     accuracy: '99.5%',
     speed: '<1 sec',
     image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop'
   },
-  { 
-    icon: UserCheck, 
-    name: 'Multi-Modal Biometrics', 
+  {
+    icon: UserCheck,
+    name: 'Multi-Modal Biometrics',
     desc: 'Combines multiple biometric factors for highest security environments.',
     accuracy: '99.999%',
     speed: '2-4 sec',
@@ -45,9 +45,9 @@ const biometricTypes = [
 
 // How It Works
 const howItWorks = [
-  { step: '01', title: 'Enrollment', desc: 'Capture biometric data and create a unique template stored securely', icon: UserCheck, color: 'ids-blue' },
-  { step: '02', title: 'Storage', desc: 'Encrypted templates stored in secure database with AES-256 encryption', icon: Server, color: 'ids-orange' },
-  { step: '03', title: 'Verification', desc: 'Live biometric compared against stored template using AI algorithms', icon: Scan, color: 'ids-yellow' },
+  { step: '01', title: 'Enrollment', desc: 'Capture biometric data and create a unique template stored securely', icon: UserCheck, color: 'ARRTECH-blue' },
+  { step: '02', title: 'Storage', desc: 'Encrypted templates stored in secure database with AES-256 encryption', icon: Server, color: 'ARRTECH-orange' },
+  { step: '03', title: 'Verification', desc: 'Live biometric compared against stored template using AI algorithms', icon: Scan, color: 'ARRTECH-yellow' },
   { step: '04', title: 'Authentication', desc: 'Access granted or denied based on match score and security policies', icon: ShieldCheck, color: 'green-500' },
 ];
 
@@ -98,7 +98,7 @@ const scaleIn = {
 export default function BiometricAuthenticationPage() {
   const pageTitle = 'Biometric Authentication Systems';
   const parentService = 'Identity & Access';
-  
+
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -116,17 +116,17 @@ export default function BiometricAuthenticationPage() {
           <SolutionSidebar menuTitle={parentService} sections={identityAccessMenu} />
 
           <main className="w-full lg:w-3/4 order-1 lg:order-2">
-            
+
             {/* Hero Section */}
-            <motion.div 
+            <motion.div
               ref={heroRef}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="relative rounded-3xl overflow-hidden mb-16"
             >
               <motion.div style={{ y: heroY }} className="absolute inset-0">
-                <Image 
-                  src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&w=2070&auto=format&fit=crop" 
+                <Image
+                  src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&w=2070&auto=format&fit=crop"
                   alt="Biometric Authentication"
                   fill
                   priority
@@ -136,8 +136,8 @@ export default function BiometricAuthenticationPage() {
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/70 to-transparent"></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-[#0f172a]/30"></div>
-              
-              <motion.div 
+
+              <motion.div
                 style={{ opacity: heroOpacity }}
                 className="relative z-10 p-8 md:p-12 h-[450px] md:h-[500px] flex flex-col justify-end"
               >
@@ -146,20 +146,20 @@ export default function BiometricAuthenticationPage() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.2, duration: 0.6 }}
                 >
-                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ids-blue/20 backdrop-blur-sm rounded-full text-ids-blue text-sm font-medium mb-4">
+                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ARRTECH-blue/20 backdrop-blur-sm rounded-full text-ARRTECH-blue text-sm font-medium mb-4">
                     <Fingerprint size={16} /> Next-Gen Identity Verification
                   </span>
                 </motion.div>
-                <motion.h1 
+                <motion.h1
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.6 }}
                   className="text-4xl md:text-6xl font-bold mb-4 leading-tight"
                 >
                   Biometric<br />
-                  <span className="text-ids-blue">Authentication</span> Systems
+                  <span className="text-ARRTECH-blue">Authentication</span> Systems
                 </motion.h1>
-                <motion.p 
+                <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.6 }}
@@ -173,11 +173,11 @@ export default function BiometricAuthenticationPage() {
                   transition={{ delay: 0.5, duration: 0.6 }}
                   className="flex flex-wrap gap-4"
                 >
-                  <a 
-                    href="https://go.keka.com/attendance-management-software-india"
+                  <a
+                    href="/contact"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ids-blue hover:text-white transition-all group"
+                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ARRTECH-blue hover:text-white transition-all group"
                   >
                     Request Demo <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </a>
@@ -189,7 +189,7 @@ export default function BiometricAuthenticationPage() {
             </motion.div>
 
             {/* Stats Section */}
-            <motion.div 
+            <motion.div
               variants={staggerContainer}
               initial="hidden"
               whileInView="visible"
@@ -197,14 +197,14 @@ export default function BiometricAuthenticationPage() {
               className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16"
             >
               {stats.map((stat, i) => (
-                <motion.div 
-                  key={i} 
+                <motion.div
+                  key={i}
                   variants={scaleIn}
                   className="relative group"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-ids-blue/20 to-ids-orange/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                  <div className="relative p-6 rounded-2xl bg-white/5 border border-white/10 text-center hover:border-ids-blue/50 transition-colors">
-                    <stat.icon className="mx-auto mb-3 text-ids-blue" size={28} />
+                  <div className="absolute inset-0 bg-gradient-to-br from-ARRTECH-blue/20 to-ARRTECH-orange/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                  <div className="relative p-6 rounded-2xl bg-white/5 border border-white/10 text-center hover:border-ARRTECH-blue/50 transition-colors">
+                    <stat.icon className="mx-auto mb-3 text-ARRTECH-blue" size={28} />
                     <div className="text-3xl md:text-4xl font-bold text-white mb-1">{stat.value}</div>
                     <div className="text-gray-400 text-sm">{stat.label}</div>
                   </div>
@@ -213,24 +213,24 @@ export default function BiometricAuthenticationPage() {
             </motion.div>
 
             {/* Biometric Modalities Section */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-16"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-blue to-ids-orange rounded-full"></div>
-                <span className="text-ids-blue font-medium">Biometric Types</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-blue to-ARRTECH-orange rounded-full"></div>
+                <span className="text-ARRTECH-blue font-medium">Biometric Types</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">Supported Biometric Modalities</motion.h2>
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 Choose from multiple biometric authentication methods based on your security needs
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 gap-6">
                 {biometricTypes.map((bio, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -5, scale: 1.01 }}
@@ -242,17 +242,17 @@ export default function BiometricAuthenticationPage() {
                     </div>
                     <div className="relative p-8">
                       <div className="flex items-start justify-between mb-4">
-                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-ids-blue/30 to-ids-orange/30 flex items-center justify-center group-hover:scale-110 transition-transform">
-                          <bio.icon className="text-ids-blue" size={28} />
+                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-ARRTECH-blue/30 to-ARRTECH-orange/30 flex items-center justify-center group-hover:scale-110 transition-transform">
+                          <bio.icon className="text-ARRTECH-blue" size={28} />
                         </div>
                         <div className="flex gap-3">
                           <div className="text-right">
                             <p className="text-xs text-gray-500">Accuracy</p>
-                            <p className="text-ids-blue font-bold">{bio.accuracy}</p>
+                            <p className="text-ARRTECH-blue font-bold">{bio.accuracy}</p>
                           </div>
                           <div className="text-right">
                             <p className="text-xs text-gray-500">Speed</p>
-                            <p className="text-ids-orange font-bold">{bio.speed}</p>
+                            <p className="text-ARRTECH-orange font-bold">{bio.speed}</p>
                           </div>
                         </div>
                       </div>
@@ -265,25 +265,25 @@ export default function BiometricAuthenticationPage() {
             </motion.div>
 
             {/* How It Works Section */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-16"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-orange to-ids-yellow rounded-full"></div>
-                <span className="text-ids-orange font-medium">Process</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-orange to-ARRTECH-yellow rounded-full"></div>
+                <span className="text-ARRTECH-orange font-medium">Process</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">How Biometric Authentication Works</motion.h2>
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-12 max-w-2xl">
                 A secure 4-step process from enrollment to authentication
               </motion.p>
-              
+
               <div className="relative">
                 {/* Connection Line */}
-                <div className="absolute top-20 left-[10%] right-[10%] h-1 bg-gradient-to-r from-ids-blue via-ids-orange via-ids-yellow to-green-500 hidden md:block rounded-full overflow-hidden">
-                  <motion.div 
+                <div className="absolute top-20 left-[10%] right-[10%] h-1 bg-gradient-to-r from-ARRTECH-blue via-ARRTECH-orange via-ARRTECH-yellow to-green-500 hidden md:block rounded-full overflow-hidden">
+                  <motion.div
                     initial={{ x: '-100%' }}
                     whileInView={{ x: '100%' }}
                     transition={{ duration: 2, ease: 'linear', repeat: Infinity }}
@@ -291,36 +291,33 @@ export default function BiometricAuthenticationPage() {
                     className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-50"
                   />
                 </div>
-                
+
                 <motion.div variants={staggerContainer} className="grid md:grid-cols-4 gap-6">
                   {howItWorks.map((step, i) => (
-                    <motion.div 
+                    <motion.div
                       key={i}
                       variants={scaleIn}
                       whileHover={{ scale: 1.05 }}
                       className="relative text-center group"
                     >
-                      <motion.div 
-                        className={`w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br ${
-                          i === 0 ? 'from-ids-blue/30 to-ids-blue/10' :
-                          i === 1 ? 'from-ids-orange/30 to-ids-orange/10' :
-                          i === 2 ? 'from-ids-yellow/30 to-ids-yellow/10' :
-                          'from-green-500/30 to-green-500/10'
-                        } flex items-center justify-center mb-6 relative z-10 border border-white/10 group-hover:border-white/30 transition-colors`}
+                      <motion.div
+                        className={`w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br ${i === 0 ? 'from-ARRTECH-blue/30 to-ARRTECH-blue/10' :
+                            i === 1 ? 'from-ARRTECH-orange/30 to-ARRTECH-orange/10' :
+                              i === 2 ? 'from-ARRTECH-yellow/30 to-ARRTECH-yellow/10' :
+                                'from-green-500/30 to-green-500/10'
+                          } flex items-center justify-center mb-6 relative z-10 border border-white/10 group-hover:border-white/30 transition-colors`}
                       >
-                        <step.icon className={`${
-                          i === 0 ? 'text-ids-blue' :
-                          i === 1 ? 'text-ids-orange' :
-                          i === 2 ? 'text-ids-yellow' :
-                          'text-green-500'
-                        }`} size={32} />
+                        <step.icon className={`${i === 0 ? 'text-ARRTECH-blue' :
+                            i === 1 ? 'text-ARRTECH-orange' :
+                              i === 2 ? 'text-ARRTECH-yellow' :
+                                'text-green-500'
+                          }`} size={32} />
                       </motion.div>
-                      <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold mb-3 ${
-                        i === 0 ? 'bg-ids-blue/20 text-ids-blue' :
-                        i === 1 ? 'bg-ids-orange/20 text-ids-orange' :
-                        i === 2 ? 'bg-ids-yellow/20 text-ids-yellow' :
-                        'bg-green-500/20 text-green-500'
-                      }`}>Step {step.step}</span>
+                      <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold mb-3 ${i === 0 ? 'bg-ARRTECH-blue/20 text-ARRTECH-blue' :
+                          i === 1 ? 'bg-ARRTECH-orange/20 text-ARRTECH-orange' :
+                            i === 2 ? 'bg-ARRTECH-yellow/20 text-ARRTECH-yellow' :
+                              'bg-green-500/20 text-green-500'
+                        }`}>Step {step.step}</span>
                       <h4 className="font-bold text-lg mb-2">{step.title}</h4>
                       <p className="text-gray-400 text-sm">{step.desc}</p>
                     </motion.div>
@@ -330,21 +327,21 @@ export default function BiometricAuthenticationPage() {
             </motion.div>
 
             {/* Key Features Section */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-16"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-ids-blue rounded-full"></div>
+                <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-ARRTECH-blue rounded-full"></div>
                 <span className="text-green-500 font-medium">Features</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-10">Key Features & Capabilities</motion.h2>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {features.map((feature, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -5 }}
@@ -361,31 +358,31 @@ export default function BiometricAuthenticationPage() {
             </motion.div>
 
             {/* Industry Applications Section */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-16"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-orange to-ids-blue rounded-full"></div>
-                <span className="text-ids-orange font-medium">Industries</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-orange to-ARRTECH-blue rounded-full"></div>
+                <span className="text-ARRTECH-orange font-medium">Industries</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">Industry Applications</motion.h2>
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 Trusted by organizations across diverse sectors
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {industries.map((industry, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={scaleIn}
                     whileHover={{ scale: 1.03 }}
                     className="group relative h-52 rounded-2xl overflow-hidden cursor-pointer"
                   >
-                    <Image 
-                      src={industry.image} 
+                    <Image
+                      src={industry.image}
                       alt={industry.name}
                       fill
                       loading="lazy"
@@ -395,8 +392,8 @@ export default function BiometricAuthenticationPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/60 to-transparent"></div>
                     <div className="absolute bottom-0 left-0 right-0 p-5">
                       <div className="flex items-center gap-3 mb-2">
-                        <div className="w-10 h-10 rounded-xl bg-ids-orange/20 backdrop-blur-sm flex items-center justify-center">
-                          <industry.icon className="text-ids-orange" size={20} />
+                        <div className="w-10 h-10 rounded-xl bg-ARRTECH-orange/20 backdrop-blur-sm flex items-center justify-center">
+                          <industry.icon className="text-ARRTECH-orange" size={20} />
                         </div>
                         <h4 className="font-bold">{industry.name}</h4>
                       </div>
@@ -408,15 +405,15 @@ export default function BiometricAuthenticationPage() {
             </motion.div>
 
             {/* CTA Section */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="relative rounded-3xl overflow-hidden"
             >
               <div className="absolute inset-0">
-                <Image 
-                  src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=2070&auto=format&fit=crop" 
+                <Image
+                  src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=2070&auto=format&fit=crop"
                   alt="Biometric CTA"
                   fill
                   loading="lazy"
@@ -425,9 +422,9 @@ export default function BiometricAuthenticationPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/90 to-[#0f172a]/70"></div>
               </div>
-              <div className="absolute top-0 right-0 w-96 h-96 bg-ids-blue/20 rounded-full blur-[100px]"></div>
-              <div className="absolute bottom-0 left-0 w-96 h-96 bg-ids-orange/20 rounded-full blur-[100px]"></div>
-              
+              <div className="absolute top-0 right-0 w-96 h-96 bg-ARRTECH-blue/20 rounded-full blur-[100px]"></div>
+              <div className="absolute bottom-0 left-0 w-96 h-96 bg-ARRTECH-orange/20 rounded-full blur-[100px]"></div>
+
               <div className="relative z-10 p-8 md:p-16 text-center">
                 <motion.div
                   initial={{ scale: 0.8, opacity: 0 }}
@@ -435,20 +432,20 @@ export default function BiometricAuthenticationPage() {
                   viewport={{ once: true }}
                   className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white text-sm font-medium mb-6"
                 >
-                  <Sparkles size={16} className="text-ids-yellow" /> Secure Your Organization
+                  <Sparkles size={16} className="text-ARRTECH-yellow" /> Secure Your Organization
                 </motion.div>
                 <h3 className="text-3xl md:text-5xl font-bold mb-6">Ready to Implement Biometric Security?</h3>
                 <p className="text-gray-300 text-lg mb-10 max-w-2xl mx-auto">
                   Deploy world-class biometric authentication to enhance security, streamline access control, and eliminate password vulnerabilities.
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
-                  <motion.a 
+                  <motion.a
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    href="https://go.keka.com/attendance-management-software-india"
+                    href="/contact"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-8 py-4 rounded-full hover:bg-ids-blue hover:text-white transition-all"
+                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-8 py-4 rounded-full hover:bg-ARRTECH-blue hover:text-white transition-all"
                   >
                     Schedule a Demo <ArrowRight size={18} />
                   </motion.a>

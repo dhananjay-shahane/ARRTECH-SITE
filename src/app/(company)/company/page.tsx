@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { FadeIn } from '@/components/ui';
+import { DARK_BLUR_DATA_URL } from '@/lib/image-utils';
 import { CheckCircle2, Heart, Zap, Target, BarChart2, Repeat, Cpu, Shield, Server, Wifi, Lightbulb, ShieldCheck, ArrowRight, Code2, Briefcase, ShoppingCart, Laptop, Users, Smartphone, TrendingUp, MonitorSmartphone, Award, BookOpen, Settings, Trophy, Star } from 'lucide-react';
 
 export default function CompanyPage() {
@@ -13,10 +14,13 @@ export default function CompanyPage() {
       <section className="relative pt-32 pb-24 md:pt-48 md:pb-32 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop"
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=75&w=1400&auto=format&fit=crop"
             alt="About ARRTECH Background"
             fill
             priority
+            quality={75}
+            placeholder="blur"
+            blurDataURL={DARK_BLUR_DATA_URL}
             sizes="100vw"
             className="object-cover"
           />
@@ -181,7 +185,7 @@ export default function CompanyPage() {
         <div className="absolute left-0 bottom-0 z-10 w-[240px] md:w-[350px] lg:w-[450px]">
           <FadeIn>
             <Image
-              src="/img/hand-png.png"
+              src="/img/hand-png.webp"
               alt="Hand holding medals"
               width={379}
               height={658}

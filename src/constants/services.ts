@@ -21,7 +21,7 @@ const createGenericService = (title: string, slug: string, category: string): Se
   title,
   category,
   shortDesc: `Professional ${title} solutions tailored for enterprise growth and digital transformation.`,
-  heroImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2940&auto=format&fit=crop',
+  heroImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=75&w=1400&auto=format&fit=crop',
   overview: [
     `Our ${title} services are designed to help businesses navigate the complexities of the modern digital landscape. We leverage cutting-edge methodologies to deliver robust, scalable, and highly secure solutions.`,
     `By partnering with us, you gain access to a dedicated team of experts who seamlessly integrate with your operations, ensuring that every technological investment directly contributes to your strategic business goals.`,
@@ -50,7 +50,7 @@ export const SERVICES: ServiceData[] = [
     title: 'Software & SaaS Development',
     category: 'Enterprise Services',
     shortDesc: 'Build highly scalable, secure, and multi-tenant SaaS platforms tailored to your business model.',
-    heroImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2940&auto=format&fit=crop',
+    heroImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=75&w=1400&auto=format&fit=crop',
     overview: [
       'In today\'s subscription economy, a robust SaaS platform is the lifeblood of digital enterprises. We specialize in engineering multi-tenant architectures that guarantee data isolation, high availability, and rapid scaling.',
       'From zero-to-one MVP development to re-architecting legacy monolithic systems into agile microservices, our engineering team ensures your software product is built to handle millions of requests without breaking a sweat. We handle everything from complex billing integrations to user role management.',
@@ -77,7 +77,7 @@ export const SERVICES: ServiceData[] = [
     title: 'Web & Mobile App Development',
     category: 'Enterprise Services',
     shortDesc: 'Cross-platform mobile and web applications delivering native-like performance using Flutter and React.',
-    heroImage: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=2940&auto=format&fit=crop',
+    heroImage: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=75&w=1400&auto=format&fit=crop',
     overview: [
       'Users expect a flawless experience whether they are on a desktop browser or a mobile device. Our Web & Mobile App development services utilize modern frameworks like React and Flutter to build single-codebase applications that run perfectly everywhere.',
       'By utilizing cross-platform technologies, we cut development time and costs in half while still delivering fluid, 60-FPS animations, deep hardware integration, and offline-first capabilities.',

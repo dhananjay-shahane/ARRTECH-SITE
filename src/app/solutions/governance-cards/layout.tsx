@@ -3,7 +3,7 @@ import { createPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Governance Card Solutions',
-  description: 'Secure identity cards for government programs—national IDs, driving licenses, health cards, and more.',
+  description: 'Secure identity cards for government programs—national ARRTECH, driving licenses, health cards, and more.',
   path: '/solutions/governance-cards',
 });
 

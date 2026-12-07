@@ -73,7 +73,7 @@ function getMenuFromSlug(): { title: string; sections: SidebarSection[] } {
 
 export function SolutionSidebar({ menuTitle, sections }: SolutionSidebarProps) {
   const pathname = usePathname();
-  
+
   // Use provided sections or fallback to Software Platforms menu
   const menu = sections ? { title: menuTitle || 'Solutions', sections } : getMenuFromSlug();
   const finalTitle = menuTitle || menu.title;
@@ -82,7 +82,7 @@ export function SolutionSidebar({ menuTitle, sections }: SolutionSidebarProps) {
   return (
     <aside className="w-full lg:w-1/4 flex-shrink-0 order-2 lg:order-1">
       <div className="sticky top-28 bg-[#1e293b]/50 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
-        <div className="flex items-center gap-2 mb-6 text-ids-blue font-bold uppercase tracking-wider text-sm border-b border-white/10 pb-4">
+        <div className="flex items-center gap-2 mb-6 text-ARRTECH-blue font-bold uppercase tracking-wider text-sm border-b border-white/10 pb-4">
           <Menu size={16} />
           {finalTitle} Menu
         </div>
@@ -97,11 +97,10 @@ export function SolutionSidebar({ menuTitle, sections }: SolutionSidebarProps) {
                     <li key={i}>
                       <Link
                         href={item.path}
-                        className={`block text-sm py-2 px-3 rounded-lg transition-all ${
-                          isActive
-                            ? 'bg-white/10 text-white font-bold border-l-2 border-ids-blue'
+                        className={`block text-sm py-2 px-3 rounded-lg transition-all ${isActive
+                            ? 'bg-white/10 text-white font-bold border-l-2 border-ARRTECH-blue'
                             : 'text-gray-400 hover:text-white hover:bg-white/5'
-                        }`}
+                          }`}
                       >
                         {item.label}
                       </Link>

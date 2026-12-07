@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { AnimatedBeam } from '@/components/ui/animated-beam';
 import { SECTION_HEADING_STYLES } from '@/constants/theme';
+import { LIGHT_BLUR_DATA_URL } from '@/lib/image-utils';
 
 export const BeamSection: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -22,7 +23,7 @@ export const BeamSection: React.FC = () => {
   const cloudRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section 
+    <section
       className="relative bg-[#fafafa] py-24 flex flex-col items-center overflow-hidden"
       style={{
         backgroundImage: 'radial-gradient(#e5e7eb 2px, transparent 2px)',
@@ -39,7 +40,7 @@ export const BeamSection: React.FC = () => {
           className="text-center mb-16"
         >
           <h2 className={SECTION_HEADING_STYLES.primary}>
-            A Connected Digital <span className="text-ids-orange">Infrastructure</span>
+            A Connected Digital <span className="text-ARRTECH-orange">Infrastructure</span>
           </h2>
           <p className="mt-6 text-slate-600 text-sm md:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed">
             Our specialized services integrate seamlessly to provide a complete enterprise solution. From web and mobile applications to AI models and cloud systems, everything operates in perfect synchronization.
@@ -168,11 +169,13 @@ export const BeamSection: React.FC = () => {
                 {/* GIF Container */}
                 <div className="flex-1 w-full min-h-[120px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
                   <Image
-                    src="/gif/real_website_ui_animation.gif"
+                    src="/gif/real_website_ui_animation.webp"
                     alt="Web Development Demonstration"
                     fill
                     unoptimized
                     loading="lazy"
+                    placeholder="blur"
+                    blurDataURL={LIGHT_BLUR_DATA_URL}
                     sizes="290px"
                     className="object-cover rounded-lg"
                   />
@@ -196,11 +199,13 @@ export const BeamSection: React.FC = () => {
                 {/* GIF Container - Styled like a premium phone screen with white background to match card */}
                 <div className="flex-1 w-full min-h-[120px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
                   <Image
-                    src="/gif/shopping_app_mobile_only.gif"
+                    src="/gif/shopping_app_mobile_only.webp"
                     alt="Mobile App Development Demonstration"
                     fill
                     unoptimized
                     loading="lazy"
+                    placeholder="blur"
+                    blurDataURL={LIGHT_BLUR_DATA_URL}
                     sizes="290px"
                     className="object-cover rounded-lg"
                   />
@@ -257,11 +262,13 @@ export const BeamSection: React.FC = () => {
 
                 <div className="w-[74px] h-[74px] rounded-2xl bg-white flex items-center justify-center select-none z-10 shadow-inner p-1.5">
                   <Image
-                    src="/arrtech-emblem.png"
+                    src="/arrtech-emblem.webp"
                     alt="ARRTECH Logo"
                     width={64}
                     height={64}
                     loading="lazy"
+                    placeholder="blur"
+                    blurDataURL={LIGHT_BLUR_DATA_URL}
                     sizes="64px"
                     className="w-full h-full object-contain"
                   />
@@ -285,11 +292,13 @@ export const BeamSection: React.FC = () => {
                 {/* GIF Container */}
                 <div className="flex-1 w-full min-h-[130px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
                   <Image
-                    src="/gif/ai_llm_animation_very_slow.gif"
+                    src="/gif/ai_llm_animation_very_slow.webp"
                     alt="AI and LLM Models Demonstration"
                     fill
                     unoptimized
                     loading="lazy"
+                    placeholder="blur"
+                    blurDataURL={LIGHT_BLUR_DATA_URL}
                     sizes="290px"
                     className="object-cover rounded-lg"
                   />
@@ -318,11 +327,13 @@ export const BeamSection: React.FC = () => {
                 {/* GIF Container */}
                 <div className="flex-1 w-full min-h-[120px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
                   <Image
-                    src="/gif/desktop_application_animation.gif"
+                    src="/gif/desktop_application_animation.webp"
                     alt="Desktop Platforms Demonstration"
                     fill
                     unoptimized
                     loading="lazy"
+                    placeholder="blur"
+                    blurDataURL={LIGHT_BLUR_DATA_URL}
                     sizes="290px"
                     className="object-cover rounded-lg"
                   />
@@ -346,11 +357,13 @@ export const BeamSection: React.FC = () => {
                 {/* GIF Container */}
                 <div className="flex-1 w-full min-h-[120px] rounded-xl overflow-hidden relative bg-white flex items-center justify-center p-1">
                   <Image
-                    src="/gif/cloud_cyber_systems_slow.gif"
+                    src="/gif/cloud_cyber_systems_slow.webp"
                     alt="Cloud and Cyber Systems Demonstration"
                     fill
                     unoptimized
                     loading="lazy"
+                    placeholder="blur"
+                    blurDataURL={LIGHT_BLUR_DATA_URL}
                     sizes="290px"
                     className="object-cover rounded-lg"
                   />

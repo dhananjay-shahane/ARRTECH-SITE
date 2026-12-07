@@ -9,21 +9,21 @@ import { CircleCheck, ArrowRight, Cpu, Layers, Radio, Factory, Shirt, Truck, Bui
 
 // Inlay Products Data
 const inlayProducts = [
-  { model: 'IDS-141u9', chip: 'NXP U9', dimensions: '70 x 14 mm', applications: 'Apparel, Logistics, Industrial' },
-  { model: 'IDS-142r6', chip: 'Impinj MR6 / MR6-P', dimensions: '70 x 14 mm', applications: 'Apparel, Logistics' },
-  { model: 'IDS-171h9', chip: 'Alien H9', dimensions: '70 x 17 mm', applications: 'Logistics, Industrial' },
-  { model: 'IDS-301m7', chip: 'Impinj M730 / M750', dimensions: '50 x 30 mm', applications: 'Logistics, Industrial' },
-  { model: 'IDS-302u9', chip: 'NXP U9', dimensions: '50 x 30 mm', applications: 'Apparel, Logistics' },
-  { model: 'IDS-154r6', chip: 'Impinj MR6 / MR6-P', dimensions: '40 x 15 mm', applications: 'Apparel, Logistics' },
-  { model: 'IDS-153u9', chip: 'NXP U9', dimensions: '30 x 15 mm', applications: 'Retail, Logistics' },
-  { model: 'IDS-161m7', chip: 'Impinj M730 / M750', dimensions: '42 x 16 mm', applications: 'Apparel, Logistics' },
+  { model: 'ARRTECH-141u9', chip: 'NXP U9', dimensions: '70 x 14 mm', applications: 'Apparel, Logistics, Industrial' },
+  { model: 'ARRTECH-142r6', chip: 'Impinj MR6 / MR6-P', dimensions: '70 x 14 mm', applications: 'Apparel, Logistics' },
+  { model: 'ARRTECH-171h9', chip: 'Alien H9', dimensions: '70 x 17 mm', applications: 'Logistics, Industrial' },
+  { model: 'ARRTECH-301m7', chip: 'Impinj M730 / M750', dimensions: '50 x 30 mm', applications: 'Logistics, Industrial' },
+  { model: 'ARRTECH-302u9', chip: 'NXP U9', dimensions: '50 x 30 mm', applications: 'Apparel, Logistics' },
+  { model: 'ARRTECH-154r6', chip: 'Impinj MR6 / MR6-P', dimensions: '40 x 15 mm', applications: 'Apparel, Logistics' },
+  { model: 'ARRTECH-153u9', chip: 'NXP U9', dimensions: '30 x 15 mm', applications: 'Retail, Logistics' },
+  { model: 'ARRTECH-161m7', chip: 'Impinj M730 / M750', dimensions: '42 x 16 mm', applications: 'Apparel, Logistics' },
 ];
 
 // Frequency Bands
 const frequencyBands = [
-  { name: 'UHF', range: '860-960 MHz', icon: Radio, desc: 'Long-range reading up to 10m, ideal for logistics and supply chain', color: 'ids-blue' },
-  { name: 'HF', range: '13.56 MHz', icon: Cpu, desc: 'Medium range, perfect for access control and payment systems', color: 'ids-orange' },
-  { name: 'NFC', range: '13.56 MHz', icon: Layers, desc: 'Short range, optimal for mobile payments and authentication', color: 'ids-yellow' },
+  { name: 'UHF', range: '860-960 MHz', icon: Radio, desc: 'Long-range reading up to 10m, ideal for logistics and supply chain', color: 'ARRTECH-blue' },
+  { name: 'HF', range: '13.56 MHz', icon: Cpu, desc: 'Medium range, perfect for access control and payment systems', color: 'ARRTECH-orange' },
+  { name: 'NFC', range: '13.56 MHz', icon: Layers, desc: 'Short range, optimal for mobile payments and authentication', color: 'ARRTECH-yellow' },
   { name: 'Dual Frequency', range: 'UHF + HF', icon: Zap, desc: 'Combined capabilities for versatile applications', color: 'green-500' },
 ];
 
@@ -72,7 +72,7 @@ const scaleIn = {
 export default function RfidInlaysPage() {
   const pageTitle = 'RFID Inlay Solutions';
   const parentService = 'Identity & Access';
-  
+
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -90,17 +90,17 @@ export default function RfidInlaysPage() {
           <SolutionSidebar menuTitle={parentService} sections={identityAccessMenu} />
 
           <main className="w-full lg:w-3/4 order-1 lg:order-2">
-            
+
             {/* Hero Section */}
-            <motion.div 
+            <motion.div
               ref={heroRef}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="relative rounded-3xl overflow-hidden mb-16"
             >
               <motion.div style={{ y: heroY }} className="absolute inset-0">
-                <Image 
-                  src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop" 
+                <Image
+                  src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop"
                   alt="RFID Inlay Solutions"
                   fill
                   priority
@@ -110,8 +110,8 @@ export default function RfidInlaysPage() {
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/70 to-transparent"></div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-[#0f172a]/30"></div>
-              
-              <motion.div 
+
+              <motion.div
                 style={{ opacity: heroOpacity }}
                 className="relative z-10 p-8 md:p-12 h-[450px] md:h-[500px] flex flex-col justify-end"
               >
@@ -120,20 +120,20 @@ export default function RfidInlaysPage() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.2, duration: 0.6 }}
                 >
-                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ids-blue/20 backdrop-blur-sm rounded-full text-ids-blue text-sm font-medium mb-4">
+                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-ARRTECH-blue/20 backdrop-blur-sm rounded-full text-ARRTECH-blue text-sm font-medium mb-4">
                     <Cpu size={16} /> Precision RFID Technology
                   </span>
                 </motion.div>
-                <motion.h1 
+                <motion.h1
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.6 }}
                   className="text-4xl md:text-6xl font-bold mb-4 leading-tight"
                 >
                   High-Performance<br />
-                  <span className="text-ids-blue">RFID Inlays</span>
+                  <span className="text-ARRTECH-blue">RFID Inlays</span>
                 </motion.h1>
-                <motion.p 
+                <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.6 }}
@@ -147,11 +147,11 @@ export default function RfidInlaysPage() {
                   transition={{ delay: 0.5, duration: 0.6 }}
                   className="flex flex-wrap gap-4"
                 >
-                  <a 
-                    href="https://go.keka.com/attendance-management-software-india"
+                  <a
+                    href="/contact"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ids-blue hover:text-white transition-all group"
+                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ARRTECH-blue hover:text-white transition-all group"
                   >
                     Request Sample <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </a>
@@ -163,7 +163,7 @@ export default function RfidInlaysPage() {
             </motion.div>
 
             {/* Introduction Section */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
@@ -171,8 +171,8 @@ export default function RfidInlaysPage() {
               className="mb-16"
             >
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-blue to-ids-orange rounded-full"></div>
-                <span className="text-ids-blue font-medium">About RFID Inlays</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-blue to-ARRTECH-orange rounded-full"></div>
+                <span className="text-ARRTECH-blue font-medium">About RFID Inlays</span>
               </div>
               <div className="grid md:grid-cols-2 gap-10 items-center">
                 <div>
@@ -191,15 +191,15 @@ export default function RfidInlaysPage() {
                     ))}
                   </div>
                 </div>
-                <motion.div 
+                <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   className="relative"
                 >
-                  <div className="absolute -inset-4 bg-gradient-to-r from-ids-blue/30 to-ids-orange/30 rounded-3xl blur-2xl"></div>
-                  <Image 
-                    src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800&auto=format&fit=crop" 
+                  <div className="absolute -inset-4 bg-gradient-to-r from-ARRTECH-blue/30 to-ARRTECH-orange/30 rounded-3xl blur-2xl"></div>
+                  <Image
+                    src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800&auto=format&fit=crop"
                     alt="RFID Inlay Technology"
                     width={800}
                     height={533}
@@ -212,24 +212,24 @@ export default function RfidInlaysPage() {
             </motion.div>
 
             {/* Frequency Bands Section */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-16"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-orange to-ids-yellow rounded-full"></div>
-                <span className="text-ids-orange font-medium">Frequency Options</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-orange to-ARRTECH-yellow rounded-full"></div>
+                <span className="text-ARRTECH-orange font-medium">Frequency Options</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">Supported Frequency Bands</motion.h2>
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 Choose the right frequency for your specific application requirements
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
                 {frequencyBands.map((band, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={scaleIn}
                     whileHover={{ y: -5, scale: 1.02 }}
@@ -247,41 +247,41 @@ export default function RfidInlaysPage() {
             </motion.div>
 
             {/* Product Catalog Section */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-16"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-blue to-green-500 rounded-full"></div>
-                <span className="text-ids-blue font-medium">Product Catalog</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-blue to-green-500 rounded-full"></div>
+                <span className="text-ARRTECH-blue font-medium">Product Catalog</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">Browse Our RFID Inlays</motion.h2>
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 High-performing inlays designed for various applications
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid gap-4">
                 {/* Table Header */}
-                <div className="hidden md:grid md:grid-cols-4 gap-4 p-4 bg-ids-blue/10 rounded-xl text-ids-blue font-semibold text-sm">
+                <div className="hidden md:grid md:grid-cols-4 gap-4 p-4 bg-ARRTECH-blue/10 rounded-xl text-ARRTECH-blue font-semibold text-sm">
                   <span>Inlay Model</span>
                   <span>Chip</span>
                   <span>Antenna Dimensions</span>
                   <span>Applications</span>
                 </div>
-                
+
                 {/* Table Rows */}
                 {inlayProducts.map((product, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ scale: 1.01, backgroundColor: 'rgba(156, 208, 236, 0.05)' }}
-                    className="grid md:grid-cols-4 gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-ids-blue/50 transition-all cursor-pointer"
+                    className="grid md:grid-cols-4 gap-4 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-ARRTECH-blue/50 transition-all cursor-pointer"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-ids-blue/20 flex items-center justify-center">
-                        <Cpu className="text-ids-blue" size={18} />
+                      <div className="w-10 h-10 rounded-lg bg-ARRTECH-blue/20 flex items-center justify-center">
+                        <Cpu className="text-ARRTECH-blue" size={18} />
                       </div>
                       <span className="font-bold">{product.model}</span>
                     </div>
@@ -297,31 +297,31 @@ export default function RfidInlaysPage() {
                   </motion.div>
                 ))}
               </motion.div>
-              
+
               <p className="text-gray-500 text-sm mt-6 text-center">
                 Custom dimensions and chip configurations available upon request
               </p>
             </motion.div>
 
             {/* Manufacturing Capabilities */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-16"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-ids-blue rounded-full"></div>
+                <div className="w-12 h-1 bg-gradient-to-r from-green-500 to-ARRTECH-blue rounded-full"></div>
                 <span className="text-green-500 font-medium">Manufacturing</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">Expertly Designed & Manufactured</motion.h2>
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 With years of dedicated R&D, we have gained deep expertise in all aspects of RFID mass production
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {capabilities.map((cap, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={scaleIn}
                     whileHover={{ y: -5 }}
@@ -339,41 +339,41 @@ export default function RfidInlaysPage() {
             </motion.div>
 
             {/* Substrate Options */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-16"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-yellow to-ids-orange rounded-full"></div>
-                <span className="text-ids-yellow font-medium">Materials</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-yellow to-ARRTECH-orange rounded-full"></div>
+                <span className="text-ARRTECH-yellow font-medium">Materials</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">Substrate Options</motion.h2>
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 Choose from multiple substrate materials for your specific application
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
                 {substrates.map((substrate, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ y: -5 }}
-                    className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-ids-yellow/50 transition-all"
+                    className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-ARRTECH-yellow/50 transition-all"
                   >
                     <h4 className="font-bold text-lg mb-3">{substrate.name}</h4>
                     <ul className="space-y-2 mb-4">
                       {substrate.features.map((f, j) => (
                         <li key={j} className="flex items-center gap-2 text-sm text-gray-400">
-                          <CheckCircle2 className="text-ids-yellow shrink-0" size={14} />
+                          <CheckCircle2 className="text-ARRTECH-yellow shrink-0" size={14} />
                           {f}
                         </li>
                       ))}
                     </ul>
                     <div className="pt-4 border-t border-white/10">
                       <p className="text-xs text-gray-500">Recommended for:</p>
-                      <p className="text-ids-yellow text-sm font-medium">{substrate.recommended}</p>
+                      <p className="text-ARRTECH-yellow text-sm font-medium">{substrate.recommended}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -381,31 +381,31 @@ export default function RfidInlaysPage() {
             </motion.div>
 
             {/* Industry Applications */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               className="mb-16"
             >
               <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-1 bg-gradient-to-r from-ids-orange to-ids-blue rounded-full"></div>
-                <span className="text-ids-orange font-medium">Industries</span>
+                <div className="w-12 h-1 bg-gradient-to-r from-ARRTECH-orange to-ARRTECH-blue rounded-full"></div>
+                <span className="text-ARRTECH-orange font-medium">Industries</span>
               </motion.div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-4">Industry Applications</motion.h2>
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg mb-10 max-w-2xl">
                 Our RFID inlays power solutions across diverse industries
               </motion.p>
-              
+
               <motion.div variants={staggerContainer} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {industries.map((industry, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     variants={fadeInUp}
                     whileHover={{ scale: 1.02 }}
                     className="group relative h-56 rounded-2xl overflow-hidden"
                   >
-                    <Image 
-                      src={industry.image} 
+                    <Image
+                      src={industry.image}
                       alt={industry.name}
                       fill
                       loading="lazy"
@@ -415,8 +415,8 @@ export default function RfidInlaysPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/60 to-transparent"></div>
                     <div className="absolute bottom-0 left-0 right-0 p-6">
                       <div className="flex items-center gap-3 mb-2">
-                        <div className="w-10 h-10 rounded-xl bg-ids-orange/20 backdrop-blur-sm flex items-center justify-center">
-                          <industry.icon className="text-ids-orange" size={20} />
+                        <div className="w-10 h-10 rounded-xl bg-ARRTECH-orange/20 backdrop-blur-sm flex items-center justify-center">
+                          <industry.icon className="text-ARRTECH-orange" size={20} />
                         </div>
                         <h4 className="font-bold text-lg">{industry.name}</h4>
                       </div>
@@ -428,15 +428,15 @@ export default function RfidInlaysPage() {
             </motion.div>
 
             {/* CTA Section */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="relative rounded-3xl overflow-hidden"
             >
               <div className="absolute inset-0">
-                <Image 
-                  src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop" 
+                <Image
+                  src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop"
                   alt="RFID Technology CTA"
                   fill
                   loading="lazy"
@@ -445,9 +445,9 @@ export default function RfidInlaysPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/90 to-[#0f172a]/70"></div>
               </div>
-              <div className="absolute top-0 right-0 w-96 h-96 bg-ids-blue/20 rounded-full blur-[100px]"></div>
-              <div className="absolute bottom-0 left-0 w-96 h-96 bg-ids-orange/20 rounded-full blur-[100px]"></div>
-              
+              <div className="absolute top-0 right-0 w-96 h-96 bg-ARRTECH-blue/20 rounded-full blur-[100px]"></div>
+              <div className="absolute bottom-0 left-0 w-96 h-96 bg-ARRTECH-orange/20 rounded-full blur-[100px]"></div>
+
               <div className="relative z-10 p-8 md:p-16 text-center">
                 <motion.div
                   initial={{ scale: 0.8, opacity: 0 }}
@@ -455,20 +455,20 @@ export default function RfidInlaysPage() {
                   viewport={{ once: true }}
                   className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white text-sm font-medium mb-6"
                 >
-                  <Sparkles size={16} className="text-ids-yellow" /> Ready to get started?
+                  <Sparkles size={16} className="text-ARRTECH-yellow" /> Ready to get started?
                 </motion.div>
                 <h3 className="text-3xl md:text-5xl font-bold mb-6">Elevate Your RFID Implementation</h3>
                 <p className="text-gray-300 text-lg mb-10 max-w-2xl mx-auto">
                   Experience the future of RFID technology. Whether you need high-performance inlays or sustainable manufacturing solutions, we are your trusted partner.
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
-                  <motion.a 
+                  <motion.a
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    href="https://go.keka.com/attendance-management-software-india"
+                    href="/contact"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-8 py-4 rounded-full hover:bg-ids-blue hover:text-white transition-all"
+                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-8 py-4 rounded-full hover:bg-ARRTECH-blue hover:text-white transition-all"
                   >
                     Request Samples <ArrowRight size={18} />
                   </motion.a>
