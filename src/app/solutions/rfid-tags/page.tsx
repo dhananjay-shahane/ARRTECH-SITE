@@ -173,14 +173,12 @@ export default function RfidTagsPage() {
                   transition={{ delay: 0.5, duration: 0.6 }}
                   className="flex flex-wrap gap-4"
                 >
-                  <a
+                  <Link
                     href="/contact"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 bg-white text-black font-bold px-6 py-3 rounded-full hover:bg-ARRTECH-blue hover:text-white transition-all group"
                   >
                     Get Free Quote <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                  </a>
+                  </Link>
                   <Link href="/contact" className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white font-medium px-6 py-3 rounded-full hover:bg-white/20 transition-all border border-white/20">
                     Request Samples
                   </Link>
@@ -483,16 +481,14 @@ export default function RfidTagsPage() {
                   Get free samples and competitive pricing. Our team is ready to help you find the perfect RFID solution for your business.
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
-                  <motion.a
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    href="/contact"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-white text-black font-bold px-8 py-4 rounded-full hover:bg-ARRTECH-blue hover:text-white transition-all"
-                  >
-                    Get Free Quote <ArrowRight size={18} />
-                  </motion.a>
+                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-2 bg-white text-black font-bold px-8 py-4 rounded-full hover:bg-ARRTECH-blue hover:text-white transition-all"
+                    >
+                      Get Free Quote <ArrowRight size={18} />
+                    </Link>
+                  </motion.div>
                   <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                     <Link href="/contact" className="inline-flex items-center gap-2 bg-transparent border-2 border-white/30 text-white font-bold px-8 py-4 rounded-full hover:bg-white/10 transition-all">
                       Request Free Samples
